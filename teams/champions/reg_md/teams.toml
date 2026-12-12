@@ -1,0 +1,48 @@
+# Fixed teams for gen9championsbssregmd (Phase 1E).
+# `selection` is the fixed team-preview choice (1-based slots, lead first) used
+# when --select-a/--select-b are not given. `sha256` is the hash of the team file
+# (after whitespace normalisation, decision_ai.teams.load_team); a mismatch is an
+# error so that results always point at the exact team that was played.
+# All teams are validated by Showdown's TeamValidator (`validate-teams`).
+
+[team_a]
+file = "team_a.txt"
+style = "setup"
+purpose = "Phase 0 team. Mega Dragonite Dragon Dance sweeper backed by screens (Klefki) and Spikes; choice-item attackers in the back."
+selection = [1, 2, 3]
+sha256 = "7a1fb3460c27b0a8defa4bee2e3b58b7f56912213941ff5fba6a27bc7f707a0a"
+
+[team_b]
+file = "team_b.txt"
+style = "hazard"
+purpose = "Phase 0 team. Hazard setters (Glimmora: Stealth Rock + Spikes, Hippowdon: Stealth Rock + Whirlwind) with Mega Metagross and bulky pivots."
+selection = [1, 2, 3]
+sha256 = "d4b82035ec39b4804b7effa6bbc66ecaf43d7197216296c36a02f0cdd1eeee19"
+
+[team_c]
+file = "team_c.txt"
+style = "balance"
+purpose = "Balance: Mega Scizor pivot/setup, bulky Water (Milotic), Specs Gholdengo, Sash Excadrill, Intimidate/Parting Shot Incineroar, Calm Mind Clefable."
+selection = [1, 2, 3]
+sha256 = "2a0dffc30b2e7002df1e18f57bee3c645424d23f867d912dd94c0bdfd79b5064"
+
+[team_d]
+file = "team_d.txt"
+style = "offense"
+purpose = "Face-to-face offense (taimen): Focus Sash / Choice / Life Orb attackers and priority. Leads Mega Gengar (Shadow Tag), which exercises the opponent's maybeTrapped/trapped requests."
+selection = [1, 2, 3]
+sha256 = "8044e498cf194a685603b7f4cc19a2f32f3ff4a8b868843f0ce6a63fefec1d66"
+
+[team_e]
+file = "team_e.txt"
+style = "cycle"
+purpose = "Cycle: Regenerator Slowbro, Volt Switch/U-turn pivots (Rotom-Heat, Gliscor, Cinderace), Assault Vest Primarina; frequent switching."
+selection = [1, 2, 3]
+sha256 = "238b0dd4c0a7357c4419971b59941fb77abe1f8df3ec000e23898bba374dc682"
+
+[team_f]
+file = "team_f.txt"
+style = "stall"
+purpose = "Stall (uke): recovery, Protect, Toxic / Salt Cure / Toxic Spikes residual damage, Unaware Clefable, Rest/Sleep Talk Snorlax; long battles and status moves."
+selection = [1, 2, 3]
+sha256 = "43785bbc2d4e8b7da128869820e582ec677e38e21941b0ca4036de492e26a4b1"

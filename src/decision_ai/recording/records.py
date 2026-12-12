@@ -64,6 +64,8 @@ class BattleRecord:
     decision_time_ms_mean: float = 0.0
     username_a: str = ""
     username_b: str = ""
+    # Phase 1: per-side statistics, {"a": {...}, "b": {...}} (see runner.side_stats).
+    sides: dict[str, dict[str, Any]] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -88,6 +90,14 @@ class DecisionRecord:
     protocol_index: int = 0
     timestamp: str = field(default_factory=utc_now)
     debug: dict[str, Any] | None = None  # never used as policy input
+    # Phase 1. The server answered this choice with `[Unavailable choice]` (e.g. a
+    # switch out of a hidden trap): the player then decided again on the updated
+    # request, which is a separate record.
+    server_rejected: bool = False
+    rejection: str | None = None
+    # Optional policy explanation (score breakdown, assumptions). Output only:
+    # never part of an observation and never a dataset input.
+    policy_info: dict[str, Any] | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)

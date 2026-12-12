@@ -4,9 +4,10 @@ Pokémon Champions（Showdown 上のレギュレーション M-D、シングル 
 対戦 AI を段階的に開発するプロジェクトです。将来は確率推論、ゲーム木探索、
 強化学習などを実装し、その技術を FX などの意思決定問題へ応用することを目標にしています。
 
-現在は **Phase 0：自動対戦基盤** です。AI の強さではなく、正確で安定した
-自動対戦・記録・計測の基盤を作ることを目的としています。
-詳細は [docs/phases/phase_00.md](phases/phase_00.md) を参照してください。
+現在は **Phase 1：ベースライン AI と学習データ基盤** です。Phase 0 の自動対戦基盤の上に、
+Champions のデータ参照基盤、拡張した観測、ルールベース AI、評価の枠組み、
+判断ログからのデータセット生成を追加しました。
+詳細は [docs/phases/phase_01.md](phases/phase_01.md)（Phase 0 は [phase_00.md](phases/phase_00.md)）を参照してください。
 
 ## 構成
 
@@ -53,11 +54,21 @@ docker compose ps             # showdown が (healthy) であることを確認
 
 ```bash
 python -m decision_ai.cli healthcheck          # WebSocket 接続、フォーマット存在、コミット一致の確認
-python -m decision_ai.cli validate-teams       # 固定パーティ 2 種を Showdown の Team Validator で検証
+python -m decision_ai.cli validate-teams       # teams.toml の全パーティを Showdown の Team Validator で検証
 python -m decision_ai.cli verify-champions     # Champions と SV のデータ差分検証（Phase 0C）
 
-python -m decision_ai.cli battle --count 1                 # 対戦（ランダム vs ランダム、固定選出）
+python -m decision_ai.cli battle --count 1                 # 対戦（既定はランダム vs ランダム、team_a vs team_b）
 python -m decision_ai.cli battle --count 100 --save-replays
+python -m decision_ai.cli battle --policy-a tactical --policy-b random --count 1000 --concurrency 4
+python -m decision_ai.cli battle --team-a team_d --team-b team_e --policy-a type_aware --explain
+
+# 総当たり評価（チーム入れ替え・挑戦側入れ替え・自己対戦を含む）
+python -m decision_ai.cli evaluate --policies random,attack_random,max_power,type_aware,tactical \
+    --team-pairs team_a:team_b --count-per-assignment 250 --concurrency 4
+
+# 判断ログからデータセットを作る（複数 run を統合可）、検証する
+python -m decision_ai.cli dataset build --run-dir outputs/runs --output outputs/datasets/ds1
+python -m decision_ai.cli dataset validate --input outputs/datasets/ds1
 python -m decision_ai.cli benchmark --count 1000 --concurrency 4
 python -m decision_ai.cli benchmark --count 1000 --concurrency 1,2,4,8,16   # 並列数を順に測定
 ```
@@ -66,7 +77,11 @@ python -m decision_ai.cli benchmark --count 1000 --concurrency 1,2,4,8,16   # �
 
 - `--seed`：Python 側方策の乱数シード
 - `--timeout`：1 試合あたりのタイムアウト（秒）
-- `--select-a 1,2,3` / `--select-b 1,2,3`：固定選出するスロット（先頭が先発）
+- `--policy-a` / `--policy-b`：`random`、`attack_random`、`max_power`、`type_aware`、`tactical`
+- `--team-a` / `--team-b`：`teams/champions/reg_md/teams.toml` のチーム名、またはファイルパス
+- `--select-a 1,2,3` / `--select-b 1,2,3`：固定選出するスロット（先頭が先発）。省略時は teams.toml の固定選出
+- `--tactical-config`：TacticalPolicy の係数ファイル（既定 `configs/policies/tactical.toml`）
+- `--explain`：判断ごとの方策の説明（スコア内訳）を `decisions.jsonl` の `policy_info` に記録
 - `--save-replays`：HTML リプレイも保存
 - `battle` の `--no-protocol` / `--no-decisions`：プロトコルログ・判断記録を保存しない
 - `benchmark` の `--save-protocol` / `--save-decisions`：プロトコルログ・判断記録を保存する
@@ -79,7 +94,12 @@ python -m decision_ai.cli benchmark --count 1000 --concurrency 1,2,4,8,16   # �
 | `decisions.jsonl` | 判断ごとの観測・合法手・選択した行動 |
 | `protocol/<battle_id>.<a\|b>.log` | 各プレイヤーが受信した生プロトコル |
 | `replays/` | HTML リプレイ（`--save-replays` 指定時） |
-| `run_meta.json` / `summary.json` | 実行条件と集計 |
+| `run_meta.json` / `summary.json` | 実行条件（方策の設定とハッシュ、チーム、選出）と集計 |
+
+評価の出力先は `outputs/evaluations/<evaluation_id>/`（`evaluation_meta.json`、`matches.jsonl`、
+`matchup_matrix.csv`、`matchup_details.csv`、`ratings.csv`、`metrics.json`、`report.md`）、
+データセットは `dataset build --output` で指定したディレクトリ（`train/val/test.jsonl`、
+`quarantine.jsonl`、`manifest.json`）です。
 
 ホスト側から Showdown コンテナの CPU とメモリも含めて測るときは、次のスクリプトを使います。
 
@@ -109,8 +129,10 @@ scripts/restart_check.sh                             # ホストで実行：コ�
 ```
 docker/showdown/   Showdown イメージ（固定 SHA、config、healthcheck、データエクスポート）
 docker/agent/      agent イメージ（Python 3.11 + uv）
-src/decision_ai/   本体（battle: 通信と記録 / agents: 意思決定 / champions: 互換レイヤー）
-teams/champions/reg_md/  固定パーティ（6 体 × 2）
+src/decision_ai/   本体（battle: 通信・観測・記録 / agents: 意思決定 / champions: データ参照と互換レイヤー
+                   / evaluation: 評価 / datasets: 学習データ）
+configs/policies/  方策の係数ファイル（tactical.toml）
+teams/champions/reg_md/  固定パーティ（6 チーム、teams.toml にスタイル・目的・固定選出・ハッシュ）
 tests/unit, tests/integration
 scripts/           ホスト側スクリプト（ベンチマーク、再起動テスト）
 docs/              アーキテクチャ、ロードマップ、フェーズ記録

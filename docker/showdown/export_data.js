@@ -35,6 +35,21 @@ function exportMod(mod) {
 	fs.writeFileSync(path.join(pe, 'pokedex', `gen${dex.gen}pokedex.json`), JSON.stringify(data.Pokedex));
 	fs.writeFileSync(path.join(pe, 'typechart', `gen${dex.gen}typechart.json`), JSON.stringify(data.TypeChart));
 	fs.writeFileSync(path.join(pe, 'learnset.json'), JSON.stringify(data.Learnsets));
+	// JSON drops functions (basePowerCallback, onTryHit, ...). Record which keys
+	// were functions so the agent can tell "variable power" or "has special
+	// handling" apart from plain static entries without guessing.
+	const callbacks = {};
+	for (const table of ['Moves', 'Items', 'Abilities']) {
+		const out = {};
+		for (const [id, entry] of Object.entries(data[table])) {
+			const keys = Object.keys(entry).filter(k => typeof entry[k] === 'function');
+			const cond = entry.condition && typeof entry.condition === 'object' ?
+				Object.keys(entry.condition).filter(k => typeof entry.condition[k] === 'function').map(k => `condition.${k}`) : [];
+			if (keys.length || cond.length) out[id] = [...keys, ...cond];
+		}
+		callbacks[table.toLowerCase()] = out;
+	}
+	fs.writeFileSync(path.join(dir, 'callbacks.json'), JSON.stringify(callbacks));
 	return { mod, gen: dex.gen, currentMod: dex.currentMod, parentMod: dex.parentMod || null };
 }
 

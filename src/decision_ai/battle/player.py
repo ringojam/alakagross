@@ -13,6 +13,10 @@ poke-env itself is not modified):
   pick a move. Server `|error|` messages are counted as invalid actions instead.
 * A policy that returns a non-legal action makes the player forfeit (and the
   battle is recorded as an error) instead of sending that action.
+* `[Unavailable choice]` errors are the server rejecting a choice that looked
+  legal from the information available (hidden trapping: `maybeTrapped`). The
+  rejected decision is flagged `server_rejected` and the player decides again on
+  the updated request; these are counted apart from `[Invalid choice]` errors.
 """
 
 from __future__ import annotations
@@ -38,8 +42,9 @@ from decision_ai.battle.actions import (
     team_action,
     team_preview_size,
 )
-from decision_ai.battle.observation import build_observation
-from decision_ai.champions.data import champions_installed
+from decision_ai.battle.observation import PublicTracker, build_observation, slotless
+from decision_ai.champions.catalog import Catalog, get_catalog
+from decision_ai.champions.data import champions_installed, installed_export_root
 from decision_ai.config import check_ws_url
 from decision_ai.recording.records import DecisionRecord
 
@@ -53,10 +58,7 @@ def local_server_configuration(ws_url: str) -> ServerConfiguration:
     return ServerConfiguration(check_ws_url(ws_url), DISABLED_AUTH_URL)
 
 
-def _slotless(ident: str) -> str:
-    """'p2a: Metagross' -> 'p2: Metagross' (poke-env's team key format)."""
-    side, _, name = ident.partition(": ")
-    return f"{side[:2]}: {name}"
+_slotless = slotless  # Phase 0 name
 
 
 class IllegalActionError(RuntimeError):
@@ -76,9 +78,10 @@ class BattleTracker:
     selected_species: list[str] = field(default_factory=list)
     switched_in: list[str] = field(default_factory=list)  # own idents seen via |switch|
     selected_idents: list[str] = field(default_factory=list)
-    # Public forme tracking from the protocol ("p2: Metagross" -> "Metagross-Mega, L50").
-    public_details: dict[str, str] = field(default_factory=dict)
-    mega_idents: set[str] = field(default_factory=set)
+    # Public facts from the protocol (formes, megas, type changes, last moves).
+    public: PublicTracker = field(default_factory=PublicTracker)
+    server_rejections: list[str] = field(default_factory=list)
+    picked_team_size: int = 3  # from the team-preview request (maxChosenTeamSize)
     forced_switches: int = 0
     voluntary_switches: int = 0
     mega_sent: int = 0
@@ -111,6 +114,7 @@ class ChampionsPlayer(Player):
         self.policy = policy
         self.run_id = run_id
         self.trackers: dict[str, BattleTracker] = {}
+        self.catalog: Catalog = get_catalog(installed_export_root())
         kwargs: dict[str, Any] = {}
         if loop is not None:
             kwargs["loop"] = loop
@@ -153,17 +157,22 @@ class ChampionsPlayer(Player):
                         tr.invalid_choice_count += 1
                     elif text.startswith("[Unavailable choice]"):
                         tr.unavailable_choice_count += 1
+                        tr.server_rejections.append(text)
+                        if tr.decisions:
+                            tr.decisions[-1].server_rejected = True
+                            tr.decisions[-1].rejection = text
                     else:
                         tr.other_errors.append(text)
-                elif kind in ("switch", "drag", "detailschange", "replace") and len(msg) > 3:
-                    tr.public_details[_slotless(msg[2])] = msg[3]
-                    if kind in ("switch", "drag") and msg[2].startswith(f"{self._role_of(tr)}a:"):
-                        # ident name (stable across mega evolution / forme changes)
-                        name = msg[2].split(": ", 1)[1]
-                        if name not in tr.switched_in:
-                            tr.switched_in.append(name)
-                elif kind == "-mega" and len(msg) > 2:
-                    tr.mega_idents.add(_slotless(msg[2]))
+                tr.public.on_message(msg)
+                if (
+                    kind in ("switch", "drag")
+                    and len(msg) > 3
+                    and msg[2].startswith(f"{self._role_of(tr)}a:")
+                ):
+                    # ident name (stable across mega evolution / forme changes)
+                    name = msg[2].split(": ", 1)[1]
+                    if name not in tr.switched_in:
+                        tr.switched_in.append(name)
                 elif kind in ("win", "tie"):
                     tr.finished_at = time.perf_counter()
         await super()._handle_battle_message(split_messages)
@@ -186,6 +195,7 @@ class ChampionsPlayer(Player):
         legal: list[Action],
         action: Action,
         elapsed_ms: float,
+        policy_info: dict[str, Any] | None = None,
     ) -> None:
         req = tr.last_request or {}
         tr.decisions.append(
@@ -203,6 +213,7 @@ class ChampionsPlayer(Player):
                 action=action.to_dict(),
                 decision_time_ms=elapsed_ms,
                 protocol_index=len(tr.protocol),
+                policy_info=policy_info,
             )
         )
 
@@ -214,7 +225,8 @@ class ChampionsPlayer(Player):
             raise RuntimeError(f"{battle.battle_tag}: team preview without a team-preview request")
         party = req["side"]["pokemon"]
         pick = team_preview_size(req)
-        observation = build_observation(battle, req, tr.public_details, tr.mega_idents)
+        tr.picked_team_size = pick
+        observation = build_observation(battle, req, tr.public, self.catalog, tr.picked_team_size)
         ctx = TeamPreviewContext(battle.battle_tag, len(party), pick, observation)
         slots = self.policy.select_team(ctx)
         action = team_action(slots, req)  # raises on an invalid selection
@@ -237,8 +249,9 @@ class ChampionsPlayer(Player):
             raise RuntimeError(f"{battle.battle_tag}: no request to answer")
         kind = request_kind(req)
         legal = legal_actions(req)
-        observation = build_observation(battle, req, tr.public_details, tr.mega_idents)
+        observation = build_observation(battle, req, tr.public, self.catalog, tr.picked_team_size)
         ctx = DecisionContext(battle.battle_tag, battle.turn, kind, observation, tuple(legal))
+        self.policy.last_info = None
         try:
             action = self.policy.choose(ctx)
             if action not in legal:
@@ -255,5 +268,5 @@ class ChampionsPlayer(Player):
                 tr.forced_switches += 1
         if action.mega:
             tr.mega_sent += 1
-        self._record(battle, tr, kind, observation, legal, action, elapsed)
+        self._record(battle, tr, kind, observation, legal, action, elapsed, self.policy.last_info)
         return SingleBattleOrder(action.command())

@@ -37,6 +37,14 @@ class Policy(ABC):
 
     def __init__(self) -> None:
         self.rng = random.Random()
+        # Optional explanation of the last decision (score breakdown, assumptions),
+        # recorded by the battle layer as DecisionRecord.policy_info when `explain`.
+        self.explain = False
+        self.last_info: dict[str, Any] | None = None
+
+    def config(self) -> dict[str, Any]:
+        """Settings that define this policy's behaviour (hashed into run metadata)."""
+        return {"name": self.name}
 
     def reseed(self, seed: int | str | None) -> None:
         """Seed this policy's Python RNG (does not affect Showdown's battle RNG)."""

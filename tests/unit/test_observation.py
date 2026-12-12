@@ -16,13 +16,20 @@ from poke_env.battle import Battle
 from poke_env.player import Player
 
 from decision_ai.battle.actions import RequestKind, request_kind
-from decision_ai.battle.observation import build_observation
-from decision_ai.battle.player import _slotless
+from decision_ai.battle.observation import OBSERVATION_VERSION, PublicTracker, build_observation
+from decision_ai.champions.catalog import get_catalog
 from tests.conftest import FIXTURES
 
+# Observation v2 (Phase 1) whitelist. Every key is public or derived from public
+# information + game data (see decision_ai.battle.observation).
 OPP_KEYS = {
     "ident", "species", "details", "level", "hp_fraction", "status", "fainted", "active",
-    "boosts", "revealed_moves", "revealed_item", "revealed_ability", "is_mega",
+    "boosts", "volatiles", "revealed_moves", "revealed_item", "revealed_ability",
+    "derived_ability", "derived_types", "is_mega", "last_move",
+}  # fmt: skip
+OPP_SECTION_KEYS = {
+    "preview_species", "revealed", "unrevealed_slots", "fainted_count", "side_conditions",
+    "used_mega",
 }  # fmt: skip
 
 
@@ -30,28 +37,25 @@ def to_id(s: str) -> str:
     return re.sub(r"[^a-z0-9]", "", s.lower())
 
 
-def replay(lines: list[str]):
+def replay(lines: list[str], catalog=None):
     """Yield (protocol_prefix, request, observation) at each request, like the Player."""
     username = next(line.split("|")[3] for line in lines if line.startswith("|player|p1|"))
     battle = Battle("battle-fixture", username, logging.getLogger("fixture"), gen=9,
                     infer_abilities=False)  # fmt: skip
-    details: dict[str, str] = {}
-    megas: set[str] = set()
+    public = PublicTracker()
     for i, line in enumerate(lines):
         msg = line.split("|")
         if len(msg) < 2:
             continue
         kind = msg[1]
-        if kind in ("switch", "drag", "detailschange", "replace") and len(msg) > 3:
-            details[_slotless(msg[2])] = msg[3]
-        if kind == "-mega":
-            megas.add(_slotless(msg[2]))
+        public.on_message(msg)
         if kind == "request":
             if msg[2]:
                 req = json.loads("|".join(msg[2:]))
                 battle.parse_request(req)
                 if request_kind(req) is not RequestKind.WAIT:
-                    yield lines[: i + 1], req, build_observation(battle, req, details, megas)
+                    obs = build_observation(battle, req, public, catalog)
+                    yield lines[: i + 1], req, obs
         elif kind == "win":
             battle.won_by(msg[2])
         elif kind == "tie":
@@ -63,9 +67,9 @@ def replay(lines: list[str]):
 
 
 @pytest.fixture(scope="module")
-def snapshots(champions_data):
+def snapshots(champions_data, export_dir):
     lines = (FIXTURES / "battle_p1_view.log").read_text().splitlines()
-    snaps = list(replay(lines))
+    snaps = list(replay(lines, get_catalog(export_dir)))
     assert len(snaps) > 10
     return snaps
 
@@ -88,8 +92,8 @@ def test_opponent_section_is_whitelisted(snapshots):
     for _, _, obs in snapshots:
         for mon in obs["opponent"]["revealed"]:
             assert set(mon) == OPP_KEYS
-        expected = {"preview_species", "revealed", "side_conditions", "used_mega"}
-        assert set(obs["opponent"]) == expected
+        assert set(obs["opponent"]) == OPP_SECTION_KEYS
+        assert obs["version"] == OBSERVATION_VERSION
 
 
 def assert_only_revealed(prefix: list[str], obs: dict, dex: dict) -> int:

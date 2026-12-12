@@ -73,6 +73,14 @@ def champions_installed() -> bool:
     return isinstance(GenData._gen_data_per_gen.get(CHAMPIONS_GEN), ChampionsGenData)
 
 
+def installed_export_root() -> Path:
+    """Export root of the installed Champions GenData (raises if not installed)."""
+    current = GenData._gen_data_per_gen.get(CHAMPIONS_GEN)
+    if not isinstance(current, ChampionsGenData):
+        raise RuntimeError("Champions GenData is not installed (install_champions_gen_data)")
+    return current.export_root
+
+
 def poke_env_sv_static(table: str) -> dict[str, Any]:
     """poke-env's bundled S/V (gen 9) table, read directly from its static files."""
     paths = {

@@ -8,8 +8,10 @@ import json
 import logging
 import sys
 from importlib.metadata import version
+from pathlib import Path
 from typing import Any
 
+from decision_ai.agents.registry import POLICY_NAMES
 from decision_ai.config import Settings
 
 
@@ -56,13 +58,14 @@ async def cmd_healthcheck(settings: Settings, args: argparse.Namespace) -> int:
 # --------------------------------------------------------------- validate-teams
 async def cmd_validate_teams(settings: Settings, args: argparse.Namespace) -> int:
     from decision_ai.showdown.client import ShowdownClient
-    from decision_ai.teams import load_default_teams
+    from decision_ai.teams import load_registry
 
-    teams = load_default_teams(settings.teams_dir)
+    entries = load_registry(settings.teams_dir)
     out = []
     async with ShowdownClient(settings.ws_url) as client:
         await client.login_guest("teamvalidator")
-        for team in teams:
+        for entry in entries.values():
+            team = entry.team
             ok, msg = await client.validate_team(team.packed, settings.format_id)
             out.append(
                 {
@@ -70,6 +73,8 @@ async def cmd_validate_teams(settings: Settings, args: argparse.Namespace) -> in
                     "path": str(team.path),
                     "sha256": team.sha256,
                     "species": list(team.species),
+                    "style": entry.style,
+                    "selection": list(entry.selection),
                     "valid": ok,
                     "message": msg,
                 }
@@ -100,13 +105,15 @@ async def cmd_verify_champions(settings: Settings, args: argparse.Namespace) -> 
 
 # ------------------------------------------------------------- battle/benchmark
 def _run_config(settings: Settings, args: argparse.Namespace, concurrency: int, prefix: str):
-    from decision_ai.agents.random_agent import RandomPolicy
+    from decision_ai.agents.registry import policy_factory
     from decision_ai.runner import RunConfig, new_run_id
-    from decision_ai.teams import load_default_teams
+    from decision_ai.teams import resolve_selection, resolve_team
 
-    team_a, team_b = load_default_teams(settings.teams_dir)
-    sel_a = tuple(int(x) for x in args.select_a.split(","))
-    sel_b = tuple(int(x) for x in args.select_b.split(","))
+    team_a = resolve_team(settings.teams_dir, args.team_a)
+    team_b = resolve_team(settings.teams_dir, args.team_b)
+    sel_a = resolve_selection(settings.teams_dir, team_a, args.select_a)
+    sel_b = resolve_selection(settings.teams_dir, team_b, args.select_b)
+    kw = {"tactical_config": args.tactical_config, "explain": args.explain}
     return RunConfig(
         count=args.count,
         concurrency=concurrency,
@@ -115,8 +122,8 @@ def _run_config(settings: Settings, args: argparse.Namespace, concurrency: int, 
         format_id=settings.format_id,
         team_a=team_a,
         team_b=team_b,
-        policy_a=lambda: RandomPolicy(selection=sel_a),
-        policy_b=lambda: RandomPolicy(selection=sel_b),
+        policy_a=policy_factory(args.policy_a, sel_a, **kw),
+        policy_b=policy_factory(args.policy_b, sel_b, **kw),
         run_id=new_run_id(prefix),
         showdown_commit=settings.showdown_commit,
         timeout_s=args.timeout,
@@ -165,6 +172,76 @@ async def cmd_battle(settings: Settings, args: argparse.Namespace) -> int:
     summary = await _execute(settings, cfg, measure=False, progress=True)
     _print(summary)
     return 0 if summary["battles_failed"] == 0 and summary["invalid_action_total"] == 0 else 1
+
+
+async def cmd_evaluate(settings: Settings, args: argparse.Namespace) -> int:
+    from decision_ai.evaluation import report
+    from decision_ai.evaluation.tournament import (
+        EvaluationSpec,
+        evaluation_meta,
+        run_evaluation,
+        team_pairs_from_spec,
+    )
+
+    _setup(settings)
+    spec = EvaluationSpec(
+        policies=[p.strip() for p in args.policies.split(",") if p.strip()],
+        team_pairs=team_pairs_from_spec(args.team_pairs.split(",")),
+        count_per_assignment=args.count_per_assignment,
+        concurrency=args.concurrency,
+        seed=args.seed,
+        self_play=not args.no_self_play,
+        swap_sides=not args.no_side_swap,
+        tactical_config=args.tactical_config,
+        save_decisions=not args.no_decisions,
+        save_protocol=args.save_protocol,
+        timeout_s=args.timeout,
+    )
+    if args.evaluation_id:
+        spec.evaluation_id = args.evaluation_id
+    if args.report_only:  # rebuild the report files from an existing evaluation
+        from decision_ai.recording.records import read_jsonl
+
+        out_dir = settings.output_dir / "evaluations" / spec.evaluation_id
+        meta = json.loads((out_dir / "evaluation_meta.json").read_text())
+        metrics = report.write(out_dir, meta, read_jsonl(out_dir / "matches.jsonl"))
+        _print({"evaluation_id": spec.evaluation_id, "rewritten": str(out_dir)})
+        return 0
+    for p in spec.policies:
+        if p not in POLICY_NAMES:
+            raise SystemExit(f"unknown policy {p!r}")
+    res = await run_evaluation(settings, spec, progress=lambda m: print(m, file=sys.stderr))
+    meta = evaluation_meta(settings, res)
+    out_dir = settings.output_dir / "evaluations" / spec.evaluation_id
+    metrics = report.write(out_dir, meta, res.matches)
+    _print(
+        {
+            "evaluation_id": spec.evaluation_id,
+            "output": str(out_dir),
+            "battles": len(res.matches),
+            "failed": metrics["failures"]["count"],
+            "invalid_choices": metrics["invalid_choices_total"],
+            "server_rejections": metrics["server_rejections_total"],
+            "ratings": metrics["ratings_bradley_terry"],
+            "throughput": metrics["throughput"],
+        }
+    )
+    return 0 if metrics["failures"]["count"] == 0 and metrics["invalid_choices_total"] == 0 else 1
+
+
+async def cmd_dataset(settings: Settings, args: argparse.Namespace) -> int:
+    if args.dataset_command == "build":
+        from decision_ai.datasets.builder import build
+
+        manifest = build(args.run_dir, args.output, split=args.split, seed=args.seed)
+        _print({"output": str(args.output), **manifest["counts"],
+                 "sources": len(manifest["sources"])})  # fmt: skip
+        return 0
+    from decision_ai.datasets.validation import validate
+
+    rep = validate(args.input)
+    _print(rep)
+    return 0 if rep["ok"] else 1
 
 
 async def cmd_benchmark(settings: Settings, args: argparse.Namespace) -> int:
@@ -221,8 +298,18 @@ def build_parser() -> argparse.ArgumentParser:
         )
         sp.add_argument("--seed", type=int, default=0, help="Python policy RNG seed")
         sp.add_argument("--timeout", type=float, default=300.0, help="per-battle timeout (s)")
-        sp.add_argument("--select-a", default="1,2,3", help="fixed team-preview slots for A")
-        sp.add_argument("--select-b", default="1,2,3", help="fixed team-preview slots for B")
+        sp.add_argument("--select-a", default=None, help="team-preview slots for A (e.g. 1,2,3)")
+        sp.add_argument("--select-b", default=None, help="team-preview slots for B")
+        sp.add_argument("--team-a", default="team_a", help="team name (teams dir) or path")
+        sp.add_argument("--team-b", default="team_b", help="team name (teams dir) or path")
+        sp.add_argument("--policy-a", default="random", choices=POLICY_NAMES)
+        sp.add_argument("--policy-b", default="random", choices=POLICY_NAMES)
+        sp.add_argument(
+            "--tactical-config", type=Path, default=None, help="TacticalPolicy TOML file"
+        )
+        sp.add_argument(
+            "--explain", action="store_true", help="record per-decision explanations (policy_info)"
+        )
         sp.add_argument("--save-replays", action="store_true", help="also write HTML replays")
         if benchmark:
             sp.add_argument("--save-protocol", action="store_true")
@@ -231,8 +318,38 @@ def build_parser() -> argparse.ArgumentParser:
             sp.add_argument("--no-protocol", dest="save_protocol", action="store_false")
             sp.add_argument("--no-decisions", dest="save_decisions", action="store_false")
 
-    battle_args(sub.add_parser("battle", help="run random-vs-random battles"), benchmark=False)
+    battle_args(sub.add_parser("battle", help="run battles (default random vs random)"),
+                benchmark=False)  # fmt: skip
     battle_args(sub.add_parser("benchmark", help="throughput / resource benchmark"), benchmark=True)
+    ev = sub.add_parser("evaluate", help="round-robin evaluation with team and side swaps")
+    ev.add_argument("--policies", default=",".join(POLICY_NAMES))
+    ev.add_argument("--team-pairs", default="team_a:team_b", help="comma list of teamX:teamY pairs")
+    ev.add_argument("--count-per-assignment", type=int, default=250)
+    ev.add_argument("--concurrency", type=int, default=4)
+    ev.add_argument("--seed", type=int, default=0)
+    ev.add_argument("--timeout", type=float, default=300.0)
+    ev.add_argument("--no-self-play", action="store_true")
+    ev.add_argument("--no-side-swap", action="store_true", help="policy X always challenges")
+    ev.add_argument("--no-decisions", action="store_true", help="do not write decisions.jsonl")
+    ev.add_argument("--save-protocol", action="store_true")
+    ev.add_argument("--tactical-config", type=Path, default=None)
+    ev.add_argument("--evaluation-id", default=None)
+    ev.add_argument(
+        "--report-only", action="store_true",
+        help="recompute report files of --evaluation-id from its matches.jsonl (no battles)",
+    )  # fmt: skip
+    ds = sub.add_parser("dataset", help="build / validate decision datasets")
+    dsub = ds.add_subparsers(dest="dataset_command", required=True)
+    db = dsub.add_parser("build", help="build a dataset from run directories")
+    db.add_argument(
+        "--run-dir", type=Path, action="append", required=True,
+        help="run dir or a directory of run dirs (repeatable; runs are merged)",
+    )  # fmt: skip
+    db.add_argument("--output", type=Path, required=True)
+    db.add_argument("--split", choices=("battle", "team"), default="battle")
+    db.add_argument("--seed", type=int, default=0)
+    dv = dsub.add_parser("validate", help="validate a built dataset")
+    dv.add_argument("--input", type=Path, required=True)
     return p
 
 
@@ -242,6 +359,8 @@ COMMANDS = {
     "verify-champions": cmd_verify_champions,
     "battle": cmd_battle,
     "benchmark": cmd_benchmark,
+    "evaluate": cmd_evaluate,
+    "dataset": cmd_dataset,
 }
 
 

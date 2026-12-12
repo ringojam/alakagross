@@ -9,18 +9,13 @@ made to an authentication server.
 from __future__ import annotations
 
 import asyncio
-import re
 import time
 from dataclasses import dataclass
 
 import websockets
 
 from decision_ai.config import check_ws_url
-
-
-def to_id(text: str) -> str:
-    """Showdown's toID: lowercase alphanumerics only."""
-    return re.sub(r"[^a-z0-9]", "", text.lower())
+from decision_ai.ids import to_id
 
 
 def parse_formats(formats_line: str) -> dict[str, str]:

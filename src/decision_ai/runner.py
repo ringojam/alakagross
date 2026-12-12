@@ -21,6 +21,7 @@ from pathlib import Path
 from typing import Any
 
 from decision_ai.agents.base import Policy
+from decision_ai.agents.registry import config_hash
 from decision_ai.battle.player import ChampionsPlayer
 from decision_ai.recording.records import BattleRecord, RunWriter, utc_now
 from decision_ai.teams import Team
@@ -111,6 +112,13 @@ class PlayerPair:
             p.ps_client.logger.setLevel(logging.CRITICAL + 1)
             with contextlib.suppress(Exception):
                 await asyncio.wait_for(p.ps_client.stop_listening(), 5)
+            # poke-env's stop_listening does not cancel in-flight message handlers;
+            # left pending they are garbage-collected with "Task was destroyed" errors.
+            pending = list(getattr(p.ps_client, "_active_tasks", ()))
+            for task in pending:
+                task.cancel()
+            if pending:
+                await asyncio.gather(*pending, return_exceptions=True)
 
 
 def _winner(cfg: RunConfig, pair: PlayerPair, tag: str) -> tuple[str | None, str | None]:
@@ -129,6 +137,37 @@ def _winner(cfg: RunConfig, pair: PlayerPair, tag: str) -> tuple[str | None, str
         if b_view != winner:
             return winner, f"inconsistent result: A sees {winner}, B sees {b_view}"
     return winner, None
+
+
+def side_stats(
+    tr: Any, *, policy: Policy, team: Team, role: str, challenger: bool, mega: bool
+) -> dict[str, Any]:
+    """Per-side counts for evaluation (from this side's own tracker only)."""
+    decisions = tr.decisions if tr else []
+    action_types: dict[str, int] = {}
+    for d in decisions:
+        a = d.action
+        key = a["type"] if a["type"] != "move" else ("move_mega" if a.get("mega") else "move")
+        if a["type"] == "switch" and d.request_kind != "move":
+            key = "forced_switch"
+        action_types[key] = action_types.get(key, 0) + 1
+    return {
+        "policy": policy.name,
+        "team": team.name,
+        "team_hash": team.sha256,
+        "role": role,
+        "challenger": challenger,
+        "selection": list(tr.selected_slots) if tr else [],
+        "decisions": len(decisions),
+        "action_types": action_types,
+        "voluntary_switches": tr.voluntary_switches if tr else 0,
+        "forced_switches": tr.forced_switches if tr else 0,
+        "mega_evolved": mega,
+        "invalid_choices": tr.invalid_choice_count if tr else 0,
+        "server_rejections": tr.unavailable_choice_count if tr else 0,
+        "policy_error": tr.policy_error if tr else None,
+        "decision_times_ms": [round(d.decision_time_ms, 4) for d in decisions],
+    }
 
 
 def _mega_seen(tr: Any, role: str) -> bool:
@@ -225,6 +264,24 @@ async def run_one(
         decision_time_ms_mean=round(sum(times) / len(times), 4) if times else 0.0,
         username_a=pair.a.username,
         username_b=pair.b.username,
+        sides={
+            "a": side_stats(
+                tr_a,
+                policy=pair.a.policy,
+                team=cfg.team_a,
+                role=role_a,
+                challenger=True,
+                mega=_mega_seen(tr_a, role_a),
+            ),
+            "b": side_stats(
+                tr_b,
+                policy=pair.b.policy,
+                team=cfg.team_b,
+                role=role_b,
+                challenger=False,
+                mega=_mega_seen(tr_a, role_b),
+            ),
+        },
     )
 
     writer.write_battle(record)
@@ -342,6 +399,14 @@ def run_meta(cfg: RunConfig, extra: dict[str, Any] | None = None) -> dict[str, A
         "team_b": {"path": str(cfg.team_b.path), "sha256": cfg.team_b.sha256},
         "policy_a": cfg.policy_a().name,
         "policy_b": cfg.policy_b().name,
+        "policy_config_a": cfg.policy_a().config(),
+        "policy_config_b": cfg.policy_b().config(),
+        "policy_config_hash_a": config_hash(cfg.policy_a().config()),
+        "policy_config_hash_b": config_hash(cfg.policy_b().config()),
+        "selection_a": list(getattr(cfg.policy_a(), "selection", None) or ()),
+        "selection_b": list(getattr(cfg.policy_b(), "selection", None) or ()),
+        "team_a_name": cfg.team_a.name,
+        "team_b_name": cfg.team_b.name,
     }
     if extra:
         meta.update(extra)

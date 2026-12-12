@@ -1,0 +1,54 @@
+# TacticalPolicy coefficients (decision_ai.agents.tactical).
+#
+# Scale: every component is expressed in "fractions of one Pokémon's max HP"
+# (0..1 for one turn of damage / healing), so the weights below are
+# comparable. score = attack + knockout + survival + setup + recovery + status
+#                   + field + switch + mega - risk_penalty
+# This file is hashed into the run metadata (policy_config_hash).
+
+[mega]
+rule = "always"            # "always" | "never"
+
+# Fixed stand-ins for unknown opponent data. Never the opponent's real set.
+[assumptions]
+opponent_stat_points = 0           # SP in every opponent stat (0..32)
+opponent_speed_stat_points = 32    # pessimistic speed: assume max speed SP
+opponent_nature = 1.0
+unevaluable_power = 60.0           # attacks whose power cannot be determined
+threat_power = 80.0                # fixed STAB threat when no attack was revealed
+unknown_defender_base = 80
+
+[weights]
+attack = 1.0               # x expected damage fraction dealt this turn
+knockout = 0.6             # x P(KO this turn) (heuristic: avg-roll damage >= remaining HP) x accuracy
+survival = 0.5             # x P(our Pokémon faints this turn before acting / after switching in)
+setup = 0.25               # per useful boost stage (scaled by remaining room)
+recovery = 1.0             # x HP fraction actually restored
+status = 0.35              # x opponent HP fraction, by status kind (see [status_value])
+hazard = 0.12              # per expected opponent switch-in, per hazard "layer value"
+screen = 0.2               # per turn-of-benefit estimate
+protect = 0.05             # small: scouting value
+switch = 1.0               # x (bench matchup - active matchup)
+mega = 0.0                 # constant bonus for the mega variant (rule decides; recorded)
+risk = 0.5                 # x (miss chance x damage) + recoil
+
+[status_value]             # relative value of inflicting each status
+par = 0.8
+brn = 0.7
+psn = 0.5
+tox = 0.8
+slp = 1.0
+frz = 1.0
+
+[penalties]
+useless = 0.5              # repeated/ineffective support move (max layers, already statused...)
+switch_cost = 0.15         # flat cost of spending a turn switching
+recent_switch = 0.25       # extra cost per own voluntary switch in the last 2 turns (anti-loop)
+lost_boost = 0.1           # per positive boost stage lost by switching
+protect_repeat = 0.5       # protect right after protect
+bench_status = 0.1         # switching in a statused Pokémon
+
+[limits]
+setup_max_stage = 2        # boosts beyond this stage are worth nothing
+setup_safe_threat = 0.45   # only set up while the max threat is below this HP fraction
+recovery_min_missing = 0.25  # recovering with less than this missing counts as useless
