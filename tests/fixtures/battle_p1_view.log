@@ -1,0 +1,890 @@
+|init|battle
+|title|A3e3aw0g0 vs. B3e3aw0g0
+|J|☆B3e3aw0g0
+|t:|1797053416
+|gametype|singles
+|player|p1|A3e3aw0g0|2|
+|player|p2|B3e3aw0g0|102|
+|gen|9
+|tier|[Gen 9 Champions] BSS Reg M-D
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Gengar, L50, F|
+|poke|p1|Toxapex, L50, F|
+|poke|p1|Klefki, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Sylveon, L50, M|
+|poke|p2|Metagross, L50|
+|poke|p2|Rotom-Wash, L50|
+|poke|p2|Corviknight, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Hippowdon, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|3
+|request|{"teamPreview":true,"maxChosenTeamSize":3,"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Dragonite","details":"Dragonite, L50, F","condition":"168/168","active":true,"stats":{"atk":204,"def":115,"spa":108,"spd":120,"spe":132},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"137/137","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"focussash","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false},{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"157/157","active":false,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false},{"ident":"p1: Klefki","details":"Klefki, L50, F","condition":"164/164","active":false,"stats":{"atk":90,"def":113,"spa":100,"spd":152,"spe":95},"moves":["thunderwave","spikes","reflect","lightscreen"],"baseAbility":"prankster","item":"lightclay","pokeball":"pokeball","ability":"prankster","commanding":false,"reviving":false},{"ident":"p1: Garchomp","details":"Garchomp, L50, F","condition":"185/185","active":false,"stats":{"atk":182,"def":115,"spa":90,"spd":105,"spe":169},"moves":["earthquake","dragonclaw","stoneedge","rockslide"],"baseAbility":"roughskin","item":"choicescarf","pokeball":"pokeball","ability":"roughskin","commanding":false,"reviving":false},{"ident":"p1: Sylveon","details":"Sylveon, L50, M","condition":"202/202","active":false,"stats":{"atk":76,"def":85,"spa":178,"spd":152,"spe":80},"moves":["hypervoice","moonblast","shadowball","calmmind"],"baseAbility":"pixilate","item":"choicespecs","pokeball":"pokeball","ability":"pixilate","commanding":false,"reviving":false}]},"rqid":2}
+|
+|t:|1797053416
+|teamsize|p1|3
+|teamsize|p2|3
+|start
+|switch|p1a: Dragonite|Dragonite, L50, F|168/168
+|switch|p2a: Metagross|Metagross, L50|100/100
+|turn|1
+|request|{"active":[{"moves":[{"move":"Dragon Dance","id":"dragondance","pp":20,"maxpp":20,"target":"self","disabled":false},{"move":"Extreme Speed","id":"extremespeed","pp":8,"maxpp":8,"target":"normal","disabled":false},{"move":"Earthquake","id":"earthquake","pp":12,"maxpp":12,"target":"allAdjacent","disabled":false},{"move":"Fire Punch","id":"firepunch","pp":16,"maxpp":16,"target":"normal","disabled":false}],"canMegaEvo":true}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Dragonite","details":"Dragonite, L50, F","condition":"168/168","active":true,"stats":{"atk":204,"def":115,"spa":108,"spd":120,"spe":132},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"137/137","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"focussash","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false},{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"157/157","active":false,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false}]},"rqid":4}
+|
+|t:|1797053416
+|detailschange|p2a: Metagross|Metagross-Mega, L50
+|-mega|p2a: Metagross|Metagross|Metagrossite
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p2a: Metagross|Earthquake|p1a: Dragonite
+|-immune|p1a: Dragonite
+|move|p1a: Dragonite|Earthquake|p2a: Metagross
+|-supereffective|p2a: Metagross|1
+|-damage|p2a: Metagross|36/100
+|
+|upkeep
+|turn|2
+|request|{"active":[{"moves":[{"move":"Dragon Dance","id":"dragondance","pp":20,"maxpp":20,"target":"self","disabled":false},{"move":"Extreme Speed","id":"extremespeed","pp":8,"maxpp":8,"target":"normal","disabled":false},{"move":"Earthquake","id":"earthquake","pp":11,"maxpp":12,"target":"allAdjacent","disabled":false},{"move":"Fire Punch","id":"firepunch","pp":16,"maxpp":16,"target":"normal","disabled":false}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"168/168","active":true,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"137/137","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"focussash","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false},{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"157/157","active":false,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false}]},"rqid":6}
+|
+|t:|1797053416
+|move|p2a: Metagross|Earthquake|p1a: Dragonite
+|-immune|p1a: Dragonite
+|move|p1a: Dragonite|Earthquake|p2a: Metagross
+|-supereffective|p2a: Metagross|1
+|-damage|p2a: Metagross|0 fnt
+|faint|p2a: Metagross
+|
+|upkeep
+|request|{"wait":true,"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"168/168","active":true,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"137/137","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"focussash","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false},{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"157/157","active":false,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false}]},"rqid":8}
+|
+|t:|1797053416
+|switch|p2a: Corviknight|Corviknight, L50, M|100/100
+|turn|3
+|request|{"active":[{"moves":[{"move":"Dragon Dance","id":"dragondance","pp":20,"maxpp":20,"target":"self","disabled":false},{"move":"Extreme Speed","id":"extremespeed","pp":8,"maxpp":8,"target":"normal","disabled":false},{"move":"Earthquake","id":"earthquake","pp":10,"maxpp":12,"target":"allAdjacent","disabled":false},{"move":"Fire Punch","id":"firepunch","pp":16,"maxpp":16,"target":"normal","disabled":false}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"168/168","active":true,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"137/137","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"focussash","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false},{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"157/157","active":false,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false}]},"rqid":10}
+|
+|t:|1797053416
+|switch|p1a: Gengar|Gengar, L50, F|137/137
+|move|p2a: Corviknight|Roost||[still]
+|-fail|p2a: Corviknight|heal
+|
+|upkeep
+|turn|4
+|request|{"active":[{"moves":[{"move":"Shadow Ball","id":"shadowball","pp":16,"maxpp":16,"target":"normal","disabled":false},{"move":"Sludge Bomb","id":"sludgebomb","pp":12,"maxpp":12,"target":"normal","disabled":false},{"move":"Focus Blast","id":"focusblast","pp":8,"maxpp":8,"target":"normal","disabled":false},{"move":"Will-O-Wisp","id":"willowisp","pp":16,"maxpp":16,"target":"normal","disabled":false}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"137/137","active":true,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"focussash","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"168/168","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"157/157","active":false,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false}]},"rqid":12}
+|
+|t:|1797053416
+|switch|p2a: Rotom|Rotom-Wash, L50|100/100
+|move|p1a: Gengar|Shadow Ball|p2a: Rotom
+|-damage|p2a: Rotom|40/100
+|-enditem|p2a: Rotom|Sitrus Berry|[eat]
+|-heal|p2a: Rotom|64/100|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|5
+|request|{"active":[{"moves":[{"move":"Shadow Ball","id":"shadowball","pp":15,"maxpp":16,"target":"normal","disabled":false},{"move":"Sludge Bomb","id":"sludgebomb","pp":12,"maxpp":12,"target":"normal","disabled":false},{"move":"Focus Blast","id":"focusblast","pp":8,"maxpp":8,"target":"normal","disabled":false},{"move":"Will-O-Wisp","id":"willowisp","pp":16,"maxpp":16,"target":"normal","disabled":false}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"137/137","active":true,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"focussash","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"168/168","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"157/157","active":false,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false}]},"rqid":14}
+|
+|t:|1797053416
+|switch|p1a: Dragonite|Dragonite-Mega, L50, F|168/168
+|move|p2a: Rotom|Thunderbolt|p1a: Dragonite
+|-damage|p1a: Dragonite|132/168
+|
+|upkeep
+|turn|6
+|request|{"active":[{"moves":[{"move":"Dragon Dance","id":"dragondance","pp":20,"maxpp":20,"target":"self","disabled":false},{"move":"Extreme Speed","id":"extremespeed","pp":8,"maxpp":8,"target":"normal","disabled":false},{"move":"Earthquake","id":"earthquake","pp":10,"maxpp":12,"target":"allAdjacent","disabled":false},{"move":"Fire Punch","id":"firepunch","pp":16,"maxpp":16,"target":"normal","disabled":false}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"132/168","active":true,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"137/137","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"focussash","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false},{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"157/157","active":false,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false}]},"rqid":16}
+|
+|t:|1797053416
+|move|p1a: Dragonite|Extreme Speed|p2a: Rotom
+|-damage|p2a: Rotom|22/100
+|move|p2a: Rotom|Volt Switch|p1a: Dragonite
+|-damage|p1a: Dragonite|81/168
+|request|{"wait":true,"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"81/168","active":true,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"137/137","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"focussash","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false},{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"157/157","active":false,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false}]},"rqid":18}
+|
+|t:|1797053416
+|switch|p2a: Corviknight|Corviknight, L50, M|100/100|[from] Volt Switch
+|
+|upkeep
+|turn|7
+|request|{"active":[{"moves":[{"move":"Dragon Dance","id":"dragondance","pp":20,"maxpp":20,"target":"self","disabled":false},{"move":"Extreme Speed","id":"extremespeed","pp":7,"maxpp":8,"target":"normal","disabled":false},{"move":"Earthquake","id":"earthquake","pp":10,"maxpp":12,"target":"allAdjacent","disabled":false},{"move":"Fire Punch","id":"firepunch","pp":16,"maxpp":16,"target":"normal","disabled":false}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"81/168","active":true,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"137/137","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"focussash","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false},{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"157/157","active":false,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false}]},"rqid":20}
+|
+|t:|1797053416
+|move|p1a: Dragonite|Fire Punch|p2a: Corviknight
+|-supereffective|p2a: Corviknight|1
+|-damage|p2a: Corviknight|63/100
+|move|p2a: Corviknight|Roost|p2a: Corviknight
+|-heal|p2a: Corviknight|100/100
+|-singleturn|p2a: Corviknight|move: Roost
+|
+|upkeep
+|turn|8
+|request|{"active":[{"moves":[{"move":"Dragon Dance","id":"dragondance","pp":20,"maxpp":20,"target":"self","disabled":false},{"move":"Extreme Speed","id":"extremespeed","pp":7,"maxpp":8,"target":"normal","disabled":false},{"move":"Earthquake","id":"earthquake","pp":10,"maxpp":12,"target":"allAdjacent","disabled":false},{"move":"Fire Punch","id":"firepunch","pp":15,"maxpp":16,"target":"normal","disabled":false}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"81/168","active":true,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"137/137","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"focussash","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false},{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"157/157","active":false,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false}]},"rqid":22}
+|
+|t:|1797053416
+|switch|p1a: Gengar|Gengar, L50, F|137/137
+|switch|p2a: Rotom|Rotom-Wash, L50|22/100
+|
+|upkeep
+|turn|9
+|request|{"active":[{"moves":[{"move":"Shadow Ball","id":"shadowball","pp":15,"maxpp":16,"target":"normal","disabled":false},{"move":"Sludge Bomb","id":"sludgebomb","pp":12,"maxpp":12,"target":"normal","disabled":false},{"move":"Focus Blast","id":"focusblast","pp":8,"maxpp":8,"target":"normal","disabled":false},{"move":"Will-O-Wisp","id":"willowisp","pp":16,"maxpp":16,"target":"normal","disabled":false}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"137/137","active":true,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"focussash","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"81/168","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"157/157","active":false,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false}]},"rqid":24}
+|
+|t:|1797053416
+|move|p1a: Gengar|Sludge Bomb|p2a: Rotom
+|-damage|p2a: Rotom|0 fnt
+|faint|p2a: Rotom
+|
+|upkeep
+|request|{"wait":true,"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"137/137","active":true,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"focussash","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"81/168","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"157/157","active":false,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false}]},"rqid":26}
+|
+|t:|1797053416
+|switch|p2a: Corviknight|Corviknight, L50, M|100/100
+|turn|10
+|request|{"active":[{"moves":[{"move":"Shadow Ball","id":"shadowball","pp":15,"maxpp":16,"target":"normal","disabled":false},{"move":"Sludge Bomb","id":"sludgebomb","pp":11,"maxpp":12,"target":"normal","disabled":false},{"move":"Focus Blast","id":"focusblast","pp":8,"maxpp":8,"target":"normal","disabled":false},{"move":"Will-O-Wisp","id":"willowisp","pp":16,"maxpp":16,"target":"normal","disabled":false}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"137/137","active":true,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"focussash","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"81/168","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"157/157","active":false,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false}]},"rqid":28}
+|
+|t:|1797053416
+|switch|p1a: Dragonite|Dragonite-Mega, L50, F|81/168
+|move|p2a: Corviknight|Body Press|p1a: Dragonite
+|-resisted|p1a: Dragonite|1
+|-damage|p1a: Dragonite|61/168
+|
+|upkeep
+|turn|11
+|request|{"active":[{"moves":[{"move":"Dragon Dance","id":"dragondance","pp":20,"maxpp":20,"target":"self","disabled":false},{"move":"Extreme Speed","id":"extremespeed","pp":7,"maxpp":8,"target":"normal","disabled":false},{"move":"Earthquake","id":"earthquake","pp":10,"maxpp":12,"target":"allAdjacent","disabled":false},{"move":"Fire Punch","id":"firepunch","pp":15,"maxpp":16,"target":"normal","disabled":false}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"61/168","active":true,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"137/137","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"focussash","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false},{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"157/157","active":false,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false}]},"rqid":30}
+|
+|t:|1797053416
+|switch|p1a: Toxapex|Toxapex, L50, F|157/157
+|move|p2a: Corviknight|Bulk Up|p2a: Corviknight
+|-boost|p2a: Corviknight|atk|1
+|-boost|p2a: Corviknight|def|1
+|
+|upkeep
+|turn|12
+|request|{"active":[{"moves":[{"move":"Toxic","id":"toxic","pp":12,"maxpp":12,"target":"normal","disabled":false},{"move":"Recover","id":"recover","pp":8,"maxpp":8,"target":"self","disabled":false},{"move":"Haze","id":"haze","pp":20,"maxpp":20,"target":"all","disabled":false},{"move":"Baneful Bunker","id":"banefulbunker","pp":8,"maxpp":8,"target":"self","disabled":false}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"157/157","active":true,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"137/137","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"focussash","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"61/168","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false}]},"rqid":32}
+|
+|t:|1797053416
+|move|p2a: Corviknight|Bulk Up|p2a: Corviknight
+|-boost|p2a: Corviknight|atk|1
+|-boost|p2a: Corviknight|def|1
+|move|p1a: Toxapex|Toxic|p2a: Corviknight
+|-immune|p2a: Corviknight
+|
+|upkeep
+|turn|13
+|request|{"active":[{"moves":[{"move":"Toxic","id":"toxic","pp":11,"maxpp":12,"target":"normal","disabled":false},{"move":"Recover","id":"recover","pp":8,"maxpp":8,"target":"self","disabled":false},{"move":"Haze","id":"haze","pp":20,"maxpp":20,"target":"all","disabled":false},{"move":"Baneful Bunker","id":"banefulbunker","pp":8,"maxpp":8,"target":"self","disabled":false}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"157/157","active":true,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"137/137","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"focussash","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"61/168","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false}]},"rqid":34}
+|
+|t:|1797053416
+|switch|p1a: Gengar|Gengar, L50, F|137/137
+|move|p2a: Corviknight|Roost||[still]
+|-fail|p2a: Corviknight|heal
+|
+|upkeep
+|turn|14
+|request|{"active":[{"moves":[{"move":"Shadow Ball","id":"shadowball","pp":15,"maxpp":16,"target":"normal","disabled":false},{"move":"Sludge Bomb","id":"sludgebomb","pp":11,"maxpp":12,"target":"normal","disabled":false},{"move":"Focus Blast","id":"focusblast","pp":8,"maxpp":8,"target":"normal","disabled":false},{"move":"Will-O-Wisp","id":"willowisp","pp":16,"maxpp":16,"target":"normal","disabled":false}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"137/137","active":true,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"focussash","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false},{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"157/157","active":false,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"61/168","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false}]},"rqid":36}
+|
+|t:|1797053416
+|move|p1a: Gengar|Shadow Ball|p2a: Corviknight
+|-damage|p2a: Corviknight|60/100
+|move|p2a: Corviknight|Roost|p2a: Corviknight
+|-heal|p2a: Corviknight|100/100
+|-singleturn|p2a: Corviknight|move: Roost
+|
+|upkeep
+|turn|15
+|request|{"active":[{"moves":[{"move":"Shadow Ball","id":"shadowball","pp":14,"maxpp":16,"target":"normal","disabled":false},{"move":"Sludge Bomb","id":"sludgebomb","pp":11,"maxpp":12,"target":"normal","disabled":false},{"move":"Focus Blast","id":"focusblast","pp":8,"maxpp":8,"target":"normal","disabled":false},{"move":"Will-O-Wisp","id":"willowisp","pp":16,"maxpp":16,"target":"normal","disabled":false}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"137/137","active":true,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"focussash","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false},{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"157/157","active":false,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"61/168","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false}]},"rqid":38}
+|
+|t:|1797053416
+|move|p1a: Gengar|Focus Blast|p2a: Corviknight
+|-damage|p2a: Corviknight|60/100
+|move|p2a: Corviknight|Bulk Up|p2a: Corviknight
+|-boost|p2a: Corviknight|atk|1
+|-boost|p2a: Corviknight|def|1
+|
+|-heal|p2a: Corviknight|65/100|[from] item: Leftovers
+|upkeep
+|turn|16
+|request|{"active":[{"moves":[{"move":"Shadow Ball","id":"shadowball","pp":14,"maxpp":16,"target":"normal","disabled":false},{"move":"Sludge Bomb","id":"sludgebomb","pp":11,"maxpp":12,"target":"normal","disabled":false},{"move":"Focus Blast","id":"focusblast","pp":7,"maxpp":8,"target":"normal","disabled":false},{"move":"Will-O-Wisp","id":"willowisp","pp":16,"maxpp":16,"target":"normal","disabled":false}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"137/137","active":true,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"focussash","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false},{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"157/157","active":false,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"61/168","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false}]},"rqid":40}
+|
+|t:|1797053416
+|move|p1a: Gengar|Shadow Ball|p2a: Corviknight
+|-damage|p2a: Corviknight|27/100
+|move|p2a: Corviknight|Brave Bird|p1a: Gengar
+|-enditem|p1a: Gengar|Focus Sash
+|-damage|p1a: Gengar|1/137
+|-damage|p2a: Corviknight|5/100|[from] Recoil
+|
+|-heal|p2a: Corviknight|11/100|[from] item: Leftovers
+|upkeep
+|turn|17
+|request|{"active":[{"moves":[{"move":"Shadow Ball","id":"shadowball","pp":13,"maxpp":16,"target":"normal","disabled":false},{"move":"Sludge Bomb","id":"sludgebomb","pp":11,"maxpp":12,"target":"normal","disabled":false},{"move":"Focus Blast","id":"focusblast","pp":7,"maxpp":8,"target":"normal","disabled":false},{"move":"Will-O-Wisp","id":"willowisp","pp":16,"maxpp":16,"target":"normal","disabled":false}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"1/137","active":true,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false},{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"157/157","active":false,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"61/168","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false}]},"rqid":42}
+|
+|t:|1797053416
+|move|p1a: Gengar|Sludge Bomb|p2a: Corviknight
+|-immune|p2a: Corviknight
+|move|p2a: Corviknight|Roost|p2a: Corviknight
+|-heal|p2a: Corviknight|61/100
+|-singleturn|p2a: Corviknight|move: Roost
+|
+|-heal|p2a: Corviknight|67/100|[from] item: Leftovers
+|upkeep
+|turn|18
+|request|{"active":[{"moves":[{"move":"Shadow Ball","id":"shadowball","pp":13,"maxpp":16,"target":"normal","disabled":false},{"move":"Sludge Bomb","id":"sludgebomb","pp":10,"maxpp":12,"target":"normal","disabled":false},{"move":"Focus Blast","id":"focusblast","pp":7,"maxpp":8,"target":"normal","disabled":false},{"move":"Will-O-Wisp","id":"willowisp","pp":16,"maxpp":16,"target":"normal","disabled":false}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"1/137","active":true,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false},{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"157/157","active":false,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"61/168","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false}]},"rqid":44}
+|
+|t:|1797053416
+|switch|p1a: Dragonite|Dragonite-Mega, L50, F|61/168
+|move|p2a: Corviknight|Body Press|p1a: Dragonite
+|-resisted|p1a: Dragonite|1
+|-crit|p1a: Dragonite
+|-damage|p1a: Dragonite|0 fnt
+|faint|p1a: Dragonite
+|
+|-heal|p2a: Corviknight|73/100|[from] item: Leftovers
+|upkeep
+|request|{"forceSwitch":[true],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"0 fnt","active":true,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"157/157","active":false,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"1/137","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false}]},"noCancel":true,"rqid":46}
+|
+|t:|1797053416
+|switch|p1a: Toxapex|Toxapex, L50, F|157/157
+|turn|19
+|request|{"active":[{"moves":[{"move":"Toxic","id":"toxic","pp":11,"maxpp":12,"target":"normal","disabled":false},{"move":"Recover","id":"recover","pp":8,"maxpp":8,"target":"self","disabled":false},{"move":"Haze","id":"haze","pp":20,"maxpp":20,"target":"all","disabled":false},{"move":"Baneful Bunker","id":"banefulbunker","pp":8,"maxpp":8,"target":"self","disabled":false}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"157/157","active":true,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"0 fnt","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"1/137","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false}]},"rqid":48}
+|
+|t:|1797053416
+|move|p2a: Corviknight|Bulk Up|p2a: Corviknight
+|-boost|p2a: Corviknight|atk|1
+|-boost|p2a: Corviknight|def|1
+|move|p1a: Toxapex|Toxic|p2a: Corviknight
+|-immune|p2a: Corviknight
+|
+|-heal|p2a: Corviknight|79/100|[from] item: Leftovers
+|upkeep
+|turn|20
+|request|{"active":[{"moves":[{"move":"Toxic","id":"toxic","pp":10,"maxpp":12,"target":"normal","disabled":false},{"move":"Recover","id":"recover","pp":8,"maxpp":8,"target":"self","disabled":false},{"move":"Haze","id":"haze","pp":20,"maxpp":20,"target":"all","disabled":false},{"move":"Baneful Bunker","id":"banefulbunker","pp":8,"maxpp":8,"target":"self","disabled":false}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"157/157","active":true,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"0 fnt","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"1/137","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false}]},"rqid":50}
+|
+|t:|1797053416
+|move|p2a: Corviknight|Body Press|p1a: Toxapex
+|-resisted|p1a: Toxapex|1
+|-damage|p1a: Toxapex|119/157
+|move|p1a: Toxapex|Toxic|p2a: Corviknight
+|-immune|p2a: Corviknight
+|
+|-heal|p2a: Corviknight|84/100|[from] item: Leftovers
+|-heal|p1a: Toxapex|128/157|[from] item: Leftovers
+|upkeep
+|turn|21
+|request|{"active":[{"moves":[{"move":"Toxic","id":"toxic","pp":9,"maxpp":12,"target":"normal","disabled":false},{"move":"Recover","id":"recover","pp":8,"maxpp":8,"target":"self","disabled":false},{"move":"Haze","id":"haze","pp":20,"maxpp":20,"target":"all","disabled":false},{"move":"Baneful Bunker","id":"banefulbunker","pp":8,"maxpp":8,"target":"self","disabled":false}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"128/157","active":true,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"0 fnt","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"1/137","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false}]},"rqid":52}
+|
+|t:|1797053416
+|-heal|p1a: Toxapex|157/157|[from] ability: Regenerator|[silent]
+|switch|p1a: Gengar|Gengar, L50, F|1/137
+|move|p2a: Corviknight|Bulk Up|p2a: Corviknight
+|-boost|p2a: Corviknight|atk|1
+|-boost|p2a: Corviknight|def|1
+|
+|-heal|p2a: Corviknight|90/100|[from] item: Leftovers
+|upkeep
+|turn|22
+|request|{"active":[{"moves":[{"move":"Shadow Ball","id":"shadowball","pp":13,"maxpp":16,"target":"normal","disabled":false},{"move":"Sludge Bomb","id":"sludgebomb","pp":10,"maxpp":12,"target":"normal","disabled":false},{"move":"Focus Blast","id":"focusblast","pp":7,"maxpp":8,"target":"normal","disabled":false},{"move":"Will-O-Wisp","id":"willowisp","pp":16,"maxpp":16,"target":"normal","disabled":false}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"1/137","active":true,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"0 fnt","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"157/157","active":false,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false}]},"rqid":54}
+|
+|t:|1797053416
+|move|p1a: Gengar|Will-O-Wisp|p2a: Corviknight
+|-status|p2a: Corviknight|brn
+|move|p2a: Corviknight|Brave Bird|p1a: Gengar
+|-damage|p1a: Gengar|0 fnt
+|-start|p2a: Corviknight|Disable|Brave Bird|[from] ability: Cursed Body|[of] p1a: Gengar
+|faint|p1a: Gengar
+|-damage|p2a: Corviknight|90/100 brn|[from] Recoil
+|
+|-heal|p2a: Corviknight|96/100 brn|[from] item: Leftovers
+|-damage|p2a: Corviknight|90/100 brn|[from] brn
+|upkeep
+|request|{"forceSwitch":[true],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"0 fnt","active":true,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"0 fnt","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"157/157","active":false,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false}]},"noCancel":true,"rqid":56}
+|
+|t:|1797053416
+|switch|p1a: Toxapex|Toxapex, L50, F|157/157
+|turn|23
+|request|{"active":[{"moves":[{"move":"Toxic","id":"toxic","pp":9,"maxpp":12,"target":"normal","disabled":false},{"move":"Recover","id":"recover","pp":8,"maxpp":8,"target":"self","disabled":false},{"move":"Haze","id":"haze","pp":20,"maxpp":20,"target":"all","disabled":false},{"move":"Baneful Bunker","id":"banefulbunker","pp":8,"maxpp":8,"target":"self","disabled":false}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"157/157","active":true,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"0 fnt","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"0 fnt","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false}]},"rqid":58}
+|
+|t:|1797053416
+|move|p2a: Corviknight|Bulk Up|p2a: Corviknight
+|-boost|p2a: Corviknight|atk|1
+|-boost|p2a: Corviknight|def|1
+|move|p1a: Toxapex|Recover||[still]
+|-fail|p1a: Toxapex|heal
+|
+|-heal|p2a: Corviknight|96/100 brn|[from] item: Leftovers
+|-damage|p2a: Corviknight|90/100 brn|[from] brn
+|upkeep
+|turn|24
+|request|{"active":[{"moves":[{"move":"Toxic","id":"toxic","pp":9,"maxpp":12,"target":"normal","disabled":false},{"move":"Recover","id":"recover","pp":7,"maxpp":8,"target":"self","disabled":false},{"move":"Haze","id":"haze","pp":20,"maxpp":20,"target":"all","disabled":false},{"move":"Baneful Bunker","id":"banefulbunker","pp":8,"maxpp":8,"target":"self","disabled":false}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"157/157","active":true,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"0 fnt","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"0 fnt","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false}]},"rqid":60}
+|
+|t:|1797053416
+|move|p2a: Corviknight|Roost|p2a: Corviknight
+|-heal|p2a: Corviknight|100/100 brn
+|-singleturn|p2a: Corviknight|move: Roost
+|move|p1a: Toxapex|Toxic||[still]
+|-fail|p1a: Toxapex
+|
+|-damage|p2a: Corviknight|94/100 brn|[from] brn
+|upkeep
+|turn|25
+|request|{"active":[{"moves":[{"move":"Toxic","id":"toxic","pp":8,"maxpp":12,"target":"normal","disabled":false},{"move":"Recover","id":"recover","pp":7,"maxpp":8,"target":"self","disabled":false},{"move":"Haze","id":"haze","pp":20,"maxpp":20,"target":"all","disabled":false},{"move":"Baneful Bunker","id":"banefulbunker","pp":8,"maxpp":8,"target":"self","disabled":false}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"157/157","active":true,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"0 fnt","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"0 fnt","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false}]},"rqid":62}
+|
+|t:|1797053416
+|move|p2a: Corviknight|Body Press|p1a: Toxapex
+|-resisted|p1a: Toxapex|1
+|-damage|p1a: Toxapex|132/157
+|move|p1a: Toxapex|Toxic||[still]
+|-fail|p1a: Toxapex
+|
+|-heal|p2a: Corviknight|100/100 brn|[from] item: Leftovers
+|-heal|p1a: Toxapex|141/157|[from] item: Leftovers
+|-damage|p2a: Corviknight|94/100 brn|[from] brn
+|-end|p2a: Corviknight|Disable
+|upkeep
+|turn|26
+|request|{"active":[{"moves":[{"move":"Toxic","id":"toxic","pp":7,"maxpp":12,"target":"normal","disabled":false},{"move":"Recover","id":"recover","pp":7,"maxpp":8,"target":"self","disabled":false},{"move":"Haze","id":"haze","pp":20,"maxpp":20,"target":"all","disabled":false},{"move":"Baneful Bunker","id":"banefulbunker","pp":8,"maxpp":8,"target":"self","disabled":false}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"141/157","active":true,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"0 fnt","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"0 fnt","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false}]},"rqid":64}
+|
+|t:|1797053416
+|move|p2a: Corviknight|Body Press|p1a: Toxapex
+|-resisted|p1a: Toxapex|1
+|-damage|p1a: Toxapex|117/157
+|move|p1a: Toxapex|Recover|p1a: Toxapex
+|-heal|p1a: Toxapex|157/157
+|
+|-heal|p2a: Corviknight|100/100 brn|[from] item: Leftovers
+|-damage|p2a: Corviknight|94/100 brn|[from] brn
+|upkeep
+|turn|27
+|request|{"active":[{"moves":[{"move":"Toxic","id":"toxic","pp":7,"maxpp":12,"target":"normal","disabled":false},{"move":"Recover","id":"recover","pp":6,"maxpp":8,"target":"self","disabled":false},{"move":"Haze","id":"haze","pp":20,"maxpp":20,"target":"all","disabled":false},{"move":"Baneful Bunker","id":"banefulbunker","pp":8,"maxpp":8,"target":"self","disabled":false}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"157/157","active":true,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"0 fnt","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"0 fnt","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false}]},"rqid":66}
+|
+|t:|1797053416
+|move|p2a: Corviknight|Roost|p2a: Corviknight
+|-heal|p2a: Corviknight|100/100 brn
+|-singleturn|p2a: Corviknight|move: Roost
+|move|p1a: Toxapex|Haze|p1a: Toxapex
+|-clearallboost
+|
+|-damage|p2a: Corviknight|94/100 brn|[from] brn
+|upkeep
+|turn|28
+|request|{"active":[{"moves":[{"move":"Toxic","id":"toxic","pp":7,"maxpp":12,"target":"normal","disabled":false},{"move":"Recover","id":"recover","pp":6,"maxpp":8,"target":"self","disabled":false},{"move":"Haze","id":"haze","pp":19,"maxpp":20,"target":"all","disabled":false},{"move":"Baneful Bunker","id":"banefulbunker","pp":8,"maxpp":8,"target":"self","disabled":false}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"157/157","active":true,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"0 fnt","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"0 fnt","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false}]},"rqid":68}
+|
+|t:|1797053416
+|move|p2a: Corviknight|Bulk Up|p2a: Corviknight
+|-boost|p2a: Corviknight|atk|1
+|-boost|p2a: Corviknight|def|1
+|move|p1a: Toxapex|Haze|p1a: Toxapex
+|-clearallboost
+|
+|-heal|p2a: Corviknight|100/100 brn|[from] item: Leftovers
+|-damage|p2a: Corviknight|94/100 brn|[from] brn
+|upkeep
+|turn|29
+|request|{"active":[{"moves":[{"move":"Toxic","id":"toxic","pp":7,"maxpp":12,"target":"normal","disabled":false},{"move":"Recover","id":"recover","pp":6,"maxpp":8,"target":"self","disabled":false},{"move":"Haze","id":"haze","pp":18,"maxpp":20,"target":"all","disabled":false},{"move":"Baneful Bunker","id":"banefulbunker","pp":8,"maxpp":8,"target":"self","disabled":false}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"157/157","active":true,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"0 fnt","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"0 fnt","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false}]},"rqid":70}
+|
+|t:|1797053416
+|move|p1a: Toxapex|Baneful Bunker|p1a: Toxapex
+|-singleturn|p1a: Toxapex|move: Protect
+|move|p2a: Corviknight|Brave Bird|p1a: Toxapex
+|-activate|p1a: Toxapex|move: Protect
+|
+|-heal|p2a: Corviknight|100/100 brn|[from] item: Leftovers
+|-damage|p2a: Corviknight|94/100 brn|[from] brn
+|upkeep
+|turn|30
+|request|{"active":[{"moves":[{"move":"Toxic","id":"toxic","pp":7,"maxpp":12,"target":"normal","disabled":false},{"move":"Recover","id":"recover","pp":6,"maxpp":8,"target":"self","disabled":false},{"move":"Haze","id":"haze","pp":18,"maxpp":20,"target":"all","disabled":false},{"move":"Baneful Bunker","id":"banefulbunker","pp":7,"maxpp":8,"target":"self","disabled":false}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"157/157","active":true,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"0 fnt","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"0 fnt","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false}]},"rqid":72}
+|
+|t:|1797053416
+|move|p2a: Corviknight|Bulk Up|p2a: Corviknight
+|-boost|p2a: Corviknight|atk|1
+|-boost|p2a: Corviknight|def|1
+|move|p1a: Toxapex|Recover||[still]
+|-fail|p1a: Toxapex|heal
+|
+|-heal|p2a: Corviknight|100/100 brn|[from] item: Leftovers
+|-damage|p2a: Corviknight|94/100 brn|[from] brn
+|upkeep
+|turn|31
+|request|{"active":[{"moves":[{"move":"Toxic","id":"toxic","pp":7,"maxpp":12,"target":"normal","disabled":false},{"move":"Recover","id":"recover","pp":5,"maxpp":8,"target":"self","disabled":false},{"move":"Haze","id":"haze","pp":18,"maxpp":20,"target":"all","disabled":false},{"move":"Baneful Bunker","id":"banefulbunker","pp":7,"maxpp":8,"target":"self","disabled":false}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"157/157","active":true,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"0 fnt","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"0 fnt","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false}]},"rqid":74}
+|
+|t:|1797053416
+|move|p2a: Corviknight|Body Press|p1a: Toxapex
+|-resisted|p1a: Toxapex|1
+|-damage|p1a: Toxapex|148/157
+|move|p1a: Toxapex|Recover|p1a: Toxapex
+|-heal|p1a: Toxapex|157/157
+|
+|-heal|p2a: Corviknight|100/100 brn|[from] item: Leftovers
+|-damage|p2a: Corviknight|94/100 brn|[from] brn
+|upkeep
+|turn|32
+|request|{"active":[{"moves":[{"move":"Toxic","id":"toxic","pp":7,"maxpp":12,"target":"normal","disabled":false},{"move":"Recover","id":"recover","pp":4,"maxpp":8,"target":"self","disabled":false},{"move":"Haze","id":"haze","pp":18,"maxpp":20,"target":"all","disabled":false},{"move":"Baneful Bunker","id":"banefulbunker","pp":7,"maxpp":8,"target":"self","disabled":false}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"157/157","active":true,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"0 fnt","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"0 fnt","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false}]},"rqid":76}
+|
+|t:|1797053416
+|move|p2a: Corviknight|Roost|p2a: Corviknight
+|-heal|p2a: Corviknight|100/100 brn
+|-singleturn|p2a: Corviknight|move: Roost
+|move|p1a: Toxapex|Toxic||[still]
+|-fail|p1a: Toxapex
+|
+|-damage|p2a: Corviknight|94/100 brn|[from] brn
+|upkeep
+|turn|33
+|request|{"active":[{"moves":[{"move":"Toxic","id":"toxic","pp":6,"maxpp":12,"target":"normal","disabled":false},{"move":"Recover","id":"recover","pp":4,"maxpp":8,"target":"self","disabled":false},{"move":"Haze","id":"haze","pp":18,"maxpp":20,"target":"all","disabled":false},{"move":"Baneful Bunker","id":"banefulbunker","pp":7,"maxpp":8,"target":"self","disabled":false}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"157/157","active":true,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"0 fnt","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"0 fnt","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false}]},"rqid":78}
+|
+|t:|1797053416
+|move|p2a: Corviknight|Body Press|p1a: Toxapex
+|-resisted|p1a: Toxapex|1
+|-damage|p1a: Toxapex|148/157
+|move|p1a: Toxapex|Toxic||[still]
+|-fail|p1a: Toxapex
+|
+|-heal|p2a: Corviknight|100/100 brn|[from] item: Leftovers
+|-heal|p1a: Toxapex|157/157|[from] item: Leftovers
+|-damage|p2a: Corviknight|94/100 brn|[from] brn
+|upkeep
+|turn|34
+|request|{"active":[{"moves":[{"move":"Toxic","id":"toxic","pp":5,"maxpp":12,"target":"normal","disabled":false},{"move":"Recover","id":"recover","pp":4,"maxpp":8,"target":"self","disabled":false},{"move":"Haze","id":"haze","pp":18,"maxpp":20,"target":"all","disabled":false},{"move":"Baneful Bunker","id":"banefulbunker","pp":7,"maxpp":8,"target":"self","disabled":false}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"157/157","active":true,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"0 fnt","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"0 fnt","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false}]},"rqid":80}
+|
+|t:|1797053416
+|move|p1a: Toxapex|Baneful Bunker|p1a: Toxapex
+|-singleturn|p1a: Toxapex|move: Protect
+|move|p2a: Corviknight|Brave Bird|p1a: Toxapex
+|-activate|p1a: Toxapex|move: Protect
+|
+|-heal|p2a: Corviknight|100/100 brn|[from] item: Leftovers
+|-damage|p2a: Corviknight|94/100 brn|[from] brn
+|upkeep
+|turn|35
+|request|{"active":[{"moves":[{"move":"Toxic","id":"toxic","pp":5,"maxpp":12,"target":"normal","disabled":false},{"move":"Recover","id":"recover","pp":4,"maxpp":8,"target":"self","disabled":false},{"move":"Haze","id":"haze","pp":18,"maxpp":20,"target":"all","disabled":false},{"move":"Baneful Bunker","id":"banefulbunker","pp":6,"maxpp":8,"target":"self","disabled":false}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"157/157","active":true,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"0 fnt","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"0 fnt","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false}]},"rqid":82}
+|
+|t:|1797053416
+|move|p2a: Corviknight|Brave Bird|p1a: Toxapex
+|-damage|p1a: Toxapex|131/157
+|-damage|p2a: Corviknight|89/100 brn|[from] Recoil
+|move|p1a: Toxapex|Haze|p1a: Toxapex
+|-clearallboost
+|
+|-heal|p2a: Corviknight|95/100 brn|[from] item: Leftovers
+|-heal|p1a: Toxapex|140/157|[from] item: Leftovers
+|-damage|p2a: Corviknight|89/100 brn|[from] brn
+|upkeep
+|turn|36
+|request|{"active":[{"moves":[{"move":"Toxic","id":"toxic","pp":5,"maxpp":12,"target":"normal","disabled":false},{"move":"Recover","id":"recover","pp":4,"maxpp":8,"target":"self","disabled":false},{"move":"Haze","id":"haze","pp":17,"maxpp":20,"target":"all","disabled":false},{"move":"Baneful Bunker","id":"banefulbunker","pp":6,"maxpp":8,"target":"self","disabled":false}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"140/157","active":true,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"0 fnt","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"0 fnt","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false}]},"rqid":84}
+|
+|t:|1797053416
+|move|p2a: Corviknight|Bulk Up|p2a: Corviknight
+|-boost|p2a: Corviknight|atk|1
+|-boost|p2a: Corviknight|def|1
+|move|p1a: Toxapex|Recover|p1a: Toxapex
+|-heal|p1a: Toxapex|157/157
+|
+|-heal|p2a: Corviknight|95/100 brn|[from] item: Leftovers
+|-damage|p2a: Corviknight|89/100 brn|[from] brn
+|upkeep
+|turn|37
+|request|{"active":[{"moves":[{"move":"Toxic","id":"toxic","pp":5,"maxpp":12,"target":"normal","disabled":false},{"move":"Recover","id":"recover","pp":3,"maxpp":8,"target":"self","disabled":false},{"move":"Haze","id":"haze","pp":17,"maxpp":20,"target":"all","disabled":false},{"move":"Baneful Bunker","id":"banefulbunker","pp":6,"maxpp":8,"target":"self","disabled":false}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"157/157","active":true,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"0 fnt","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"0 fnt","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false}]},"rqid":86}
+|
+|t:|1797053416
+|move|p2a: Corviknight|Bulk Up|p2a: Corviknight
+|-boost|p2a: Corviknight|atk|1
+|-boost|p2a: Corviknight|def|1
+|move|p1a: Toxapex|Toxic||[still]
+|-fail|p1a: Toxapex
+|
+|-heal|p2a: Corviknight|95/100 brn|[from] item: Leftovers
+|-damage|p2a: Corviknight|89/100 brn|[from] brn
+|upkeep
+|turn|38
+|request|{"active":[{"moves":[{"move":"Toxic","id":"toxic","pp":4,"maxpp":12,"target":"normal","disabled":false},{"move":"Recover","id":"recover","pp":3,"maxpp":8,"target":"self","disabled":false},{"move":"Haze","id":"haze","pp":17,"maxpp":20,"target":"all","disabled":false},{"move":"Baneful Bunker","id":"banefulbunker","pp":6,"maxpp":8,"target":"self","disabled":false}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"157/157","active":true,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"0 fnt","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"0 fnt","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false}]},"rqid":88}
+|
+|t:|1797053416
+|move|p1a: Toxapex|Baneful Bunker|p1a: Toxapex
+|-singleturn|p1a: Toxapex|move: Protect
+|move|p2a: Corviknight|Brave Bird|p1a: Toxapex
+|-activate|p1a: Toxapex|move: Protect
+|
+|-heal|p2a: Corviknight|95/100 brn|[from] item: Leftovers
+|-damage|p2a: Corviknight|89/100 brn|[from] brn
+|upkeep
+|turn|39
+|request|{"active":[{"moves":[{"move":"Toxic","id":"toxic","pp":4,"maxpp":12,"target":"normal","disabled":false},{"move":"Recover","id":"recover","pp":3,"maxpp":8,"target":"self","disabled":false},{"move":"Haze","id":"haze","pp":17,"maxpp":20,"target":"all","disabled":false},{"move":"Baneful Bunker","id":"banefulbunker","pp":5,"maxpp":8,"target":"self","disabled":false}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"157/157","active":true,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"0 fnt","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"0 fnt","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false}]},"rqid":90}
+|
+|t:|1797053416
+|move|p2a: Corviknight|Bulk Up|p2a: Corviknight
+|-boost|p2a: Corviknight|atk|1
+|-boost|p2a: Corviknight|def|1
+|move|p1a: Toxapex|Recover||[still]
+|-fail|p1a: Toxapex|heal
+|
+|-heal|p2a: Corviknight|95/100 brn|[from] item: Leftovers
+|-damage|p2a: Corviknight|89/100 brn|[from] brn
+|upkeep
+|turn|40
+|request|{"active":[{"moves":[{"move":"Toxic","id":"toxic","pp":4,"maxpp":12,"target":"normal","disabled":false},{"move":"Recover","id":"recover","pp":2,"maxpp":8,"target":"self","disabled":false},{"move":"Haze","id":"haze","pp":17,"maxpp":20,"target":"all","disabled":false},{"move":"Baneful Bunker","id":"banefulbunker","pp":5,"maxpp":8,"target":"self","disabled":false}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"157/157","active":true,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"0 fnt","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"0 fnt","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false}]},"rqid":92}
+|
+|t:|1797053416
+|move|p1a: Toxapex|Baneful Bunker|p1a: Toxapex
+|-singleturn|p1a: Toxapex|move: Protect
+|move|p2a: Corviknight|Body Press|p1a: Toxapex
+|-activate|p1a: Toxapex|move: Protect
+|
+|-heal|p2a: Corviknight|95/100 brn|[from] item: Leftovers
+|-damage|p2a: Corviknight|89/100 brn|[from] brn
+|upkeep
+|turn|41
+|request|{"active":[{"moves":[{"move":"Toxic","id":"toxic","pp":4,"maxpp":12,"target":"normal","disabled":false},{"move":"Recover","id":"recover","pp":2,"maxpp":8,"target":"self","disabled":false},{"move":"Haze","id":"haze","pp":17,"maxpp":20,"target":"all","disabled":false},{"move":"Baneful Bunker","id":"banefulbunker","pp":4,"maxpp":8,"target":"self","disabled":false}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"157/157","active":true,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"0 fnt","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"0 fnt","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false}]},"rqid":94}
+|
+|t:|1797053416
+|move|p2a: Corviknight|Brave Bird|p1a: Toxapex
+|-damage|p1a: Toxapex|113/157
+|-damage|p2a: Corviknight|82/100 brn|[from] Recoil
+|move|p1a: Toxapex|Toxic||[still]
+|-fail|p1a: Toxapex
+|
+|-heal|p2a: Corviknight|88/100 brn|[from] item: Leftovers
+|-heal|p1a: Toxapex|122/157|[from] item: Leftovers
+|-damage|p2a: Corviknight|82/100 brn|[from] brn
+|upkeep
+|turn|42
+|request|{"active":[{"moves":[{"move":"Toxic","id":"toxic","pp":3,"maxpp":12,"target":"normal","disabled":false},{"move":"Recover","id":"recover","pp":2,"maxpp":8,"target":"self","disabled":false},{"move":"Haze","id":"haze","pp":17,"maxpp":20,"target":"all","disabled":false},{"move":"Baneful Bunker","id":"banefulbunker","pp":4,"maxpp":8,"target":"self","disabled":false}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"122/157","active":true,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"0 fnt","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"0 fnt","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false}]},"rqid":96}
+|
+|t:|1797053416
+|move|p1a: Toxapex|Baneful Bunker|p1a: Toxapex
+|-singleturn|p1a: Toxapex|move: Protect
+|move|p2a: Corviknight|Brave Bird|p1a: Toxapex
+|-activate|p1a: Toxapex|move: Protect
+|
+|-heal|p2a: Corviknight|88/100 brn|[from] item: Leftovers
+|-heal|p1a: Toxapex|131/157|[from] item: Leftovers
+|-damage|p2a: Corviknight|82/100 brn|[from] brn
+|upkeep
+|turn|43
+|request|{"active":[{"moves":[{"move":"Toxic","id":"toxic","pp":3,"maxpp":12,"target":"normal","disabled":false},{"move":"Recover","id":"recover","pp":2,"maxpp":8,"target":"self","disabled":false},{"move":"Haze","id":"haze","pp":17,"maxpp":20,"target":"all","disabled":false},{"move":"Baneful Bunker","id":"banefulbunker","pp":3,"maxpp":8,"target":"self","disabled":false}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"131/157","active":true,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"0 fnt","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"0 fnt","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false}]},"rqid":98}
+|
+|t:|1797053416
+|move|p2a: Corviknight|Body Press|p1a: Toxapex
+|-resisted|p1a: Toxapex|1
+|-damage|p1a: Toxapex|116/157
+|move|p1a: Toxapex|Toxic||[still]
+|-fail|p1a: Toxapex
+|
+|-heal|p2a: Corviknight|88/100 brn|[from] item: Leftovers
+|-heal|p1a: Toxapex|125/157|[from] item: Leftovers
+|-damage|p2a: Corviknight|82/100 brn|[from] brn
+|upkeep
+|turn|44
+|request|{"active":[{"moves":[{"move":"Toxic","id":"toxic","pp":2,"maxpp":12,"target":"normal","disabled":false},{"move":"Recover","id":"recover","pp":2,"maxpp":8,"target":"self","disabled":false},{"move":"Haze","id":"haze","pp":17,"maxpp":20,"target":"all","disabled":false},{"move":"Baneful Bunker","id":"banefulbunker","pp":3,"maxpp":8,"target":"self","disabled":false}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"125/157","active":true,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"0 fnt","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"0 fnt","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false}]},"rqid":100}
+|
+|t:|1797053416
+|move|p2a: Corviknight|Body Press|p1a: Toxapex
+|-resisted|p1a: Toxapex|1
+|-damage|p1a: Toxapex|111/157
+|move|p1a: Toxapex|Toxic||[still]
+|-fail|p1a: Toxapex
+|
+|-heal|p2a: Corviknight|88/100 brn|[from] item: Leftovers
+|-heal|p1a: Toxapex|120/157|[from] item: Leftovers
+|-damage|p2a: Corviknight|82/100 brn|[from] brn
+|upkeep
+|turn|45
+|request|{"active":[{"moves":[{"move":"Toxic","id":"toxic","pp":1,"maxpp":12,"target":"normal","disabled":false},{"move":"Recover","id":"recover","pp":2,"maxpp":8,"target":"self","disabled":false},{"move":"Haze","id":"haze","pp":17,"maxpp":20,"target":"all","disabled":false},{"move":"Baneful Bunker","id":"banefulbunker","pp":3,"maxpp":8,"target":"self","disabled":false}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"120/157","active":true,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"0 fnt","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"0 fnt","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false}]},"rqid":102}
+|
+|t:|1797053416
+|move|p2a: Corviknight|Bulk Up|p2a: Corviknight
+|-boost|p2a: Corviknight|atk|1
+|-boost|p2a: Corviknight|def|1
+|move|p1a: Toxapex|Recover|p1a: Toxapex
+|-heal|p1a: Toxapex|157/157
+|
+|-heal|p2a: Corviknight|88/100 brn|[from] item: Leftovers
+|-damage|p2a: Corviknight|82/100 brn|[from] brn
+|upkeep
+|turn|46
+|request|{"active":[{"moves":[{"move":"Toxic","id":"toxic","pp":1,"maxpp":12,"target":"normal","disabled":false},{"move":"Recover","id":"recover","pp":1,"maxpp":8,"target":"self","disabled":false},{"move":"Haze","id":"haze","pp":17,"maxpp":20,"target":"all","disabled":false},{"move":"Baneful Bunker","id":"banefulbunker","pp":3,"maxpp":8,"target":"self","disabled":false}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"157/157","active":true,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"0 fnt","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"0 fnt","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false}]},"rqid":104}
+|
+|t:|1797053416
+|move|p2a: Corviknight|Body Press|p1a: Toxapex
+|-resisted|p1a: Toxapex|1
+|-damage|p1a: Toxapex|137/157
+|move|p1a: Toxapex|Haze|p1a: Toxapex
+|-clearallboost
+|
+|-heal|p2a: Corviknight|88/100 brn|[from] item: Leftovers
+|-heal|p1a: Toxapex|146/157|[from] item: Leftovers
+|-damage|p2a: Corviknight|82/100 brn|[from] brn
+|upkeep
+|turn|47
+|request|{"active":[{"moves":[{"move":"Toxic","id":"toxic","pp":1,"maxpp":12,"target":"normal","disabled":false},{"move":"Recover","id":"recover","pp":1,"maxpp":8,"target":"self","disabled":false},{"move":"Haze","id":"haze","pp":16,"maxpp":20,"target":"all","disabled":false},{"move":"Baneful Bunker","id":"banefulbunker","pp":3,"maxpp":8,"target":"self","disabled":false}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"146/157","active":true,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"0 fnt","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"0 fnt","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false}]},"rqid":106}
+|
+|t:|1797053416
+|move|p2a: Corviknight|Bulk Up|p2a: Corviknight
+|-boost|p2a: Corviknight|atk|1
+|-boost|p2a: Corviknight|def|1
+|move|p1a: Toxapex|Recover|p1a: Toxapex
+|-heal|p1a: Toxapex|157/157
+|
+|-heal|p2a: Corviknight|88/100 brn|[from] item: Leftovers
+|-damage|p2a: Corviknight|82/100 brn|[from] brn
+|upkeep
+|turn|48
+|request|{"active":[{"moves":[{"move":"Toxic","id":"toxic","pp":1,"maxpp":12,"target":"normal","disabled":false},{"move":"Recover","id":"recover","pp":0,"maxpp":8,"target":"self","disabled":true},{"move":"Haze","id":"haze","pp":16,"maxpp":20,"target":"all","disabled":false},{"move":"Baneful Bunker","id":"banefulbunker","pp":3,"maxpp":8,"target":"self","disabled":false}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"157/157","active":true,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"0 fnt","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"0 fnt","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false}]},"rqid":108}
+|
+|t:|1797053416
+|move|p2a: Corviknight|Bulk Up|p2a: Corviknight
+|-boost|p2a: Corviknight|atk|1
+|-boost|p2a: Corviknight|def|1
+|move|p1a: Toxapex|Haze|p1a: Toxapex
+|-clearallboost
+|
+|-heal|p2a: Corviknight|88/100 brn|[from] item: Leftovers
+|-damage|p2a: Corviknight|82/100 brn|[from] brn
+|upkeep
+|turn|49
+|request|{"active":[{"moves":[{"move":"Toxic","id":"toxic","pp":1,"maxpp":12,"target":"normal","disabled":false},{"move":"Recover","id":"recover","pp":0,"maxpp":8,"target":"self","disabled":true},{"move":"Haze","id":"haze","pp":15,"maxpp":20,"target":"all","disabled":false},{"move":"Baneful Bunker","id":"banefulbunker","pp":3,"maxpp":8,"target":"self","disabled":false}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"157/157","active":true,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"0 fnt","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"0 fnt","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false}]},"rqid":110}
+|
+|t:|1797053416
+|move|p2a: Corviknight|Bulk Up|p2a: Corviknight
+|-boost|p2a: Corviknight|atk|1
+|-boost|p2a: Corviknight|def|1
+|move|p1a: Toxapex|Toxic||[still]
+|-fail|p1a: Toxapex
+|
+|-heal|p2a: Corviknight|88/100 brn|[from] item: Leftovers
+|-damage|p2a: Corviknight|82/100 brn|[from] brn
+|upkeep
+|turn|50
+|request|{"active":[{"moves":[{"move":"Toxic","id":"toxic","pp":0,"maxpp":12,"target":"normal","disabled":true},{"move":"Recover","id":"recover","pp":0,"maxpp":8,"target":"self","disabled":true},{"move":"Haze","id":"haze","pp":15,"maxpp":20,"target":"all","disabled":false},{"move":"Baneful Bunker","id":"banefulbunker","pp":3,"maxpp":8,"target":"self","disabled":false}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"157/157","active":true,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"0 fnt","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"0 fnt","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false}]},"rqid":112}
+|
+|t:|1797053416
+|move|p2a: Corviknight|Brave Bird|p1a: Toxapex
+|-damage|p1a: Toxapex|131/157
+|-damage|p2a: Corviknight|78/100 brn|[from] Recoil
+|move|p1a: Toxapex|Haze|p1a: Toxapex
+|-clearallboost
+|
+|-heal|p2a: Corviknight|83/100 brn|[from] item: Leftovers
+|-heal|p1a: Toxapex|140/157|[from] item: Leftovers
+|-damage|p2a: Corviknight|78/100 brn|[from] brn
+|upkeep
+|turn|51
+|request|{"active":[{"moves":[{"move":"Toxic","id":"toxic","pp":0,"maxpp":12,"target":"normal","disabled":true},{"move":"Recover","id":"recover","pp":0,"maxpp":8,"target":"self","disabled":true},{"move":"Haze","id":"haze","pp":14,"maxpp":20,"target":"all","disabled":false},{"move":"Baneful Bunker","id":"banefulbunker","pp":3,"maxpp":8,"target":"self","disabled":false}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"140/157","active":true,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"0 fnt","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"0 fnt","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false}]},"rqid":114}
+|
+|t:|1797053416
+|move|p1a: Toxapex|Baneful Bunker|p1a: Toxapex
+|-singleturn|p1a: Toxapex|move: Protect
+|move|p2a: Corviknight|Body Press|p1a: Toxapex
+|-activate|p1a: Toxapex|move: Protect
+|
+|-heal|p2a: Corviknight|83/100 brn|[from] item: Leftovers
+|-heal|p1a: Toxapex|149/157|[from] item: Leftovers
+|-damage|p2a: Corviknight|78/100 brn|[from] brn
+|upkeep
+|turn|52
+|request|{"active":[{"moves":[{"move":"Toxic","id":"toxic","pp":0,"maxpp":12,"target":"normal","disabled":true},{"move":"Recover","id":"recover","pp":0,"maxpp":8,"target":"self","disabled":true},{"move":"Haze","id":"haze","pp":14,"maxpp":20,"target":"all","disabled":false},{"move":"Baneful Bunker","id":"banefulbunker","pp":2,"maxpp":8,"target":"self","disabled":false}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"149/157","active":true,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"0 fnt","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"0 fnt","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false}]},"rqid":116}
+|
+|t:|1797053416
+|move|p1a: Toxapex|Baneful Bunker||[still]
+|-fail|p1a: Toxapex
+|move|p2a: Corviknight|Brave Bird|p1a: Toxapex
+|-damage|p1a: Toxapex|131/157
+|-damage|p2a: Corviknight|75/100 brn|[from] Recoil
+|
+|-heal|p2a: Corviknight|80/100 brn|[from] item: Leftovers
+|-heal|p1a: Toxapex|140/157|[from] item: Leftovers
+|-damage|p2a: Corviknight|75/100 brn|[from] brn
+|upkeep
+|turn|53
+|request|{"active":[{"moves":[{"move":"Toxic","id":"toxic","pp":0,"maxpp":12,"target":"normal","disabled":true},{"move":"Recover","id":"recover","pp":0,"maxpp":8,"target":"self","disabled":true},{"move":"Haze","id":"haze","pp":14,"maxpp":20,"target":"all","disabled":false},{"move":"Baneful Bunker","id":"banefulbunker","pp":1,"maxpp":8,"target":"self","disabled":false}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"140/157","active":true,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"0 fnt","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"0 fnt","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false}]},"rqid":118}
+|
+|t:|1797053416
+|move|p1a: Toxapex|Baneful Bunker|p1a: Toxapex
+|-singleturn|p1a: Toxapex|move: Protect
+|move|p2a: Corviknight|Bulk Up|p2a: Corviknight
+|-boost|p2a: Corviknight|atk|1
+|-boost|p2a: Corviknight|def|1
+|
+|-heal|p2a: Corviknight|80/100 brn|[from] item: Leftovers
+|-heal|p1a: Toxapex|149/157|[from] item: Leftovers
+|-damage|p2a: Corviknight|75/100 brn|[from] brn
+|upkeep
+|turn|54
+|request|{"active":[{"moves":[{"move":"Toxic","id":"toxic","pp":0,"maxpp":12,"target":"normal","disabled":true},{"move":"Recover","id":"recover","pp":0,"maxpp":8,"target":"self","disabled":true},{"move":"Haze","id":"haze","pp":14,"maxpp":20,"target":"all","disabled":false},{"move":"Baneful Bunker","id":"banefulbunker","pp":0,"maxpp":8,"target":"self","disabled":true}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"149/157","active":true,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"0 fnt","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"0 fnt","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false}]},"rqid":120}
+|
+|t:|1797053416
+|move|p2a: Corviknight|Bulk Up|p2a: Corviknight
+|-boost|p2a: Corviknight|atk|1
+|-boost|p2a: Corviknight|def|1
+|move|p1a: Toxapex|Haze|p1a: Toxapex
+|-clearallboost
+|
+|-heal|p2a: Corviknight|80/100 brn|[from] item: Leftovers
+|-heal|p1a: Toxapex|157/157|[from] item: Leftovers
+|-damage|p2a: Corviknight|75/100 brn|[from] brn
+|upkeep
+|turn|55
+|request|{"active":[{"moves":[{"move":"Toxic","id":"toxic","pp":0,"maxpp":12,"target":"normal","disabled":true},{"move":"Recover","id":"recover","pp":0,"maxpp":8,"target":"self","disabled":true},{"move":"Haze","id":"haze","pp":13,"maxpp":20,"target":"all","disabled":false},{"move":"Baneful Bunker","id":"banefulbunker","pp":0,"maxpp":8,"target":"self","disabled":true}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"157/157","active":true,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"0 fnt","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"0 fnt","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false}]},"rqid":122}
+|
+|t:|1797053416
+|move|p2a: Corviknight|Bulk Up|p2a: Corviknight
+|-boost|p2a: Corviknight|atk|1
+|-boost|p2a: Corviknight|def|1
+|move|p1a: Toxapex|Haze|p1a: Toxapex
+|-clearallboost
+|
+|-heal|p2a: Corviknight|80/100 brn|[from] item: Leftovers
+|-damage|p2a: Corviknight|75/100 brn|[from] brn
+|upkeep
+|turn|56
+|request|{"active":[{"moves":[{"move":"Toxic","id":"toxic","pp":0,"maxpp":12,"target":"normal","disabled":true},{"move":"Recover","id":"recover","pp":0,"maxpp":8,"target":"self","disabled":true},{"move":"Haze","id":"haze","pp":12,"maxpp":20,"target":"all","disabled":false},{"move":"Baneful Bunker","id":"banefulbunker","pp":0,"maxpp":8,"target":"self","disabled":true}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"157/157","active":true,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"0 fnt","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"0 fnt","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false}]},"rqid":124}
+|
+|t:|1797053416
+|move|p2a: Corviknight|Brave Bird|p1a: Toxapex
+|-crit|p1a: Toxapex
+|-damage|p1a: Toxapex|131/157
+|-damage|p2a: Corviknight|70/100 brn|[from] Recoil
+|move|p1a: Toxapex|Haze|p1a: Toxapex
+|-clearallboost
+|
+|-heal|p2a: Corviknight|76/100 brn|[from] item: Leftovers
+|-heal|p1a: Toxapex|140/157|[from] item: Leftovers
+|-damage|p2a: Corviknight|70/100 brn|[from] brn
+|upkeep
+|turn|57
+|request|{"active":[{"moves":[{"move":"Toxic","id":"toxic","pp":0,"maxpp":12,"target":"normal","disabled":true},{"move":"Recover","id":"recover","pp":0,"maxpp":8,"target":"self","disabled":true},{"move":"Haze","id":"haze","pp":11,"maxpp":20,"target":"all","disabled":false},{"move":"Baneful Bunker","id":"banefulbunker","pp":0,"maxpp":8,"target":"self","disabled":true}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"140/157","active":true,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"0 fnt","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"0 fnt","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false}]},"rqid":126}
+|
+|t:|1797053416
+|move|p2a: Corviknight|Brave Bird|p1a: Toxapex
+|-damage|p1a: Toxapex|122/157
+|-damage|p2a: Corviknight|67/100 brn|[from] Recoil
+|move|p1a: Toxapex|Haze|p1a: Toxapex
+|-clearallboost
+|
+|-heal|p2a: Corviknight|73/100 brn|[from] item: Leftovers
+|-heal|p1a: Toxapex|131/157|[from] item: Leftovers
+|-damage|p2a: Corviknight|67/100 brn|[from] brn
+|upkeep
+|turn|58
+|request|{"active":[{"moves":[{"move":"Toxic","id":"toxic","pp":0,"maxpp":12,"target":"normal","disabled":true},{"move":"Recover","id":"recover","pp":0,"maxpp":8,"target":"self","disabled":true},{"move":"Haze","id":"haze","pp":10,"maxpp":20,"target":"all","disabled":false},{"move":"Baneful Bunker","id":"banefulbunker","pp":0,"maxpp":8,"target":"self","disabled":true}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"131/157","active":true,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"0 fnt","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"0 fnt","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false}]},"rqid":128}
+|
+|t:|1797053416
+|move|p2a: Corviknight|Bulk Up|p2a: Corviknight
+|-boost|p2a: Corviknight|atk|1
+|-boost|p2a: Corviknight|def|1
+|move|p1a: Toxapex|Haze|p1a: Toxapex
+|-clearallboost
+|
+|-heal|p2a: Corviknight|73/100 brn|[from] item: Leftovers
+|-heal|p1a: Toxapex|140/157|[from] item: Leftovers
+|-damage|p2a: Corviknight|67/100 brn|[from] brn
+|upkeep
+|turn|59
+|request|{"active":[{"moves":[{"move":"Toxic","id":"toxic","pp":0,"maxpp":12,"target":"normal","disabled":true},{"move":"Recover","id":"recover","pp":0,"maxpp":8,"target":"self","disabled":true},{"move":"Haze","id":"haze","pp":9,"maxpp":20,"target":"all","disabled":false},{"move":"Baneful Bunker","id":"banefulbunker","pp":0,"maxpp":8,"target":"self","disabled":true}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"140/157","active":true,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"0 fnt","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"0 fnt","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false}]},"rqid":130}
+|
+|t:|1797053416
+|move|p2a: Corviknight|Bulk Up|p2a: Corviknight
+|-boost|p2a: Corviknight|atk|1
+|-boost|p2a: Corviknight|def|1
+|move|p1a: Toxapex|Haze|p1a: Toxapex
+|-clearallboost
+|
+|-heal|p2a: Corviknight|73/100 brn|[from] item: Leftovers
+|-heal|p1a: Toxapex|149/157|[from] item: Leftovers
+|-damage|p2a: Corviknight|67/100 brn|[from] brn
+|upkeep
+|turn|60
+|request|{"active":[{"moves":[{"move":"Toxic","id":"toxic","pp":0,"maxpp":12,"target":"normal","disabled":true},{"move":"Recover","id":"recover","pp":0,"maxpp":8,"target":"self","disabled":true},{"move":"Haze","id":"haze","pp":8,"maxpp":20,"target":"all","disabled":false},{"move":"Baneful Bunker","id":"banefulbunker","pp":0,"maxpp":8,"target":"self","disabled":true}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"149/157","active":true,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"0 fnt","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"0 fnt","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false}]},"rqid":132}
+|
+|t:|1797053416
+|move|p2a: Corviknight|Brave Bird|p1a: Toxapex
+|-damage|p1a: Toxapex|131/157
+|-damage|p2a: Corviknight|64/100 brn|[from] Recoil
+|move|p1a: Toxapex|Haze|p1a: Toxapex
+|-clearallboost
+|
+|-heal|p2a: Corviknight|70/100 brn|[from] item: Leftovers
+|-heal|p1a: Toxapex|140/157|[from] item: Leftovers
+|-damage|p2a: Corviknight|64/100 brn|[from] brn
+|upkeep
+|turn|61
+|request|{"active":[{"moves":[{"move":"Toxic","id":"toxic","pp":0,"maxpp":12,"target":"normal","disabled":true},{"move":"Recover","id":"recover","pp":0,"maxpp":8,"target":"self","disabled":true},{"move":"Haze","id":"haze","pp":7,"maxpp":20,"target":"all","disabled":false},{"move":"Baneful Bunker","id":"banefulbunker","pp":0,"maxpp":8,"target":"self","disabled":true}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"140/157","active":true,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"0 fnt","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"0 fnt","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false}]},"rqid":134}
+|
+|t:|1797053416
+|move|p2a: Corviknight|Brave Bird|p1a: Toxapex
+|-damage|p1a: Toxapex|121/157
+|-damage|p2a: Corviknight|61/100 brn|[from] Recoil
+|move|p1a: Toxapex|Haze|p1a: Toxapex
+|-clearallboost
+|
+|-heal|p2a: Corviknight|67/100 brn|[from] item: Leftovers
+|-heal|p1a: Toxapex|130/157|[from] item: Leftovers
+|-damage|p2a: Corviknight|61/100 brn|[from] brn
+|upkeep
+|turn|62
+|request|{"active":[{"moves":[{"move":"Toxic","id":"toxic","pp":0,"maxpp":12,"target":"normal","disabled":true},{"move":"Recover","id":"recover","pp":0,"maxpp":8,"target":"self","disabled":true},{"move":"Haze","id":"haze","pp":6,"maxpp":20,"target":"all","disabled":false},{"move":"Baneful Bunker","id":"banefulbunker","pp":0,"maxpp":8,"target":"self","disabled":true}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"130/157","active":true,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"0 fnt","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"0 fnt","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false}]},"rqid":136}
+|
+|t:|1797053416
+|move|p2a: Corviknight|Brave Bird|p1a: Toxapex
+|-damage|p1a: Toxapex|112/157
+|-damage|p2a: Corviknight|59/100 brn|[from] Recoil
+|move|p1a: Toxapex|Haze|p1a: Toxapex
+|-clearallboost
+|
+|-heal|p2a: Corviknight|64/100 brn|[from] item: Leftovers
+|-heal|p1a: Toxapex|121/157|[from] item: Leftovers
+|-damage|p2a: Corviknight|59/100 brn|[from] brn
+|upkeep
+|turn|63
+|request|{"active":[{"moves":[{"move":"Toxic","id":"toxic","pp":0,"maxpp":12,"target":"normal","disabled":true},{"move":"Recover","id":"recover","pp":0,"maxpp":8,"target":"self","disabled":true},{"move":"Haze","id":"haze","pp":5,"maxpp":20,"target":"all","disabled":false},{"move":"Baneful Bunker","id":"banefulbunker","pp":0,"maxpp":8,"target":"self","disabled":true}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"121/157","active":true,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"0 fnt","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"0 fnt","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false}]},"rqid":138}
+|
+|t:|1797053416
+|move|p2a: Corviknight|Brave Bird|p1a: Toxapex
+|-damage|p1a: Toxapex|105/157
+|-damage|p2a: Corviknight|56/100 brn|[from] Recoil
+|move|p1a: Toxapex|Haze|p1a: Toxapex
+|-clearallboost
+|
+|-heal|p2a: Corviknight|62/100 brn|[from] item: Leftovers
+|-heal|p1a: Toxapex|114/157|[from] item: Leftovers
+|-damage|p2a: Corviknight|56/100 brn|[from] brn
+|upkeep
+|turn|64
+|request|{"active":[{"moves":[{"move":"Toxic","id":"toxic","pp":0,"maxpp":12,"target":"normal","disabled":true},{"move":"Recover","id":"recover","pp":0,"maxpp":8,"target":"self","disabled":true},{"move":"Haze","id":"haze","pp":4,"maxpp":20,"target":"all","disabled":false},{"move":"Baneful Bunker","id":"banefulbunker","pp":0,"maxpp":8,"target":"self","disabled":true}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"114/157","active":true,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"0 fnt","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"0 fnt","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false}]},"rqid":140}
+|
+|t:|1797053416
+|-activate|p2a: Corviknight|move: Struggle
+|move|p2a: Corviknight|Struggle|p1a: Toxapex
+|-damage|p1a: Toxapex|109/157
+|-damage|p2a: Corviknight|31/100 brn|[from] recoil
+|move|p1a: Toxapex|Haze|p1a: Toxapex
+|-clearallboost
+|
+|-heal|p2a: Corviknight|37/100 brn|[from] item: Leftovers
+|-heal|p1a: Toxapex|118/157|[from] item: Leftovers
+|-damage|p2a: Corviknight|31/100 brn|[from] brn
+|upkeep
+|turn|65
+|request|{"active":[{"moves":[{"move":"Toxic","id":"toxic","pp":0,"maxpp":12,"target":"normal","disabled":true},{"move":"Recover","id":"recover","pp":0,"maxpp":8,"target":"self","disabled":true},{"move":"Haze","id":"haze","pp":3,"maxpp":20,"target":"all","disabled":false},{"move":"Baneful Bunker","id":"banefulbunker","pp":0,"maxpp":8,"target":"self","disabled":true}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"118/157","active":true,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"0 fnt","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"0 fnt","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false}]},"rqid":142}
+|
+|t:|1797053416
+|-activate|p2a: Corviknight|move: Struggle
+|move|p2a: Corviknight|Struggle|p1a: Toxapex
+|-damage|p1a: Toxapex|113/157
+|-damage|p2a: Corviknight|6/100 brn|[from] recoil
+|move|p1a: Toxapex|Haze|p1a: Toxapex
+|-clearallboost
+|
+|-heal|p2a: Corviknight|12/100 brn|[from] item: Leftovers
+|-heal|p1a: Toxapex|122/157|[from] item: Leftovers
+|-damage|p2a: Corviknight|6/100 brn|[from] brn
+|upkeep
+|turn|66
+|request|{"active":[{"moves":[{"move":"Toxic","id":"toxic","pp":0,"maxpp":12,"target":"normal","disabled":true},{"move":"Recover","id":"recover","pp":0,"maxpp":8,"target":"self","disabled":true},{"move":"Haze","id":"haze","pp":2,"maxpp":20,"target":"all","disabled":false},{"move":"Baneful Bunker","id":"banefulbunker","pp":0,"maxpp":8,"target":"self","disabled":true}]}],"side":{"name":"A3e3aw0g0","id":"p1","pokemon":[{"ident":"p1: Toxapex","details":"Toxapex, L50, F","condition":"122/157","active":true,"stats":{"atk":74,"def":224,"spa":73,"spd":164,"spe":55},"moves":["toxic","recover","haze","banefulbunker"],"baseAbility":"regenerator","item":"leftovers","pokeball":"pokeball","ability":"regenerator","commanding":false,"reviving":false},{"ident":"p1: Dragonite","details":"Dragonite-Mega, L50, F","condition":"0 fnt","active":false,"stats":{"atk":193,"def":135,"spa":148,"spd":145,"spe":152},"moves":["dragondance","extremespeed","earthquake","firepunch"],"baseAbility":"multiscale","item":"dragoninite","pokeball":"pokeball","ability":"multiscale","commanding":false,"reviving":false},{"ident":"p1: Gengar","details":"Gengar, L50, F","condition":"0 fnt","active":false,"stats":{"atk":76,"def":80,"spa":182,"spd":95,"spe":178},"moves":["shadowball","sludgebomb","focusblast","willowisp"],"baseAbility":"cursedbody","item":"","pokeball":"pokeball","ability":"cursedbody","commanding":false,"reviving":false}]},"rqid":144}
+|
+|t:|1797053416
+|-activate|p2a: Corviknight|move: Struggle
+|move|p2a: Corviknight|Struggle|p1a: Toxapex
+|-damage|p1a: Toxapex|117/157
+|-damage|p2a: Corviknight|0 fnt|[from] recoil
+|faint|p2a: Corviknight
+|
+|win|A3e3aw0g0
+|deinit

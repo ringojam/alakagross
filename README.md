@@ -1,0 +1,117 @@
+# alakagross
+
+Pokémon Champions（Showdown 上のレギュレーション M-D、シングル BSS）を対象に、
+対戦 AI を段階的に開発するプロジェクトです。将来は確率推論、ゲーム木探索、
+強化学習などを実装し、その技術を FX などの意思決定問題へ応用することを目標にしています。
+
+現在は **Phase 0：自動対戦基盤** です。AI の強さではなく、正確で安定した
+自動対戦・記録・計測の基盤を作ることを目的としています。
+詳細は [docs/phases/phase_00.md](docs/phases/phase_00.md) を参照してください。
+
+## 構成
+
+| 要素 | 内容 |
+|---|---|
+| 開発 OS | Windows 11 + WSL2 Ubuntu 24.04 |
+| Showdown | smogon/pokemon-showdown `24c80eefdadc02bbcac1d3a3e69c9f89dad244f7`、Node.js 22.24.0 |
+| フォーマット | `gen9championsbssregmd`（[Gen 9 Champions] BSS Reg M-D） |
+| Agent | Python 3.11.18（Docker 内）、poke-env 0.17.0、uv 0.13.14 |
+| パッケージ | `decision_ai`（src レイアウト） |
+
+Docker Compose のサービス構成：
+
+- `showdown`：ローカル学習専用の Showdown サーバーです。ポートを公開せず、
+  インターネットに出られない内部ネットワーク `battle` にのみ接続します。
+- `agent`：Python 実行環境で、VSCode Dev Container としても使います。
+  リポジトリを `/workspace` にマウントします。
+
+## セットアップ（README の手順だけで再構築できます）
+
+前提：WSL2 Ubuntu 上の Docker Engine と Docker Compose v2。ホスト側に Python や Node.js は不要です。
+
+```bash
+git clone <this repo> alakagross && cd alakagross
+cp .env.example .env          # 任意（既定値のままでも動きます）
+docker compose build          # showdown（固定 SHA を取得してビルド）→ agent
+docker compose up -d          # showdown が healthy になってから agent が起動します
+docker compose ps             # showdown が (healthy) であることを確認
+```
+
+ホストの UID/GID が 1000 以外の場合は、`.env` の `USER_UID` / `USER_GID` を合わせてください。
+`outputs/` に書き込まれるファイルの所有者に影響します。
+
+### VSCode Dev Containers
+
+リポジトリを開き、「Dev Containers: Reopen in Container」を実行します。
+`agent` サービスに接続され、`showdown` も一緒に起動します。
+インタプリタは `/opt/venv/bin/python` です。
+
+## 使い方
+
+コマンドは agent コンテナ内で実行します。ホストからは
+`docker compose exec agent <command>` を前に付けます。
+
+```bash
+python -m decision_ai.cli healthcheck          # WebSocket 接続、フォーマット存在、コミット一致の確認
+python -m decision_ai.cli validate-teams       # 固定パーティ 2 種を Showdown の Team Validator で検証
+python -m decision_ai.cli verify-champions     # Champions と SV のデータ差分検証（Phase 0C）
+
+python -m decision_ai.cli battle --count 1                 # 対戦（ランダム vs ランダム、固定選出）
+python -m decision_ai.cli battle --count 100 --save-replays
+python -m decision_ai.cli benchmark --count 1000 --concurrency 4
+python -m decision_ai.cli benchmark --count 1000 --concurrency 1,2,4,8,16   # 並列数を順に測定
+```
+
+主なオプション：
+
+- `--seed`：Python 側方策の乱数シード
+- `--timeout`：1 試合あたりのタイムアウト（秒）
+- `--select-a 1,2,3` / `--select-b 1,2,3`：固定選出するスロット（先頭が先発）
+- `--save-replays`：HTML リプレイも保存
+- `battle` の `--no-protocol` / `--no-decisions`：プロトコルログ・判断記録を保存しない
+- `benchmark` の `--save-protocol` / `--save-decisions`：プロトコルログ・判断記録を保存する
+
+出力先は `outputs/runs/<run_id>/` です。
+
+| ファイル | 内容 |
+|---|---|
+| `battles.jsonl` | 1 試合 1 行の結果 |
+| `decisions.jsonl` | 判断ごとの観測・合法手・選択した行動 |
+| `protocol/<battle_id>.<a\|b>.log` | 各プレイヤーが受信した生プロトコル |
+| `replays/` | HTML リプレイ（`--save-replays` 指定時） |
+| `run_meta.json` / `summary.json` | 実行条件と集計 |
+
+ホスト側から Showdown コンテナの CPU とメモリも含めて測るときは、次のスクリプトを使います。
+
+```bash
+scripts/benchmark_matrix.sh 1000 1,2,4,8,16    # docker stats を併用。outputs/benchmarks/matrix-*/SUMMARY.md に集計
+```
+
+## テスト
+
+```bash
+docker compose exec agent pytest tests/unit          # ユニットテスト（サーバー不要）
+docker compose exec agent pytest tests/integration   # 結合テスト（稼働中の showdown が必要）
+docker compose exec agent ruff check src tests && docker compose exec agent ruff format --check src tests
+scripts/restart_check.sh                             # ホストで実行：コンテナ再起動後の再実行テスト
+```
+
+## 安全性
+
+- Showdown はポートを公開せず、外向き通信のない内部ネットワークに置いています。
+  `config.js` で loginserver を到達不能なアドレスにし、backdoor と REPL を無効にしています。
+- agent はゲストログイン（`/trn name,0,`）のみ使います。認証 URL には到達不能なアドレスを設定しています。
+- 接続先 URL は `ws://`、パス `/showdown/websocket`、公開 Showdown ホスト以外、の条件で検査します。
+  コンテナ内から `localhost` を指定すると、agent 自身を指してしまうため拒否します。
+
+## ディレクトリ
+
+```
+docker/showdown/   Showdown イメージ（固定 SHA、config、healthcheck、データエクスポート）
+docker/agent/      agent イメージ（Python 3.11 + uv）
+src/decision_ai/   本体（battle: 通信と記録 / agents: 意思決定 / champions: 互換レイヤー）
+teams/champions/reg_md/  固定パーティ（6 体 × 2）
+tests/unit, tests/integration
+scripts/           ホスト側スクリプト（ベンチマーク、再起動テスト）
+docs/              アーキテクチャ、ロードマップ、フェーズ記録
+```

@@ -1,0 +1,62 @@
+"""Decision-making interface. Policies never talk to the server directly.
+
+A policy receives a `DecisionContext` (player-observable observation + the
+legal actions derived from the server request) and returns one of those
+actions. The battle layer (decision_ai.battle.player) owns all networking.
+"""
+
+from __future__ import annotations
+
+import random
+from abc import ABC, abstractmethod
+from dataclasses import dataclass
+from typing import Any
+
+from decision_ai.battle.actions import Action, RequestKind
+
+
+@dataclass(frozen=True)
+class DecisionContext:
+    battle_id: str
+    turn: int
+    kind: RequestKind
+    observation: dict[str, Any]
+    legal_actions: tuple[Action, ...]
+
+
+@dataclass(frozen=True)
+class TeamPreviewContext:
+    battle_id: str
+    party_size: int
+    pick: int  # how many Pokémon to bring
+    observation: dict[str, Any]
+
+
+class Policy(ABC):
+    name: str = "policy"
+
+    def __init__(self) -> None:
+        self.rng = random.Random()
+
+    def reseed(self, seed: int | str | None) -> None:
+        """Seed this policy's Python RNG (does not affect Showdown's battle RNG)."""
+        self.rng = random.Random(seed)
+
+    @abstractmethod
+    def select_team(self, ctx: TeamPreviewContext) -> list[int]:
+        """Return 1-based party slots to bring, lead first (exactly ctx.pick of them)."""
+
+    @abstractmethod
+    def choose(self, ctx: DecisionContext) -> Action:
+        """Return one of ctx.legal_actions."""
+
+
+class FixedSelectionMixin:
+    """Team preview: always bring the same slots (default: first `pick` slots)."""
+
+    selection: tuple[int, ...] | None = None
+
+    def select_team(self, ctx: TeamPreviewContext) -> list[int]:
+        if self.selection is None:
+            return list(range(1, ctx.pick + 1))
+        return list(self.selection)

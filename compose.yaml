@@ -1,0 +1,49 @@
+name: alakagross
+
+services:
+  showdown:
+    build:
+      context: docker/showdown
+      args:
+        SHOWDOWN_COMMIT: 24c80eefdadc02bbcac1d3a3e69c9f89dad244f7
+    image: alakagross/showdown:24c80ee
+    environment:
+      SHOWDOWN_SIMULATOR_PROCESSES: ${SHOWDOWN_SIMULATOR_PROCESSES:-4}
+    # No `ports:` on purpose: the server is reachable only on the internal
+    # `battle` network, which has no route to the internet.
+    networks: [battle]
+    restart: unless-stopped
+    stop_grace_period: 5s
+
+  agent:
+    build:
+      context: .
+      dockerfile: docker/agent/Dockerfile
+      additional_contexts:
+        showdown: service:showdown
+      args:
+        USER_UID: ${USER_UID:-1000}
+        USER_GID: ${USER_GID:-1000}
+    image: alakagross/agent:dev
+    depends_on:
+      showdown:
+        condition: service_healthy
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      SHOWDOWN_WS_URL: ${SHOWDOWN_WS_URL:-ws://showdown:8000/showdown/websocket}
+      SHOWDOWN_COMMIT: 24c80eefdadc02bbcac1d3a3e69c9f89dad244f7
+      ALAKAGROSS_OUTPUT_DIR: /workspace/outputs
+    volumes:
+      - .:/workspace
+    working_dir: /workspace
+    # `battle`: internal-only link to showdown. `egress`: package installs in the dev container.
+    networks: [battle, egress]
+    init: true
+    command: ["sleep", "infinity"]
+
+networks:
+  battle:
+    internal: true
+  egress: {}

@@ -1,0 +1,258 @@
+"""Command line interface: `python -m decision_ai.cli <command>`."""
+
+from __future__ import annotations
+
+import argparse
+import asyncio
+import json
+import logging
+import sys
+from importlib.metadata import version
+from typing import Any
+
+from decision_ai.config import Settings
+
+
+def _print(obj: Any) -> None:
+    print(json.dumps(obj, indent=2, ensure_ascii=False, default=str))
+
+
+def _setup(settings: Settings) -> None:
+    from decision_ai.champions.data import install_champions_gen_data
+
+    install_champions_gen_data(settings.export_dir)
+
+
+# ----------------------------------------------------------------- healthcheck
+async def cmd_healthcheck(settings: Settings, args: argparse.Namespace) -> int:
+    from decision_ai.champions.data import ShowdownExport
+    from decision_ai.showdown.client import handshake
+
+    result: dict[str, Any] = {"ws_url": settings.ws_url, "format_id": settings.format_id}
+    try:
+        hs = await handshake(settings.ws_url, timeout=args.timeout)
+    except Exception as exc:
+        result.update(ok=False, error=f"{type(exc).__name__}: {exc}")
+        _print(result)
+        return 1
+    export_commit = ShowdownExport(settings.export_dir).meta["showdown_commit"]
+    result.update(
+        connected=hs.connected,
+        challstr_ms=round(hs.challstr_ms, 2),
+        formats_total=len(hs.formats),
+        format_listed=settings.format_id in hs.formats,
+        format_name=hs.formats.get(settings.format_id),
+        showdown_commit_env=settings.showdown_commit,
+        showdown_commit_export=export_commit,
+        poke_env_version=version("poke-env"),
+    )
+    result["ok"] = bool(
+        hs.connected and result["format_listed"] and export_commit == settings.showdown_commit
+    )
+    _print(result)
+    return 0 if result["ok"] else 1
+
+
+# --------------------------------------------------------------- validate-teams
+async def cmd_validate_teams(settings: Settings, args: argparse.Namespace) -> int:
+    from decision_ai.showdown.client import ShowdownClient
+    from decision_ai.teams import load_default_teams
+
+    teams = load_default_teams(settings.teams_dir)
+    out = []
+    async with ShowdownClient(settings.ws_url) as client:
+        await client.login_guest("teamvalidator")
+        for team in teams:
+            ok, msg = await client.validate_team(team.packed, settings.format_id)
+            out.append(
+                {
+                    "team": team.name,
+                    "path": str(team.path),
+                    "sha256": team.sha256,
+                    "species": list(team.species),
+                    "valid": ok,
+                    "message": msg,
+                }
+            )
+    _print({"format_id": settings.format_id, "teams": out})
+    return 0 if all(t["valid"] for t in out) else 1
+
+
+# ------------------------------------------------------------- verify-champions
+async def cmd_verify_champions(settings: Settings, args: argparse.Namespace) -> int:
+    from decision_ai.champions.data import ShowdownExport
+    from decision_ai.champions.verify import data_checks, report, server_checks
+    from decision_ai.teams import load_default_teams
+
+    _setup(settings)
+    team_a, _ = load_default_teams(settings.teams_dir)
+    checks = data_checks(ShowdownExport(settings.export_dir))
+    checks += await server_checks(settings.ws_url, settings.format_id, team_a.packed)
+    rep = report(checks)
+    out_dir = settings.output_dir / "verification"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "champions_verification.json").write_text(
+        json.dumps(rep, indent=2, ensure_ascii=False, default=str)
+    )
+    _print(rep)
+    return 0 if rep["passed"] else 1
+
+
+# ------------------------------------------------------------- battle/benchmark
+def _run_config(settings: Settings, args: argparse.Namespace, concurrency: int, prefix: str):
+    from decision_ai.agents.random_agent import RandomPolicy
+    from decision_ai.runner import RunConfig, new_run_id
+    from decision_ai.teams import load_default_teams
+
+    team_a, team_b = load_default_teams(settings.teams_dir)
+    sel_a = tuple(int(x) for x in args.select_a.split(","))
+    sel_b = tuple(int(x) for x in args.select_b.split(","))
+    return RunConfig(
+        count=args.count,
+        concurrency=concurrency,
+        seed=args.seed,
+        ws_url=settings.ws_url,
+        format_id=settings.format_id,
+        team_a=team_a,
+        team_b=team_b,
+        policy_a=lambda: RandomPolicy(selection=sel_a),
+        policy_b=lambda: RandomPolicy(selection=sel_b),
+        run_id=new_run_id(prefix),
+        showdown_commit=settings.showdown_commit,
+        timeout_s=args.timeout,
+        save_protocol=args.save_protocol,
+        save_replays=args.save_replays,
+        save_decisions=args.save_decisions,
+    )
+
+
+async def _execute(settings: Settings, cfg, *, measure: bool, progress: bool) -> dict[str, Any]:
+    from decision_ai.recording.records import RunWriter
+    from decision_ai.resources import ResourceSampler
+    from decision_ai.runner import run_battles, run_dir_for, run_meta, summarize
+
+    writer = RunWriter(run_dir_for(settings.output_dir, cfg.run_id))
+    writer.write_meta(run_meta(cfg))
+    sampler = ResourceSampler() if measure else None
+    done = 0
+
+    def on_record(rec) -> None:
+        nonlocal done
+        done += 1
+        if progress and (done % max(1, cfg.count // 20) == 0 or rec.error):
+            status = rec.error or f"winner={rec.winner} turns={rec.turn_count}"
+            print(f"[{done}/{cfg.count}] {rec.battle_id}: {status}", file=sys.stderr)
+
+    if sampler:
+        sampler.start()
+    try:
+        result = await run_battles(cfg, writer, on_record=on_record)
+    finally:
+        if sampler:
+            await sampler.stop()
+    summary = summarize(result.records, result.wall_time_s)
+    summary.update(run_id=cfg.run_id, concurrency=cfg.concurrency, run_dir=str(writer.run_dir))
+    if sampler:
+        summary["resources"] = sampler.summary()
+    writer.write_summary(summary)
+    writer.close()
+    return summary
+
+
+async def cmd_battle(settings: Settings, args: argparse.Namespace) -> int:
+    _setup(settings)
+    cfg = _run_config(settings, args, args.concurrency, "battle")
+    summary = await _execute(settings, cfg, measure=False, progress=True)
+    _print(summary)
+    return 0 if summary["battles_failed"] == 0 and summary["invalid_action_total"] == 0 else 1
+
+
+async def cmd_benchmark(settings: Settings, args: argparse.Namespace) -> int:
+    _setup(settings)
+    levels = [int(x) for x in str(args.concurrency).split(",")]
+    results = []
+    for level in levels:
+        cfg = _run_config(settings, args, level, f"bench-c{level}")
+        print(f"== benchmark: count={args.count} concurrency={level}", file=sys.stderr)
+        summary = await _execute(settings, cfg, measure=True, progress=True)
+        results.append(summary)
+        print(
+            json.dumps(
+                {
+                    k: summary[k]
+                    for k in (
+                        "concurrency",
+                        "battles_ok",
+                        "battles_failed",
+                        "battles_per_s",
+                        "turns_per_s",
+                    )
+                }
+            ),
+            file=sys.stderr,
+        )
+    out = {"benchmarks": results}
+    bench_dir = settings.output_dir / "benchmarks"
+    bench_dir.mkdir(parents=True, exist_ok=True)
+    name = "benchmark_" + "_".join(r["run_id"] for r in results[:1]) + ".json"
+    (bench_dir / name).write_text(json.dumps(out, indent=2, ensure_ascii=False))
+    _print(out)
+    return 0 if all(r["battles_failed"] == 0 for r in results) else 1
+
+
+# ------------------------------------------------------------------------ main
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(prog="python -m decision_ai.cli")
+    sub = p.add_subparsers(dest="command", required=True)
+
+    hc = sub.add_parser("healthcheck", help="websocket handshake + format + commit check")
+    hc.add_argument("--timeout", type=float, default=10.0)
+    sub.add_parser("validate-teams", help="validate fixed teams with Showdown's TeamValidator")
+    sub.add_parser("verify-champions", help="Phase 0C Champions-vs-SV data verification")
+
+    def battle_args(sp: argparse.ArgumentParser, *, benchmark: bool) -> None:
+        sp.add_argument("--count", type=int, default=1)
+        sp.add_argument(
+            "--concurrency",
+            type=str if benchmark else int,
+            default="1" if benchmark else 1,
+            help="concurrent battles"
+            + (" (comma list for a sweep, e.g. 1,2,4,8,16)" if benchmark else ""),
+        )
+        sp.add_argument("--seed", type=int, default=0, help="Python policy RNG seed")
+        sp.add_argument("--timeout", type=float, default=300.0, help="per-battle timeout (s)")
+        sp.add_argument("--select-a", default="1,2,3", help="fixed team-preview slots for A")
+        sp.add_argument("--select-b", default="1,2,3", help="fixed team-preview slots for B")
+        sp.add_argument("--save-replays", action="store_true", help="also write HTML replays")
+        if benchmark:
+            sp.add_argument("--save-protocol", action="store_true")
+            sp.add_argument("--save-decisions", action="store_true")
+        else:
+            sp.add_argument("--no-protocol", dest="save_protocol", action="store_false")
+            sp.add_argument("--no-decisions", dest="save_decisions", action="store_false")
+
+    battle_args(sub.add_parser("battle", help="run random-vs-random battles"), benchmark=False)
+    battle_args(sub.add_parser("benchmark", help="throughput / resource benchmark"), benchmark=True)
+    return p
+
+
+COMMANDS = {
+    "healthcheck": cmd_healthcheck,
+    "validate-teams": cmd_validate_teams,
+    "verify-champions": cmd_verify_champions,
+    "battle": cmd_battle,
+    "benchmark": cmd_benchmark,
+}
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    logging.basicConfig(
+        level=logging.WARNING, format="%(asctime)s %(name)s %(levelname)s %(message)s"
+    )
+    settings = Settings.from_env()
+    return asyncio.run(COMMANDS[args.command](settings, args))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
