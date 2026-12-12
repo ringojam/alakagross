@@ -6,7 +6,7 @@ Pokémon Champions（Showdown 上のレギュレーション M-D、シングル 
 
 現在は **Phase 0：自動対戦基盤** です。AI の強さではなく、正確で安定した
 自動対戦・記録・計測の基盤を作ることを目的としています。
-詳細は [docs/phases/phase_00.md](docs/phases/phase_00.md) を参照してください。
+詳細は [docs/phases/phase_00.md](phases/phase_00.md) を参照してください。
 
 ## 構成
 
@@ -25,7 +25,7 @@ Docker Compose のサービス構成：
 - `agent`：Python 実行環境で、VSCode Dev Container としても使います。
   リポジトリを `/workspace` にマウントします。
 
-## セットアップ（README の手順だけで再構築できます）
+## セットアップ（この手順だけで再構築できます）
 
 前提：WSL2 Ubuntu 上の Docker Engine と Docker Compose v2。ホスト側に Python や Node.js は不要です。
 

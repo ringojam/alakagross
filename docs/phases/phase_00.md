@@ -225,7 +225,7 @@ ruff check と ruff format --check も問題ありません。
 
 ## 13. 実行方法
 
-[README.md](../../README.md) を参照してください。主なコマンドは次のとおりです。
+[docs/setup.md](../setup.md) を参照してください。主なコマンドは次のとおりです。
 
 ```bash
 docker compose build && docker compose up -d

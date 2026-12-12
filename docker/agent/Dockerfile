@@ -26,7 +26,8 @@ RUN mkdir -p /opt/venv && chown -R dev:dev /opt/venv /workspace
 USER dev
 
 # Dependencies first (cached layer), then the project itself (editable install).
-COPY --chown=dev:dev pyproject.toml uv.lock README.md ./
+COPY --chown=dev:dev pyproject.toml uv.lock ./
+COPY --chown=dev:dev docs/setup.md ./docs/setup.md
 RUN uv sync --frozen --no-install-project
 COPY --chown=dev:dev src ./src
 RUN uv sync --frozen
