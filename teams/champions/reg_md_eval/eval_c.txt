@@ -1,0 +1,59 @@
+Tyranitar @ Weakness Policy
+Ability: Sand Stream
+Level: 50
+EVs: 20 HP / 18 Atk / 10 Def / 10 SpD / 8 Spe
+Hardy Nature
+- Stone Edge
+- Crunch
+- Earthquake
+- Dragon Dance
+
+Gholdengo @ Leftovers
+Ability: Good as Gold
+Level: 50
+EVs: 32 HP / 18 Def / 16 SpD
+Bold Nature
+- Make It Rain
+- Shadow Ball
+- Recover
+- Nasty Plot
+
+Hydreigon @ Expert Belt
+Ability: Levitate
+Level: 50
+EVs: 10 Atk / 24 SpA / 32 Spe
+Naive Nature
+- Draco Meteor
+- Dark Pulse
+- U-turn
+- Fire Blast
+
+Kingambit @ Chople Berry
+Ability: Supreme Overlord
+Level: 50
+EVs: 32 HP / 16 Atk / 18 SpD
+Careful Nature
+- Kowtow Cleave
+- Iron Head
+- Sucker Punch
+- Swords Dance
+
+Hippowdon @ Mental Herb
+Ability: Sand Stream
+Level: 50
+EVs: 16 HP / 32 Atk / 18 Spe
+Jolly Nature
+- Earthquake
+- Stone Edge
+- Slack Off
+- Yawn
+
+Lucario @ Wise Glasses
+Ability: Inner Focus
+Level: 50
+EVs: 32 HP / 32 SpA / 2 Def
+Quiet Nature
+- Aura Sphere
+- Flash Cannon
+- Vacuum Wave
+- Nasty Plot

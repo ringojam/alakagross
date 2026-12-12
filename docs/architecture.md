@@ -1,4 +1,4 @@
-# アーキテクチャ（Phase 1 時点）
+# アーキテクチャ（Phase 2A 時点）
 
 ## 全体像
 
@@ -20,6 +20,8 @@
 │  │ evaluation ── runner を呼ぶだけ             │      │
 │  │   → outputs/evaluations/<evaluation_id>    │      │
 │  │ datasets ── runs を読むだけ（書き換えない）  │      │
+│  │ inference ── 観測と受信プロトコルだけで推論  │      │
+│  │   → outputs/inference/<inference_id>       │      │
 │  └────────────────────────────────────────────┘      │
 │      ▲ /opt/showdown-export (Showdown 由来のデータ表)  │
 └──────────────────────────────────────────────────────┘
@@ -61,7 +63,21 @@
 | `runner.py` | 並列実行（K ワーカー × プレイヤーペア）、タイムアウト、プレイヤーの再生成、結果レコードの作成と集計 |
 | `recording/records.py` | `BattleRecord`、`DecisionRecord`、JSONL の書き込み |
 | `resources.py` | psutil による CPU とメモリのサンプリング |
-| `cli.py` | `healthcheck`、`validate-teams`、`verify-champions`、`battle`、`benchmark`、`evaluate`、`dataset build/validate` |
+| `battle/events.py` | 受信プロトコル行 → `BattleEvent`（`protocol_index` 付き、重複排除、欠番検出、強制交代の印） |
+| `inference/probability.py` | 対数空間の確率計算（LogSumExp、正規化と異常状態の判定、ベイズ更新、エントロピー、ESS、分位点、信用区間、系統抽出） |
+| `inference/hypotheses.py` | 型仮説 `PokemonSetHypothesis`（部分仮説可）、性格、Champions 実数値式、制約検査 |
+| `inference/priors.py` | 事前分布（uniform / role_based / empirical）、確定事実 `Facts`、条件付きサンプリング |
+| `inference/evidence.py` | `BattleEvent` → `Evidence`（確定・確率・未対応・曖昧の分類）。公開事実（技・持ち物・特性・メガシンカ）、素早さ順、ダメージ、交代拒否 |
+| `inference/pokemon/*` | 補正値の 4096 演算（`modifiers`）、素早さ尤度（`speed_evidence`）、ダメージ乱数と HP 表示の尤度（`damage_evidence`） |
+| `inference/likelihood.py` | Evidence と仮説から対数尤度を計算する |
+| `inference/particles.py` | 種族ごとの重み付き仮説集合（重複統合、事実による除外、ESS 低下時の再生成） |
+| `inference/selection/estimator.py` | 選出推定（20 通りの組合せの分布と周辺確率） |
+| `inference/belief_state.py` | `BeliefState` の問い合わせ（持ち物・特性・性格・技・実数値・能力ポイントの分布、エントロピー、上位仮説） |
+| `inference/engine.py` | `InferenceEngine`（`initialize` / `update` / `get_belief` / `reset`）。通信・ファイル入出力・対戦進行はしない |
+| `inference/runtime.py`, `records.py` | オンライン推論（1 試合 1 視点 1 状態）とログ（`beliefs.jsonl`、`evidence.jsonl`） |
+| `inference/replay.py`, `tasks.py` | 保存済みログからのオフライン推論、オンラインとの一致検証 |
+| `inference/evaluate.py`, `evaluation/inference_metrics.py` | 正解との比較による推論評価、アブレーション、候補数ベンチマーク |
+| `cli.py` | `healthcheck`、`validate-teams`、`verify-champions`、`battle`（`--inference`）、`benchmark`、`evaluate`、`dataset build/validate`、`inference replay/evaluate/benchmark` |
 
 ## 対戦処理と意思決定の分離
 
@@ -109,3 +125,32 @@
   未終了の対戦に両者が `/forfeit` を送ってからペアを破棄し、新しいユーザー名で作り直します。
   Showdown の再起動で接続が切れた場合も、この経路で復旧します。
 - poke-env はすべて同じイベントループで動かします（Player に `loop=` を渡します）。
+
+## 確率推論（Phase 2A）
+
+```
+受信プロトコル ──► EventStream ──► BattleEvent ──► EvidenceExtractor ──► Evidence
+（判断時点まで）    （行番号・重複排除）                 （公開情報のみ）          │
+観測 v2 ─────────────────────────────────────────────► sync（自分側の実数値など） │
+                                                                              ▼
+                         PriorModel ──► PokemonBelief（種族ごとの重み付き仮説集合）
+                                         ▲ LikelihoodModel          │
+                                         └──────────────────────────┤
+                         SelectionBelief（選出 20 通り） ◄────────────┤
+                                                                    ▼
+                                                     BeliefState（問い合わせ専用）
+```
+
+- 推論の入力は、判断時点までに受信したプロトコル行と観測 v2 だけです。相手のチームファイル、
+  相手宛てのリクエスト、実際の選出、将来のログ、勝敗、相手方策の設定は使いません。
+  正解（`Truth`）は `inference/evaluate.py` でのみ読み込みます。
+- `BeliefState` は観測とは別のオブジェクトです。観測 v2 のスキーマは変更せず、方策の入力にも入れていません
+  （Phase 2A では推論結果を行動選択に使いません）。
+- オンライン推論は `ChampionsPlayer` が判断を送った後に `InferenceRuntime.step` を呼びます。
+  判断時間には含めず、推論の例外はその試合の推論だけを止めて `inference_error` に記録します。
+  対戦が終わると状態はトラッカーごと破棄されます。
+- オフライン推論（`inference replay`）は同じ `InferenceEngine` を、保存したプロトコルと
+  `decisions.jsonl` の `protocol_index` で区切って再生します。オンラインと同じ記録が得られることを
+  `--compare-online` で検証できます。
+- poke-env は 1 つのメッセージ内の行を処理しながら判断します。`ChampionsPlayer` はメッセージを
+  `|request|` の位置で分割し、判断時点の受信行（`protocol_index`）が推論入力と一致するようにしています。

@@ -55,6 +55,7 @@ class RunConfig:
     save_replays: bool = False
     save_decisions: bool = True
     player_log_level: int = logging.ERROR
+    inference: Any = None  # InferenceRuntime: observation-only inference for both players
 
 
 @dataclass
@@ -75,6 +76,7 @@ class PlayerPair:
             "loop": loop,
             "save_replays": str(writer.replay_dir) if cfg.save_replays else False,
             "log_level": cfg.player_log_level,
+            "inference": cfg.inference,
         }
         # Showdown usernames: max 18 chars.
         self.a = ChampionsPlayer(
@@ -167,6 +169,8 @@ def side_stats(
         "server_rejections": tr.unavailable_choice_count if tr else 0,
         "policy_error": tr.policy_error if tr else None,
         "decision_times_ms": [round(d.decision_time_ms, 4) for d in decisions],
+        "split_batches": tr.split_batches if tr else 0,
+        "inference_error": tr.inference_error if tr else None,
     }
 
 
@@ -284,6 +288,9 @@ async def run_one(
         },
     )
 
+    for p, tr in ((pair.a, tr_a), (pair.b, tr_b)):
+        if tr is not None:
+            p.finish_inference(tr)
     writer.write_battle(record)
     if cfg.save_decisions and decisions:
         writer.write_decisions(decisions)

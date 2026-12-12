@@ -1,0 +1,96 @@
+# Role-based prior (artificial; NOT usage statistics). Roles are weighted per
+# species from its base stats and learnset; each role prefers stat-point
+# templates, natures, items and move kinds. All legal items / moves / natures
+# keep a small base weight so that no legal set has prior probability 0.
+
+[general]
+role_temperature = 15.0      # softmax temperature over role scores (base-stat units)
+ability_rating_temperature = 1.5  # weight ∝ exp(rating / T)
+item_base_weight = 0.15      # every legal (non-mega-stone) item
+mega_stone_weight = 4.0      # a stone that mega-evolves this species
+sp_jitter = 0.5              # probability of moving a few points between stats
+attack_category_off = 0.15   # move weight factor for the other attack category
+stab_factor = 1.6
+status_base = 0.08           # untagged status moves
+nature_weights = { both = 6.0, plus_only = 2.0, neutral = 0.4, other = 0.15 }
+
+[roles.physical_attacker]
+score = "atk"
+category = "Physical"
+sp = [[2, 32, 0, 0, 0, 32, 5], [32, 32, 0, 0, 2, 0, 2], [2, 32, 0, 0, 32, 0, 1]]
+plus = ["atk", "spe"]
+minus = ["spa"]
+items = { choiceband = 3, lifeorb = 2, focussash = 1, expertbelt = 0.8, choicescarf = 1.5, blackbelt = 0.3 }
+tags = { setup = 0.6, priority = 1.0, pivot = 0.5, recovery = 0.1, protect = 0.4 }
+
+[roles.special_attacker]
+score = "spa"
+category = "Special"
+sp = [[2, 0, 0, 32, 0, 32, 5], [32, 0, 0, 32, 2, 0, 2], [2, 0, 0, 32, 32, 0, 1]]
+plus = ["spa", "spe"]
+minus = ["atk"]
+items = { choicespecs = 3, lifeorb = 2, focussash = 1, expertbelt = 0.8, choicescarf = 1.5, wiseglasses = 0.3 }
+tags = { setup = 0.6, priority = 0.3, pivot = 0.5, recovery = 0.1, protect = 0.4 }
+
+[roles.fast_attacker]
+score = "fast"
+category = "Any"
+sp = [[2, 32, 0, 0, 0, 32, 3], [2, 0, 0, 32, 0, 32, 3], [0, 16, 0, 18, 0, 32, 1]]
+plus = ["spe"]
+minus = ["atk", "spa"]
+items = { choicescarf = 3, focussash = 2.5, lifeorb = 1.5 }
+tags = { setup = 0.4, priority = 0.5, pivot = 0.8, status = 0.3 }
+
+[roles.physical_wall]
+score = "pwall"
+category = "Any"
+sp = [[32, 0, 32, 0, 2, 0, 5], [32, 0, 16, 0, 18, 0, 1], [32, 2, 32, 0, 0, 0, 1]]
+plus = ["def"]
+minus = ["atk", "spa"]
+items = { leftovers = 3, rockyhelmet = 2.5, sitrusberry = 1 }
+tags = { recovery = 2.0, status = 1.5, hazard = 0.8, pivot = 0.8, protect = 0.8, phaze = 0.8 }
+
+[roles.special_wall]
+score = "swall"
+category = "Any"
+sp = [[32, 0, 2, 0, 32, 0, 5], [32, 0, 18, 0, 16, 0, 1]]
+plus = ["spd"]
+minus = ["atk", "spa"]
+items = { leftovers = 3, assaultvest = 2, sitrusberry = 1 }
+tags = { recovery = 2.0, status = 1.5, hazard = 0.8, pivot = 0.8, protect = 0.8 }
+
+[roles.mixed_wall]
+score = "mwall"
+category = "Any"
+sp = [[32, 0, 17, 0, 17, 0, 4], [32, 0, 32, 0, 2, 0, 1], [32, 0, 2, 0, 32, 0, 1]]
+plus = ["def", "spd"]
+minus = ["atk", "spa"]
+items = { leftovers = 3, sitrusberry = 1.5, rockyhelmet = 1, assaultvest = 0.8 }
+tags = { recovery = 2.0, status = 1.5, hazard = 1.0, protect = 1.0, pivot = 0.6 }
+
+[roles.setup]
+score = "setup"
+category = "Any"
+sp = [[2, 32, 0, 0, 0, 32, 3], [2, 0, 0, 32, 0, 32, 3], [32, 32, 2, 0, 0, 0, 1], [32, 0, 2, 32, 0, 0, 1]]
+plus = ["atk", "spa", "spe"]
+minus = ["atk", "spa"]
+items = { lifeorb = 1.5, leftovers = 1.5, focussash = 1, lumberry = 1.5, sitrusberry = 1, whiteherb = 0.6 }
+tags = { setup = 6.0, recovery = 0.8, priority = 0.5, protect = 0.3 }
+
+[roles.hazard_setter]
+score = "hazard"
+category = "Any"
+sp = [[32, 0, 32, 0, 2, 0, 3], [32, 0, 2, 0, 32, 0, 2], [2, 32, 0, 0, 0, 32, 1]]
+plus = ["def", "spd", "spe"]
+minus = ["atk", "spa"]
+items = { focussash = 2.5, leftovers = 2, rockyhelmet = 1, lightclay = 0.5 }
+tags = { hazard = 8.0, phaze = 1.2, pivot = 1.0, status = 1.0, recovery = 0.6 }
+
+[roles.support]
+score = "support"
+category = "Any"
+sp = [[32, 0, 32, 0, 2, 0, 3], [32, 0, 2, 0, 32, 0, 3], [32, 0, 0, 0, 2, 32, 1]]
+plus = ["def", "spd", "spe"]
+minus = ["atk", "spa"]
+items = { lightclay = 2, leftovers = 2, sitrusberry = 1.5, mentalherb = 1, redcard = 0.5, ejectbutton = 0.5 }
+tags = { screen = 5.0, status = 2.5, pivot = 1.5, recovery = 1.0, protect = 1.0, phaze = 1.0 }

@@ -1,0 +1,45 @@
+# Phase 2A evaluation teams (NOT part of the prior corpus teams/champions/reg_md).
+# Validated with Showdown TeamValidator (validate-teams --teams-dir teams/champions/reg_md_eval).
+# `selection` is only the default; evaluation runs use several selections per team.
+
+[eval_a]
+file = "eval_a.txt"
+style = "known_species"
+purpose = "Species that are in the prior corpus (teams/champions/reg_md) with different sets: unknown sets of known species."
+selection = [1, 2, 3]
+sha256 = "6b5074f601d8a5a065f646ffbcb286b339e0eebc371d2558667fcb667718b033"
+
+[eval_b]
+file = "eval_b.txt"
+style = "new_species"
+purpose = "Species absent from the prior corpus, conventional sets (mega, Choice Band Huge Power, hazards, setup)."
+selection = [1, 2, 3]
+sha256 = "a534b974eab9492a3cc0548b9b4efb0aae0f25fa3e0a699039f993707cb45553"
+
+[eval_c]
+file = "eval_c.txt"
+style = "far_from_prior"
+purpose = "Unusual stat-point spreads and natures (Hardy, Naive, split investments), off-role items: sets far from the role prior."
+selection = [1, 2, 3]
+sha256 = "d8b0c779f1afe9f2737804d7a535ea61d58934561e2489d02d238cc63e521092"
+
+[eval_d]
+file = "eval_d.txt"
+style = "speed"
+purpose = "Trick Room, Choice Scarf, priority, Guts + Flame Orb, Weakness Policy, Focus Sash, Drought: speed-order and item evidence."
+selection = [1, 2, 3]
+sha256 = "55eb195aa13f01b3d2c04e068ba13cbf18a7c1b6eaae1e35a0206a38a5819544"
+
+[eval_e]
+file = "eval_e.txt"
+style = "items"
+purpose = "Item interactions: Choice Scarf Trick, Air Balloon + Unburden, Knock Off, Flame Orb, Choice Band, a second mega stone."
+selection = [1, 2, 3]
+sha256 = "ffeb5880daf885a4eeabbc32b6f4111ec1d0c471f79f886ac95f7346353d9348"
+
+[eval_f]
+file = "eval_f.txt"
+style = "ambiguity"
+purpose = "Illusion (Zoroark), Imposter (Ditto), Unaware stall, mega Glimmora: ambiguous reveals."
+selection = [1, 2, 3]
+sha256 = "f4ab13d5915fb976fd5ed2143cc16245a436ff2b1930557860cb6bd4d72fe758"

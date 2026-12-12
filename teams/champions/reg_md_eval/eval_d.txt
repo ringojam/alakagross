@@ -1,0 +1,59 @@
+Hatterene @ Mental Herb
+Ability: Magic Bounce
+Level: 50
+EVs: 32 HP / 32 SpA / 2 Def
+Quiet Nature
+- Trick Room
+- Psychic
+- Dazzling Gleam
+- Mystical Fire
+
+Conkeldurr @ Flame Orb
+Ability: Guts
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Brave Nature
+- Drain Punch
+- Mach Punch
+- Knock Off
+- Ice Punch
+
+Rhyperior @ Weakness Policy
+Ability: Solid Rock
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Def
+Brave Nature
+- Rock Slide
+- High Horsepower
+- Megahorn
+- Ice Punch
+
+Dragapult @ Choice Scarf
+Ability: Infiltrator
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Dragon Darts
+- Phantom Force
+- U-turn
+- Sucker Punch
+
+Weavile @ Focus Sash
+Ability: Pressure
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Triple Axel
+- Knock Off
+- Ice Shard
+- Swords Dance
+
+Torkoal @ Heat Rock
+Ability: Drought
+Level: 50
+EVs: 32 HP / 32 SpA / 2 SpD
+Quiet Nature
+- Eruption
+- Solar Beam
+- Earth Power
+- Stealth Rock

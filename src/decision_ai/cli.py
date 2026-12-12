@@ -60,7 +60,7 @@ async def cmd_validate_teams(settings: Settings, args: argparse.Namespace) -> in
     from decision_ai.showdown.client import ShowdownClient
     from decision_ai.teams import load_registry
 
-    entries = load_registry(settings.teams_dir)
+    entries = load_registry(args.teams_dir or settings.teams_dir)
     out = []
     async with ShowdownClient(settings.ws_url) as client:
         await client.login_guest("teamvalidator")
@@ -133,13 +133,35 @@ def _run_config(settings: Settings, args: argparse.Namespace, concurrency: int, 
     )
 
 
+def _attach_inference(settings: Settings, args: argparse.Namespace, cfg) -> None:
+    """`--inference`: observation-only runtime writing outputs/inference/<run_id>/."""
+    if not getattr(args, "inference", False):
+        return
+    from decision_ai.champions.catalog import get_catalog
+    from decision_ai.inference.config import load_inference_config
+    from decision_ai.inference.records import InferenceWriter, inference_dir
+    from decision_ai.inference.runtime import InferenceRuntime
+
+    config = load_inference_config(args.inference_config)
+    writer = InferenceWriter(inference_dir(settings.output_dir, cfg.run_id))
+    rt = InferenceRuntime(
+        get_catalog(settings.export_dir), config, run_id=cfg.run_id, writer=writer
+    )
+    meta = rt.meta()
+    meta["mode"] = "online (observation-only)"
+    writer.write_meta(meta)
+    cfg.inference = rt
+
+
 async def _execute(settings: Settings, cfg, *, measure: bool, progress: bool) -> dict[str, Any]:
     from decision_ai.recording.records import RunWriter
     from decision_ai.resources import ResourceSampler
     from decision_ai.runner import run_battles, run_dir_for, run_meta, summarize
 
     writer = RunWriter(run_dir_for(settings.output_dir, cfg.run_id))
-    writer.write_meta(run_meta(cfg))
+    inf_writer = cfg.inference.writer if cfg.inference is not None else None
+    extra = {"inference_config_hash": cfg.inference.config.hash} if cfg.inference else None
+    writer.write_meta(run_meta(cfg, extra))
     sampler = ResourceSampler() if measure else None
     done = 0
 
@@ -161,6 +183,9 @@ async def _execute(settings: Settings, cfg, *, measure: bool, progress: bool) ->
     summary.update(run_id=cfg.run_id, concurrency=cfg.concurrency, run_dir=str(writer.run_dir))
     if sampler:
         summary["resources"] = sampler.summary()
+    if inf_writer is not None:
+        summary["inference_dir"] = str(inf_writer.dir)
+        inf_writer.close()
     writer.write_summary(summary)
     writer.close()
     return summary
@@ -168,7 +193,8 @@ async def _execute(settings: Settings, cfg, *, measure: bool, progress: bool) ->
 
 async def cmd_battle(settings: Settings, args: argparse.Namespace) -> int:
     _setup(settings)
-    cfg = _run_config(settings, args, args.concurrency, "battle")
+    cfg = _run_config(settings, args, args.concurrency, args.run_prefix)
+    _attach_inference(settings, args, cfg)
     summary = await _execute(settings, cfg, measure=False, progress=True)
     _print(summary)
     return 0 if summary["battles_failed"] == 0 and summary["invalid_action_total"] == 0 else 1
@@ -277,6 +303,73 @@ async def cmd_benchmark(settings: Settings, args: argparse.Namespace) -> int:
     return 0 if all(r["battles_failed"] == 0 for r in results) else 1
 
 
+# ------------------------------------------------------------------- inference
+async def cmd_inference(settings: Settings, args: argparse.Namespace) -> int:
+    from decision_ai.champions.catalog import get_catalog
+    from decision_ai.inference.config import load_inference_config
+
+    _setup(settings)
+    catalog = get_catalog(settings.export_dir)
+    if args.inference_command == "replay":
+        from decision_ai.inference.records import inference_dir
+        from decision_ai.inference.tasks import compare_belief_logs, replay_run
+
+        config = load_inference_config(args.config)
+        run_dir = Path(args.run_dir)
+        inf_id = args.inference_id or f"replay-{run_dir.name}-{config.hash[:8]}"
+        out = replay_run(
+            catalog,
+            config,
+            run_dir,
+            settings.output_dir,
+            inf_id,
+            battle_id=args.battle_id,
+            player=args.player,
+        )
+        if args.compare_online:
+            online = inference_dir(settings.output_dir, run_dir.name) / "beliefs.jsonl"
+            if not online.exists():
+                out["online_comparison"] = {"error": f"no online log {online}"}
+            else:
+                out["online_comparison"] = compare_belief_logs(
+                    online, Path(out["dir"]) / "beliefs.jsonl"
+                )
+            (Path(out["dir"]) / "replay_summary.json").write_text(
+                json.dumps(out, indent=2, ensure_ascii=False)
+            )
+        _print(out)
+        cmp = out.get("online_comparison", {})
+        return 1 if cmp.get("mismatches") or cmp.get("error") else 0
+    if args.inference_command == "evaluate":
+        from decision_ai.inference.evaluate import run_evaluation_config
+
+        out = run_evaluation_config(
+            catalog,
+            Path(args.config),
+            settings.output_dir,
+            args.limit,
+            merge_partial=args.merge_partial,
+        )
+        _print(out)
+        return 0
+    if args.inference_command == "benchmark":
+        from decision_ai.inference.evaluate import run_benchmark
+
+        counts = [int(x) for x in args.hypotheses.split(",") if x.strip()]
+        out = run_benchmark(
+            catalog,
+            load_inference_config(args.config),
+            [Path(r) for r in args.run_dir],
+            counts,
+            settings.output_dir,
+            args.battles,
+            args.benchmark_id,
+        )
+        _print(out)
+        return 0
+    raise SystemExit(f"unknown inference command {args.inference_command}")
+
+
 # ------------------------------------------------------------------------ main
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="python -m decision_ai.cli")
@@ -284,7 +377,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     hc = sub.add_parser("healthcheck", help="websocket handshake + format + commit check")
     hc.add_argument("--timeout", type=float, default=10.0)
-    sub.add_parser("validate-teams", help="validate fixed teams with Showdown's TeamValidator")
+    vt = sub.add_parser("validate-teams", help="validate fixed teams with Showdown's TeamValidator")
+    vt.add_argument(
+        "--teams-dir", type=Path, default=None,
+        help="registry directory (default: teams/champions/reg_md)",
+    )  # fmt: skip
     sub.add_parser("verify-champions", help="Phase 0C Champions-vs-SV data verification")
 
     def battle_args(sp: argparse.ArgumentParser, *, benchmark: bool) -> None:
@@ -317,6 +414,12 @@ def build_parser() -> argparse.ArgumentParser:
         else:
             sp.add_argument("--no-protocol", dest="save_protocol", action="store_false")
             sp.add_argument("--no-decisions", dest="save_decisions", action="store_false")
+            sp.add_argument(
+                "--inference", action="store_true",
+                help="run opponent inference in parallel (observation-only; policies unchanged)",
+            )  # fmt: skip
+            sp.add_argument("--inference-config", type=Path, default=None)
+            sp.add_argument("--run-prefix", default="battle", help="run id prefix")
 
     battle_args(sub.add_parser("battle", help="run battles (default random vs random)"),
                 benchmark=False)  # fmt: skip
@@ -350,6 +453,32 @@ def build_parser() -> argparse.ArgumentParser:
     db.add_argument("--seed", type=int, default=0)
     dv = dsub.add_parser("validate", help="validate a built dataset")
     dv.add_argument("--input", type=Path, required=True)
+    inf = sub.add_parser("inference", help="opponent inference: replay / evaluate / benchmark")
+    isub = inf.add_subparsers(dest="inference_command", required=True)
+    ir = isub.add_parser("replay", help="offline inference from saved protocol + decisions")
+    ir.add_argument("--run-dir", type=Path, required=True)
+    ir.add_argument("--battle-id", default=None)
+    ir.add_argument("--player", choices=("a", "b"), default=None)
+    ir.add_argument("--config", type=Path, default=None, help="inference TOML (default config)")
+    ir.add_argument("--inference-id", default=None)
+    ir.add_argument(
+        "--compare-online", action="store_true",
+        help="compare with outputs/inference/<run_id>/beliefs.jsonl written by battle --inference",
+    )  # fmt: skip
+    ie = isub.add_parser("evaluate", help="accuracy evaluation (ablations, checkpoints)")
+    ie.add_argument("--config", type=Path, required=True, help="evaluation TOML")
+    ie.add_argument("--limit", type=int, default=None, help="max battle-sides per run (smoke)")
+    ie.add_argument(
+        "--merge-partial",
+        action="store_true",
+        help="aggregate only the tasks already saved under partial/ (no computation)",
+    )
+    ib = isub.add_parser("benchmark", help="speed / accuracy vs hypothesis count")
+    ib.add_argument("--hypotheses", default="64,256,1024")
+    ib.add_argument("--run-dir", type=Path, action="append", required=True)
+    ib.add_argument("--battles", type=int, default=50, help="battle-sides per run")
+    ib.add_argument("--config", type=Path, default=None)
+    ib.add_argument("--benchmark-id", default=None)
     return p
 
 
@@ -361,6 +490,7 @@ COMMANDS = {
     "benchmark": cmd_benchmark,
     "evaluate": cmd_evaluate,
     "dataset": cmd_dataset,
+    "inference": cmd_inference,
 }
 
 

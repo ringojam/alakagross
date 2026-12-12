@@ -1,0 +1,59 @@
+Salamence @ Salamencite
+Ability: Intimidate
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Double-Edge
+- Dragon Dance
+- Earthquake
+- Roost
+
+Azumarill @ Choice Band
+Ability: Huge Power
+Level: 50
+EVs: 32 HP / 32 Atk / 2 Spe
+Adamant Nature
+- Liquidation
+- Play Rough
+- Aqua Jet
+- Knock Off
+
+Heatran @ Shuca Berry
+Ability: Flash Fire
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Magma Storm
+- Earth Power
+- Flash Cannon
+- Stealth Rock
+
+Volcarona @ Lum Berry
+Ability: Flame Body
+Level: 50
+EVs: 32 HP / 2 SpA / 32 Spe
+Timid Nature
+- Quiver Dance
+- Fiery Dance
+- Bug Buzz
+- Giga Drain
+
+Mimikyu @ Life Orb
+Ability: Disguise
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Jolly Nature
+- Play Rough
+- Shadow Claw
+- Shadow Sneak
+- Swords Dance
+
+Mudsdale @ Sitrus Berry
+Ability: Stamina
+Level: 50
+EVs: 32 HP / 32 Atk / 2 SpD
+Adamant Nature
+- High Horsepower
+- Heavy Slam
+- Rock Slide
+- Stealth Rock

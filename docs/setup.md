@@ -4,10 +4,12 @@ Pokémon Champions（Showdown 上のレギュレーション M-D、シングル 
 対戦 AI を段階的に開発するプロジェクトです。将来は確率推論、ゲーム木探索、
 強化学習などを実装し、その技術を FX などの意思決定問題へ応用することを目標にしています。
 
-現在は **Phase 1：ベースライン AI と学習データ基盤** です。Phase 0 の自動対戦基盤の上に、
-Champions のデータ参照基盤、拡張した観測、ルールベース AI、評価の枠組み、
-判断ログからのデータセット生成を追加しました。
-詳細は [docs/phases/phase_01.md](phases/phase_01.md)（Phase 0 は [phase_00.md](phases/phase_00.md)）を参照してください。
+現在は **Phase 2A：信念状態と確率推論の基盤** が完了した段階です（Phase 2B は未着手）。
+Phase 1 までの対戦基盤・ベースライン AI・評価の枠組みの上に、相手の非公開情報
+（選出、持ち物、特性、技、能力ポイント、性格）の事後分布を、観測できる情報だけから更新する
+推論エンジンと、その評価の仕組みを追加しました。推論結果はまだ行動選択に使っていません。
+詳細は [docs/phases/phase_02a.md](phases/phase_02a.md)
+（Phase 1 は [phase_01.md](phases/phase_01.md)、Phase 0 は [phase_00.md](phases/phase_00.md)）を参照してください。
 
 ## 構成
 
@@ -71,6 +73,16 @@ python -m decision_ai.cli dataset build --run-dir outputs/runs --output outputs/
 python -m decision_ai.cli dataset validate --input outputs/datasets/ds1
 python -m decision_ai.cli benchmark --count 1000 --concurrency 4
 python -m decision_ai.cli benchmark --count 1000 --concurrency 1,2,4,8,16   # 並列数を順に測定
+
+# 確率推論（Phase 2A）。推論は観測だけを使い、方策の行動には影響しません
+python -m decision_ai.cli battle --count 10 --inference                     # 対戦しながらオンライン推論
+python -m decision_ai.cli battle --count 10 --inference --inference-config configs/inference/default.toml
+python -m decision_ai.cli inference replay --run-dir outputs/runs/<run_id>  # 保存ログからオフライン推論
+python -m decision_ai.cli inference replay --run-dir outputs/runs/<run_id> --compare-online  # オンラインとの一致検証
+python -m decision_ai.cli inference evaluate --config configs/inference/evaluation.toml     # 精度評価とアブレーション
+python -m decision_ai.cli inference evaluate --config configs/inference/evaluation.toml --merge-partial  # 中断した評価の完了分だけを集計
+python -m decision_ai.cli inference benchmark --hypotheses 64,256,1024 --run-dir outputs/runs/<run_id>
+python -m decision_ai.cli validate-teams --teams-dir teams/champions/reg_md_eval            # 評価用チームの検証
 ```
 
 主なオプション：
@@ -101,6 +113,17 @@ python -m decision_ai.cli benchmark --count 1000 --concurrency 1,2,4,8,16   # �
 データセットは `dataset build --output` で指定したディレクトリ（`train/val/test.jsonl`、
 `quarantine.jsonl`、`manifest.json`）です。
 
+推論の出力先は `outputs/inference/<inference_id>/` です（オンライン推論では対戦の run_id と同じ名前）。
+
+| ファイル | 内容 |
+|---|---|
+| `inference_meta.json` | 推論設定とハッシュ、事前分布の種類とコーパス、モード（online / offline） |
+| `beliefs.jsonl` | 判断ごと（と試合終了時）の信念状態の要約（上位の値と上位仮説のみ。全分布は既定では保存しない） |
+| `evidence.jsonl` | 適用した Evidence（種類、精度区分、行番号、適用・除外の理由） |
+| `metrics.json` / `report.md` | `inference evaluate` / `benchmark` の集計 |
+
+推論設定は `configs/inference/*.toml`（`default.toml`、`likelihood.toml`、`priors.toml`、`evaluation.toml`）です。
+
 ホスト側から Showdown コンテナの CPU とメモリも含めて測るときは、次のスクリプトを使います。
 
 ```bash
@@ -130,9 +153,11 @@ scripts/restart_check.sh                             # ホストで実行：コ�
 docker/showdown/   Showdown イメージ（固定 SHA、config、healthcheck、データエクスポート）
 docker/agent/      agent イメージ（Python 3.11 + uv）
 src/decision_ai/   本体（battle: 通信・観測・記録 / agents: 意思決定 / champions: データ参照と互換レイヤー
-                   / evaluation: 評価 / datasets: 学習データ）
+                   / evaluation: 評価 / datasets: 学習データ / inference: 確率推論）
 configs/policies/  方策の係数ファイル（tactical.toml）
+configs/inference/ 確率推論の設定（既定値、尤度、事前分布、評価）
 teams/champions/reg_md/  固定パーティ（6 チーム、teams.toml にスタイル・目的・固定選出・ハッシュ）
+teams/champions/reg_md_eval/  推論評価用パーティ（6 チーム。事前分布のコーパスには入れない）
 tests/unit, tests/integration
 scripts/           ホスト側スクリプト（ベンチマーク、再起動テスト）
 docs/              アーキテクチャ、ロードマップ、フェーズ記録

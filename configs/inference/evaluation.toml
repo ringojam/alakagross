@@ -1,0 +1,36 @@
+# Phase 2A offline evaluation (inference evaluate --config configs/inference/evaluation.toml).
+# Every ablation replays the same saved logs (protocol + decisions).
+
+[evaluation]
+id = "p2a-eval-main"
+runs = ["outputs/runs/p2a-gen-*", "outputs/runs/p2a-mirror-*"]
+base_config = "configs/inference/default.toml"
+checkpoints = ["start", 1, 3, 5, 10, "end"]
+workers = 16
+chunk = 5           # battle-sides per task; each finished task is saved under partial/
+max_turns = 30      # replay cut (stand-in for the 20-minute game limit the pinned Showdown lacks)
+
+[ablations.A]  # Phase 1 fixed assumptions (SP 0 / Spe 32, neutral nature) + revealed facts
+fixed = true
+overrides = { evidence = { speed = false, damage = false, switch_rejected = false } }
+
+[ablations.B]  # prior only (no evidence at all)
+overrides = { evidence = { deterministic = false, selection = false, speed = false, damage = false, switch_rejected = false } }
+
+[ablations.C]  # prior + deterministic evidence (reveals, selection, item clause)
+overrides = { evidence = { speed = false, damage = false, switch_rejected = false } }
+
+[ablations.D]  # C + speed order
+overrides = { evidence = { speed = true, damage = false, switch_rejected = false } }
+
+[ablations.E]  # C + damage
+overrides = { evidence = { speed = false, damage = true, switch_rejected = false } }
+
+[ablations.F]  # C + speed + damage + other evidence (trapping)
+overrides = {}
+
+[ablations.F_uniform]  # F with the uniform prior
+overrides = { priors = { mode = "uniform" } }
+
+[ablations.F_empirical]  # F with the empirical (local corpus) prior
+overrides = { priors = { mode = "empirical" } }

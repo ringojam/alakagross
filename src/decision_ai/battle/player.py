@@ -65,6 +65,15 @@ class IllegalActionError(RuntimeError):
     pass
 
 
+def _is_decision_trigger(msg: list[str]) -> bool:
+    """Lines on which poke-env may call `_handle_battle_request` (choose a move)."""
+    if len(msg) < 2:
+        return False
+    if msg[1] == "request":
+        return len(msg) > 2 and bool(msg[2])
+    return msg[1] == "error"
+
+
 @dataclass
 class BattleTracker:
     battle_tag: str
@@ -87,6 +96,11 @@ class BattleTracker:
     mega_sent: int = 0
     policy_error: str | None = None
     finished_at: float | None = None
+    # websocket batches in which a decision trigger was followed by more lines
+    split_batches: int = 0
+    # observation-only inference (Phase 2A); never read by the policy
+    inference: Any = None
+    inference_error: str | None = None
 
 
 class ChampionsPlayer(Player):
@@ -105,6 +119,7 @@ class ChampionsPlayer(Player):
         loop: asyncio.AbstractEventLoop | None = None,
         save_replays: bool | str = False,
         log_level: int | None = None,
+        inference: Any = None,
     ) -> None:
         if "champions" not in format_id:
             raise ValueError(f"{format_id!r} is not a Champions format")
@@ -114,6 +129,7 @@ class ChampionsPlayer(Player):
         self.policy = policy
         self.run_id = run_id
         self.trackers: dict[str, BattleTracker] = {}
+        self.inference = inference  # InferenceRuntime | None (observation-only)
         self.catalog: Catalog = get_catalog(installed_export_root())
         kwargs: dict[str, Any] = {}
         if loop is not None:
@@ -138,44 +154,66 @@ class ChampionsPlayer(Player):
         return self.trackers[battle_tag]
 
     async def _handle_battle_message(self, split_messages: list[list[str]]) -> None:
+        """Track each line, then hand the batch to poke-env split at decision triggers.
+
+        poke-env decides *inside* its line loop (on `|request|` and `|error|`). Feeding
+        it one sub-batch per trigger guarantees that the tracker (protocol log,
+        PublicTracker, inference input) holds exactly the lines up to the trigger when
+        the policy is asked, never a later line of the same websocket message.
+        """
         room = split_messages[0][0]
-        if room.startswith(">battle"):
-            tr = self.tracker(room[1:])
-            for msg in split_messages[1:]:
-                if not msg or (len(msg) == 1 and not msg[0]):
-                    continue
-                line = "|".join(msg)
-                tr.protocol.append(line)
-                if len(msg) < 2:
-                    continue
-                kind = msg[1]
-                if kind == "request" and len(msg) > 2 and msg[2]:
-                    tr.last_request = json.loads("|".join(msg[2:]))
-                elif kind == "error":
-                    text = "|".join(msg[2:])
-                    if text.startswith("[Invalid choice]"):
-                        tr.invalid_choice_count += 1
-                    elif text.startswith("[Unavailable choice]"):
-                        tr.unavailable_choice_count += 1
-                        tr.server_rejections.append(text)
-                        if tr.decisions:
-                            tr.decisions[-1].server_rejected = True
-                            tr.decisions[-1].rejection = text
-                    else:
-                        tr.other_errors.append(text)
-                tr.public.on_message(msg)
-                if (
-                    kind in ("switch", "drag")
-                    and len(msg) > 3
-                    and msg[2].startswith(f"{self._role_of(tr)}a:")
-                ):
-                    # ident name (stable across mega evolution / forme changes)
-                    name = msg[2].split(": ", 1)[1]
-                    if name not in tr.switched_in:
-                        tr.switched_in.append(name)
-                elif kind in ("win", "tie"):
-                    tr.finished_at = time.perf_counter()
-        await super()._handle_battle_message(split_messages)
+        if not room.startswith(">battle"):
+            await super()._handle_battle_message(split_messages)
+            return
+        tr = self.tracker(room[1:])
+        header = split_messages[0]
+        chunk: list[list[str]] = [header]
+        body = split_messages[1:]
+        for pos, msg in enumerate(body):
+            chunk.append(msg)
+            if not msg or (len(msg) == 1 and not msg[0]):
+                continue
+            self._track_line(tr, msg)
+            if _is_decision_trigger(msg):
+                if any(m and m != [""] for m in body[pos + 1 :]):
+                    tr.split_batches += 1
+                await super()._handle_battle_message(chunk)
+                chunk = [header]
+        if len(chunk) > 1:
+            await super()._handle_battle_message(chunk)
+
+    def _track_line(self, tr: BattleTracker, msg: list[str]) -> None:
+        line = "|".join(msg)
+        tr.protocol.append(line)
+        if len(msg) < 2:
+            return
+        kind = msg[1]
+        if kind == "request" and len(msg) > 2 and msg[2]:
+            tr.last_request = json.loads("|".join(msg[2:]))
+        elif kind == "error":
+            text = "|".join(msg[2:])
+            if text.startswith("[Invalid choice]"):
+                tr.invalid_choice_count += 1
+            elif text.startswith("[Unavailable choice]"):
+                tr.unavailable_choice_count += 1
+                tr.server_rejections.append(text)
+                if tr.decisions:
+                    tr.decisions[-1].server_rejected = True
+                    tr.decisions[-1].rejection = text
+            else:
+                tr.other_errors.append(text)
+        tr.public.on_message(msg)
+        if (
+            kind in ("switch", "drag")
+            and len(msg) > 3
+            and msg[2].startswith(f"{self._role_of(tr)}a:")
+        ):
+            # ident name (stable across mega evolution / forme changes)
+            name = msg[2].split(": ", 1)[1]
+            if name not in tr.switched_in:
+                tr.switched_in.append(name)
+        elif kind in ("win", "tie"):
+            tr.finished_at = time.perf_counter()
 
     def _role_of(self, tr: BattleTracker) -> str:
         battle = self.battles.get(tr.battle_tag)
@@ -239,6 +277,7 @@ class ChampionsPlayer(Player):
         tr.selected_species = [party[s - 1]["details"].split(",")[0] for s in action.slots]
         tr.selected_idents = [party[s - 1]["ident"].split(": ", 1)[1] for s in action.slots]
         self._record(battle, tr, RequestKind.TEAM_PREVIEW, observation, [], action, elapsed)
+        self._infer(tr, observation)
         return action.command()
 
     def choose_move(self, battle: AbstractBattle) -> BattleOrder:
@@ -269,4 +308,32 @@ class ChampionsPlayer(Player):
         if action.mega:
             tr.mega_sent += 1
         self._record(battle, tr, kind, observation, legal, action, elapsed, self.policy.last_info)
+        self._infer(tr, observation)
         return SingleBattleOrder(action.command())
+
+    def _infer(self, tr: BattleTracker, observation: dict[str, Any]) -> None:
+        """Observation-only inference after the decision was made (not timed with it).
+
+        Inputs: this player's protocol up to the decision and its observation. An
+        inference failure is recorded and disables inference for that battle; it
+        never affects the battle.
+        """
+        rt = self.inference
+        if rt is None or tr.inference_error is not None:
+            return
+        try:
+            if tr.inference is None:
+                tr.inference = rt.start(tr.battle_tag, self.side, observation)
+            rt.step(tr.inference, observation, tr.protocol, len(tr.protocol), len(tr.decisions) - 1)
+        except Exception as exc:  # pragma: no cover - defensive
+            tr.inference_error = f"{type(exc).__name__}: {exc}"
+            self.logger.error("%s: inference error %s", tr.battle_tag, tr.inference_error)
+
+    def finish_inference(self, tr: BattleTracker) -> None:
+        rt = self.inference
+        if rt is None or tr.inference is None or tr.inference_error is not None:
+            return
+        try:
+            rt.finish(tr.inference, tr.protocol)
+        except Exception as exc:  # pragma: no cover - defensive
+            tr.inference_error = f"{type(exc).__name__}: {exc}"
