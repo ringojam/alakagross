@@ -224,6 +224,7 @@ class BeliefState:
                 "ok": True,
                 "count": len(b.hyps),
                 "ess": round(b.ess(), 3),
+                "residual_weight": round(b.residual_weight(), 4),
                 "entropy_bits": round(v.entropy(), 4),
                 "facts": b.facts.to_dict(),
                 "item": v.item().to_dict(top_values),

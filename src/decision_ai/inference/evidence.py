@@ -54,6 +54,7 @@ class EvidenceKind(StrEnum):
     SPEED_ORDER = "speed_order"
     DAMAGE = "damage"
     SWITCH_REJECTED = "switch_rejected"
+    ITEM_USE = "item_use"  # move choices an item forbids (Choice lock, Assault Vest)
 
 
 @dataclass
@@ -126,6 +127,9 @@ class OppMon:
     revealed_item: str | None = None
     revealed_ability: str | None = None
     revealed_moves: set[str] = field(default_factory=set)
+    # Phase 2B: own-choice moves since the last switch-in (Choice lock evidence)
+    moves_since_switch: list[str] = field(default_factory=list)
+    item_use_emitted: set[str] = field(default_factory=set)  # constraints already used
 
 
 @dataclass
@@ -181,6 +185,7 @@ class EvidenceExtractor:
         self.weather: str | None = None
         self.terrain: str | None = None
         self.trick_room = False
+        self.magic_room = False
         self.side_conditions: dict[str, set[str]] = {"p1": set(), "p2": set()}
         self.turn = 0
         self._turn_log = _TurnLog(0)
@@ -400,6 +405,8 @@ class EvidenceExtractor:
         fid = to_id(name.split(":", 1)[-1])
         if fid == "trickroom":
             self.trick_room = start
+        elif fid == "magicroom":
+            self.magic_room = start
         elif fid.endswith("terrain"):
             self.terrain = fid if start else None
 
@@ -528,6 +535,7 @@ class EvidenceExtractor:
         mon.ident = ident
         mon.species = to_id(species)
         mon.boosts, mon.boosts_known, mon.volatiles = {}, True, set()
+        mon.moves_since_switch = []
         self.opp_active = key
         if len(args) > 2:
             self._hp_line([args[0], args[2]])
@@ -783,7 +791,45 @@ class EvidenceExtractor:
         if prec is Precision.DETERMINISTIC:
             mon.revealed_moves.add(move_id)
         out.append(self._ev(EvidenceKind.MOVE_REVEALED, prec, key, ev, {"move": move_id}, why))
+        if prec is Precision.DETERMINISTIC:
+            out.extend(self._item_use(ev, key, mon, move_id))
+        mon.moves_since_switch.append(move_id)
         return out
+
+    def _item_use(self, ev: BattleEvent, key: str, mon: OppMon, move_id: str) -> list[Evidence]:
+        """Move *choice* evidence about the held item (Phase 2B), distinct from the
+        set-membership fact of MOVE_REVEALED: a Choice item locks the user into one
+        move until it switches out; Assault Vest forbids status moves. Each constraint
+        is emitted at most once per Pokémon (one piece of information about the item).
+        Unsupported when the initial item may be gone or suppressed (item changed,
+        Magic Room, Embargo); Klutz is handled per hypothesis by the likelihood."""
+        constraints = []
+        prev = [m for m in mon.moves_since_switch if m != "struggle"]
+        if prev and prev[-1] != move_id and "choice" not in mon.item_use_emitted:
+            constraints.append(("choice", {"moves": [prev[-1], move_id]}))
+        try:
+            status_move = self.catalog.get_move(move_id).category == "Status"
+        except KeyError:
+            status_move = False
+        if status_move and "assaultvest" not in mon.item_use_emitted:
+            constraints.append(("assaultvest", {"move": move_id}))
+        if not constraints:
+            return []
+        # one evidence per move line (its uid is per line); it lists every constraint
+        data: dict[str, Any] = {"constraints": [name for name, _ in constraints]}
+        for name, extra in constraints:
+            mon.item_use_emitted.add(name)
+            data.update(extra)
+        if not mon.item_initial_held:
+            reason = "item changed or removed since the battle start"
+        elif self.magic_room or "embargo" in mon.volatiles:
+            reason = "item effects suppressed (Magic Room / Embargo)"
+        else:
+            reason = ""
+        if reason:
+            self._count_unsupported(f"item_use: {reason}")
+            return [self._ev(EvidenceKind.ITEM_USE, Precision.UNSUPPORTED, key, ev, data, reason)]
+        return [self._ev(EvidenceKind.ITEM_USE, Precision.PROBABILISTIC, key, ev, data)]
 
     # ------------------------------------------------------------ speed
     def _field_state(self) -> SpeedField:

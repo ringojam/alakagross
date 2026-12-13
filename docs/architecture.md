@@ -1,4 +1,4 @@
-# アーキテクチャ（Phase 2A 時点）
+# アーキテクチャ（Phase 2B 時点）
 
 ## 全体像
 
@@ -45,12 +45,14 @@
 | `champions/verify.py` | Phase 0C の検証。Champions、SV、poke-env 同梱データ、poke-env の現用データ、ライブサーバーを比較する |
 | `champions/catalog.py` | Champions データ参照基盤（種族・技・道具・特性・フォーマット・覚える技）。初期化時に一括読み込み、未知 ID は例外、SV へのフォールバックなし |
 | `champions/type_effectiveness.py` | champions mod のタイプ相性表。複合タイプは積。特性・道具の無効化とは分離 |
-| `champions/mechanics.py` | 技の分類（固定ダメージ、連続技、威力変動、一撃必殺、溜め技など）と対応状況（対応済み・近似・未対応）、能力ランク倍率、Champions の実数値式、平均乱数のダメージ近似 |
+| `champions/mechanics.py` | 技の分類（固定ダメージ、連続技、威力変動、一撃必殺、溜め技など）と対応状況（対応済み・近似・未対応）、能力ランク倍率、Champions の実数値式、平均乱数のダメージ近似、天候の補正表（晴れ・雨の炎／水、砂嵐の岩の特防、雪の氷の防御、天候で溜めない技） |
 | `ids.py` | Showdown と同じ ID 正規化（`toID`） |
 | `battle/state_view.py` | 観測＋合法手＋Catalog から作る読み取り専用のビュー（方策の入力の整形のみ） |
 | `agents/rule_based.py` | ルールベース方策の共通処理（固定選出、メガシンカ規則、合法性の確認、同点処理） |
-| `agents/scoring.py` | 方策が共有する評価関数（命中率、タイプ相性、相手実数値の固定仮定、期待ダメージ割合、脅威、対面評価） |
+| `agents/scoring.py` | 方策が共有する評価関数（命中率、タイプ相性、相手実数値の固定仮定、期待ダメージ割合、脅威、対面評価）。場の天候（観測の `field.weather`）をダメージ推定に反映 |
 | `agents/attack_random.py`, `max_power.py`, `type_aware.py`, `tactical.py` | ベースライン AI（Phase 1C/1D） |
+| `agents/belief_support.py` | 仮説 → 相手の型（実数値・技・持ち物・特性）、相手の行動候補と行動確率（`OpponentModel`）、周辺化、乱数を考慮した撃破確率 |
+| `agents/bayesian.py` | 推論を使う方策（`belief_prior`、`bayesian`、`bayesian_predictive`）、時間予算と Tactical へのフォールバック |
 | `agents/registry.py` | 方策名 → 生成関数、方策設定のハッシュ |
 | `evaluation/*` | 対戦割り当て（チーム・挑戦側の入れ替え）、総当たり、指標、Bradley-Terry レーティング、レポート |
 | `datasets/*` | 判断ログ → 1 判断 1 行のデータセット（スキーマ、生成、検証、分割） |
@@ -60,7 +62,7 @@
 | `battle/player.py` | `ChampionsPlayer`。poke-env Player のサブクラスで、通信、プロトコルの記録、選出、行動送信、不正行動の計数を担当する。判断は Policy に委譲する |
 | `agents/base.py` | `Policy` インターフェース（`select_team`、`choose`）と `FixedSelectionMixin` |
 | `agents/random_agent.py` | 合法手から一様に選ぶランダム方策（選出は固定） |
-| `runner.py` | 並列実行（K ワーカー × プレイヤーペア）、タイムアウト、プレイヤーの再生成、結果レコードの作成と集計 |
+| `runner.py` | 並列実行（K ワーカー × プレイヤーペア）、タイムアウト、プレイヤーの再生成、結果レコードの作成と集計、ターン上限での引き分け判定 |
 | `recording/records.py` | `BattleRecord`、`DecisionRecord`、JSONL の書き込み |
 | `resources.py` | psutil による CPU とメモリのサンプリング |
 | `battle/events.py` | 受信プロトコル行 → `BattleEvent`（`protocol_index` 付き、重複排除、欠番検出、強制交代の印） |
@@ -70,7 +72,8 @@
 | `inference/evidence.py` | `BattleEvent` → `Evidence`（確定・確率・未対応・曖昧の分類）。公開事実（技・持ち物・特性・メガシンカ）、素早さ順、ダメージ、交代拒否 |
 | `inference/pokemon/*` | 補正値の 4096 演算（`modifiers`）、素早さ尤度（`speed_evidence`）、ダメージ乱数と HP 表示の尤度（`damage_evidence`） |
 | `inference/likelihood.py` | Evidence と仮説から対数尤度を計算する |
-| `inference/particles.py` | 種族ごとの重み付き仮説集合（重複統合、事実による除外、ESS 低下時の再生成） |
+| `inference/particles.py` | 種族ごとの重み付き仮説集合（重複統合、事実による除外、ESS 低下時の再生成）。主成分と残余成分の混合（Phase 2B） |
+| `inference/snapshot.py` | 方策に渡す読み取り専用の `BeliefSnapshot`（凍結した仮説と確率、確定事実、選出の周辺確率、バージョン、`protocol_index`） |
 | `inference/selection/estimator.py` | 選出推定（20 通りの組合せの分布と周辺確率） |
 | `inference/belief_state.py` | `BeliefState` の問い合わせ（持ち物・特性・性格・技・実数値・能力ポイントの分布、エントロピー、上位仮説） |
 | `inference/engine.py` | `InferenceEngine`（`initialize` / `update` / `get_belief` / `reset`）。通信・ファイル入出力・対戦進行はしない |
@@ -145,7 +148,7 @@
   相手宛てのリクエスト、実際の選出、将来のログ、勝敗、相手方策の設定は使いません。
   正解（`Truth`）は `inference/evaluate.py` でのみ読み込みます。
 - `BeliefState` は観測とは別のオブジェクトです。観測 v2 のスキーマは変更せず、方策の入力にも入れていません
-  （Phase 2A では推論結果を行動選択に使いません）。
+  （推論結果を使う方策には、次節のスナップショットを別経路で渡します）。
 - オンライン推論は `ChampionsPlayer` が判断を送った後に `InferenceRuntime.step` を呼びます。
   判断時間には含めず、推論の例外はその試合の推論だけを止めて `inference_error` に記録します。
   対戦が終わると状態はトラッカーごと破棄されます。
@@ -154,3 +157,33 @@
   `--compare-online` で検証できます。
 - poke-env は 1 つのメッセージ内の行を処理しながら判断します。`ChampionsPlayer` はメッセージを
   `|request|` の位置で分割し、判断時点の受信行（`protocol_index`）が推論入力と一致するようにしています。
+
+## 推論を使う意思決定（Phase 2B）
+
+```
+受信プロトコル（判断時点まで）─► InferenceRuntime.step ─► BeliefState ─► BeliefSnapshot（凍結）
+                                                                         │
+観測 v2 ＋ 合法手 ────────────────────────────────────────► DecisionContext(belief=…)
+                                                                         ▼
+                              Policy（仮説ごとの Tactical 評価 × P(θ|h)、相手の行動確率 P(b|θ,h)）
+```
+
+- `Policy.uses_belief` が真の方策では、`ChampionsPlayer` が判断の**前に**推論を更新し、
+  `BeliefSnapshot` を `DecisionContext.belief` に入れます。観測 v2 には入れません。
+  推論の時間は `belief_ms` として判断時間に含め、方策の時間予算からも差し引きます。
+- 推論の設定は方策ごとに持ちます（`Policy.inference_config()`）。`--inference` の観測専用の推論と設定のハッシュが同じなら
+  同じ状態を共有し、Evidence は 1 回だけ適用されます。設定が違う場合は方策専用の状態を別に持ちます。
+- スナップショットは変更不可で、エンジンへの参照を持ちません。方策は推論の状態を変更できません。
+- 相手の行動予測（`OpponentModel`）は相手のリクエストを使わず、公開情報と仮説の型だけから候補を作ります。
+- Tactical の評価関数には `SetAssumptions.opponent_set` で仮説の型を渡します。型を渡さなければ Phase 1 と同じ結果です。
+- 推論の例外はその試合の推論を止めて `belief_error` に記録し、方策は Tactical の評価にフォールバックします。
+
+## 対戦ルール：ターン上限
+
+- 実機の 20 分ルールの近似として、`RunConfig.max_turns`（既定 20）を終えても決着していない試合を引き分けにします。
+- 判定は対戦処理側で行います。21 ターン目の行動選択で、A 側は `/forfeit` でサーバー上の試合を閉じ、B 側は何も送りません。
+  `BattleRecord` は `winner = "tie"`、`end_reason = "turn_limit"` です（サーバーのログ上は B の勝ち）。
+- Policy には関係しません（上限に達した判断では Policy を呼びません）。
+- 方策側も上限を知っています（`tactical.toml` の `[rules] max_turns`）。Tactical は上限の 5 ターン前から能力上昇の価値を下げます。
+  また、相手が能力変化を消す技（`mechanics.BOOST_REMOVAL`）や強制交代の技（データの `forceSwitch`）を持つとき、
+  能力上昇の価値を割り引きます。相手の技は、公開済みの技か、新規方策では仮説の型の技（`scoring.opp_known_moves`）を使います。

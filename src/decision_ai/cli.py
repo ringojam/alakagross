@@ -113,7 +113,12 @@ def _run_config(settings: Settings, args: argparse.Namespace, concurrency: int, 
     team_b = resolve_team(settings.teams_dir, args.team_b)
     sel_a = resolve_selection(settings.teams_dir, team_a, args.select_a)
     sel_b = resolve_selection(settings.teams_dir, team_b, args.select_b)
-    kw = {"tactical_config": args.tactical_config, "explain": args.explain}
+    kw = {
+        "tactical_config": args.tactical_config,
+        "explain": args.explain,
+        "bayesian_config": getattr(args, "bayesian_config", None),
+        "inference_config": getattr(args, "inference_config", None),
+    }
     return RunConfig(
         count=args.count,
         concurrency=concurrency,
@@ -127,6 +132,7 @@ def _run_config(settings: Settings, args: argparse.Namespace, concurrency: int, 
         run_id=new_run_id(prefix),
         showdown_commit=settings.showdown_commit,
         timeout_s=args.timeout,
+        max_turns=args.max_turns or None,
         save_protocol=args.save_protocol,
         save_replays=args.save_replays,
         save_decisions=args.save_decisions,
@@ -222,6 +228,7 @@ async def cmd_evaluate(settings: Settings, args: argparse.Namespace) -> int:
         save_decisions=not args.no_decisions,
         save_protocol=args.save_protocol,
         timeout_s=args.timeout,
+        max_turns=args.max_turns or None,
     )
     if args.evaluation_id:
         spec.evaluation_id = args.evaluation_id
@@ -395,6 +402,12 @@ def build_parser() -> argparse.ArgumentParser:
         )
         sp.add_argument("--seed", type=int, default=0, help="Python policy RNG seed")
         sp.add_argument("--timeout", type=float, default=300.0, help="per-battle timeout (s)")
+        sp.add_argument(
+            "--max-turns",
+            type=int,
+            default=20,
+            help="game rule: tie when turn N+1 starts (0 = no limit)",
+        )
         sp.add_argument("--select-a", default=None, help="team-preview slots for A (e.g. 1,2,3)")
         sp.add_argument("--select-b", default=None, help="team-preview slots for B")
         sp.add_argument("--team-a", default="team_a", help="team name (teams dir) or path")
@@ -403,6 +416,12 @@ def build_parser() -> argparse.ArgumentParser:
         sp.add_argument("--policy-b", default="random", choices=POLICY_NAMES)
         sp.add_argument(
             "--tactical-config", type=Path, default=None, help="TacticalPolicy TOML file"
+        )
+        sp.add_argument(
+            "--bayesian-config",
+            type=Path,
+            default=None,
+            help="belief policies TOML (default configs/policies/bayesian.toml)",
         )
         sp.add_argument(
             "--explain", action="store_true", help="record per-decision explanations (policy_info)"
@@ -431,6 +450,12 @@ def build_parser() -> argparse.ArgumentParser:
     ev.add_argument("--concurrency", type=int, default=4)
     ev.add_argument("--seed", type=int, default=0)
     ev.add_argument("--timeout", type=float, default=300.0)
+    ev.add_argument(
+        "--max-turns",
+        type=int,
+        default=20,
+        help="game rule: tie when turn N+1 starts (0 = no limit)",
+    )
     ev.add_argument("--no-self-play", action="store_true")
     ev.add_argument("--no-side-swap", action="store_true", help="policy X always challenges")
     ev.add_argument("--no-decisions", action="store_true", help="do not write decisions.jsonl")

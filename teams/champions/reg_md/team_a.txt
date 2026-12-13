@@ -23,10 +23,10 @@ Ability: Regenerator
 Level: 50
 EVs: 32 HP / 32 Def / 2 SpD
 Bold Nature
+- Surf
 - Toxic
 - Recover
 - Haze
-- Baneful Bunker
 
 Klefki @ Light Clay
 Ability: Prankster

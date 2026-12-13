@@ -4,12 +4,14 @@ Pokémon Champions（Showdown 上のレギュレーション M-D、シングル 
 対戦 AI を段階的に開発するプロジェクトです。将来は確率推論、ゲーム木探索、
 強化学習などを実装し、その技術を FX などの意思決定問題へ応用することを目標にしています。
 
-現在は **Phase 2A：信念状態と確率推論の基盤** が完了した段階です（Phase 2B は未着手）。
-Phase 1 までの対戦基盤・ベースライン AI・評価の枠組みの上に、相手の非公開情報
-（選出、持ち物、特性、技、能力ポイント、性格）の事後分布を、観測できる情報だけから更新する
-推論エンジンと、その評価の仕組みを追加しました。推論結果はまだ行動選択に使っていません。
-詳細は [docs/phases/phase_02a.md](phases/phase_02a.md)
-（Phase 1 は [phase_01.md](phases/phase_01.md)、Phase 0 は [phase_00.md](phases/phase_00.md)）を参照してください。
+現在は **Phase 2B：推論モデルの改善・行動予測・Bayesian AI** が完了した段階です（Phase 3 は未着手）。
+Phase 2A の推論エンジン（相手の選出・持ち物・特性・技・能力ポイント・性格の事後分布を、観測できる情報だけから更新する）を
+意思決定に接続し、相手の型の事後分布と行動確率にもとづいて行動を選ぶ方策（`belief_prior`、`bayesian`、`bayesian_predictive`）を追加しました。
+6 チームの全 15 組で各 1,200 試合を評価した結果、新規方策は `tactical` と互角でした（差は有意ではありません）。
+ダメージ推定は場の天候（晴れ・雨・砂嵐・雪）を反映します。
+対戦は 20 ターンを終えても決着していなければ引き分けです（実機の 20 分ルールの近似）。
+詳細は [docs/phases/phase_02b.md](phases/phase_02b.md)
+（Phase 2A は [phase_02a.md](phases/phase_02a.md)、Phase 1 は [phase_01.md](phases/phase_01.md)、Phase 0 は [phase_00.md](phases/phase_00.md)）を参照してください。
 
 ## 構成
 
@@ -74,7 +76,12 @@ python -m decision_ai.cli dataset validate --input outputs/datasets/ds1
 python -m decision_ai.cli benchmark --count 1000 --concurrency 4
 python -m decision_ai.cli benchmark --count 1000 --concurrency 1,2,4,8,16   # 並列数を順に測定
 
-# 確率推論（Phase 2A）。推論は観測だけを使い、方策の行動には影響しません
+# 推論結果を使う方策（Phase 2B）。判断の前に推論を更新し、読み取り専用のスナップショットを方策に渡します
+python -m decision_ai.cli battle --policy-a bayesian --policy-b tactical --count 10 --concurrency 2
+python -m decision_ai.cli battle --policy-a bayesian_predictive --policy-b bayesian --count 10 --concurrency 2 --explain
+python -m decision_ai.cli battle --policy-a bayesian --bayesian-config configs/policies/bayesian.toml --inference-config configs/inference/default.toml
+
+# 確率推論（Phase 2A）。--inference は観測専用で、既存方策の行動には影響しません
 python -m decision_ai.cli battle --count 10 --inference                     # 対戦しながらオンライン推論
 python -m decision_ai.cli battle --count 10 --inference --inference-config configs/inference/default.toml
 python -m decision_ai.cli inference replay --run-dir outputs/runs/<run_id>  # 保存ログからオフライン推論
@@ -89,10 +96,14 @@ python -m decision_ai.cli validate-teams --teams-dir teams/champions/reg_md_eval
 
 - `--seed`：Python 側方策の乱数シード
 - `--timeout`：1 試合あたりのタイムアウト（秒）
-- `--policy-a` / `--policy-b`：`random`、`attack_random`、`max_power`、`type_aware`、`tactical`
+- `--max-turns`：このターン数を終えても決着していなければ引き分け（既定 20、0 で無制限。`battle`、`benchmark`、`evaluate`）
+- `--policy-a` / `--policy-b`：`random`、`attack_random`、`max_power`、`type_aware`、`tactical`、
+  `belief_prior`、`bayesian`、`bayesian_predictive`（後の 3 つは推論を自動で有効にします）
 - `--team-a` / `--team-b`：`teams/champions/reg_md/teams.toml` のチーム名、またはファイルパス
 - `--select-a 1,2,3` / `--select-b 1,2,3`：固定選出するスロット（先頭が先発）。省略時は teams.toml の固定選出
 - `--tactical-config`：TacticalPolicy の係数ファイル（既定 `configs/policies/tactical.toml`）
+- `--bayesian-config`：推論を使う方策の設定（標本数、時間予算、行動モデル。既定 `configs/policies/bayesian.toml`）
+- `--inference-config`：推論の設定。推論を使う方策にも適用されます
 - `--explain`：判断ごとの方策の説明（スコア内訳）を `decisions.jsonl` の `policy_info` に記録
 - `--save-replays`：HTML リプレイも保存
 - `battle` の `--no-protocol` / `--no-decisions`：プロトコルログ・判断記録を保存しない
@@ -154,9 +165,10 @@ docker/showdown/   Showdown イメージ（固定 SHA、config、healthcheck、�
 docker/agent/      agent イメージ（Python 3.11 + uv）
 src/decision_ai/   本体（battle: 通信・観測・記録 / agents: 意思決定 / champions: データ参照と互換レイヤー
                    / evaluation: 評価 / datasets: 学習データ / inference: 確率推論）
-configs/policies/  方策の係数ファイル（tactical.toml）
+configs/policies/  方策の係数ファイル（tactical.toml、bayesian.toml）
 configs/inference/ 確率推論の設定（既定値、尤度、事前分布、評価）
-teams/champions/reg_md/  固定パーティ（6 チーム、teams.toml にスタイル・目的・固定選出・ハッシュ）
+teams/champions/reg_md/  固定パーティ（7 チーム、teams.toml にスタイル・目的・固定選出・ハッシュ。
+                         team_f は受けループで、評価では代わりに team_g を使う）
 teams/champions/reg_md_eval/  推論評価用パーティ（6 チーム。事前分布のコーパスには入れない）
 tests/unit, tests/integration
 scripts/           ホスト側スクリプト（ベンチマーク、再起動テスト）

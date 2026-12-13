@@ -80,7 +80,10 @@ async def test_06_11_three_of_six_and_result(make_cfg, run):
         assert len(win) == 1
         winner_name = win[0].split("|")[2]
         expected = {rec.username_a: "a", rec.username_b: "b"}[winner_name]
-        assert rec.winner == expected
+        if rec.end_reason == "turn_limit":  # A closed the battle at the turn limit: a tie
+            assert (expected, rec.winner, rec.turn_count) == ("b", "tie", 20)
+        else:
+            assert rec.winner == expected
 
 
 # 7. Move selection

@@ -78,6 +78,7 @@ def battle_run(settings, tmp_path):
             format_id=settings.format_id, team_a=ta, team_b=tb, policy_a=factory(policy_a),
             policy_b=factory(policy_b), run_id=new_run_id("itest"),
             showdown_commit=settings.showdown_commit, timeout_s=120.0, save_protocol=True,
+            max_turns=None,  # scripted policies (e.g. "first move") need not finish in 20 turns
         )  # fmt: skip
         writer = RunWriter(tmp_path / "runs" / cfg.run_id)
         try:

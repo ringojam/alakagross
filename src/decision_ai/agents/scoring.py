@@ -3,7 +3,8 @@
 These are *estimates* for ranking actions, not a damage calculator: the
 opponent's stats are approximated from base stats with fixed, recorded
 assumptions (`Assumptions`), damage uses the average roll, and many effects
-(abilities, items, weather, crits...) are ignored. Only observation-level
+(most abilities and items, crits...) are ignored. Weather is applied (sun / rain
+damage, sand / snow defence, weather-dependent two-turn and solar moves). Only observation-level
 information is used (see decision_ai.battle.state_view).
 """
 
@@ -17,6 +18,11 @@ from typing import Any, TypeVar
 from decision_ai.battle.state_view import MoveOption, OppMon, OwnMon, StateView
 from decision_ai.champions.catalog import Catalog, MoveInfo, SpeciesInfo
 from decision_ai.champions.mechanics import (
+    CHARGE_SKIPPED_IN,
+    SOLAR_MOVES,
+    SOLAR_WEAK_WEATHERS,
+    WEATHER_NEGATING_ABILITIES,
+    WEATHER_OVERRIDE_ABILITIES,
     MoveKind,
     MoveProfile,
     ability_immunity,
@@ -25,9 +31,14 @@ from decision_ai.champions.mechanics import (
     champions_stat,
     classify_move,
     estimate_damage,
+    holder_weather,
     item_immunity,
     type_immunity_applies,
+    weather_damage_factor,
+    weather_defense_factor,
+    weather_kind,
 )
+from decision_ai.ids import to_id
 
 T = TypeVar("T")
 EPS = 1e-9
@@ -51,6 +62,40 @@ class Assumptions:
 
 
 DEFAULT_ASSUMPTIONS = Assumptions()
+
+
+@dataclass(frozen=True)
+class OpponentSet:
+    """Phase 2B: one hypothesis for the opponent's *active* Pokémon, in the form the
+    heuristics need: final stats (nature, stat points; item / ability speed factors
+    folded in), its four moves, item and ability. Used instead of the fixed
+    assumptions when evaluating against that hypothesis."""
+
+    species_id: str  # current forme the stats were computed for
+    stats: dict[str, float]  # atk/def/spa/spd/spe
+    max_hp: float
+    move_ids: tuple[str, ...]
+    item: str | None
+    ability: str | None
+
+
+@dataclass(frozen=True)
+class SetAssumptions(Assumptions):
+    """Assumptions plus a hypothesis for the opponent's active Pokémon (Phase 2B)."""
+
+    opponent_set: OpponentSet | None = None
+
+    def to_dict(self) -> dict[str, Any]:
+        d = asdict(self)
+        d.pop("opponent_set", None)
+        return d
+
+
+def _set_for(opp: OppMon, a: Assumptions) -> OpponentSet | None:
+    s = getattr(a, "opponent_set", None)
+    if s is None or opp.species is None or s.species_id != opp.species.id:
+        return None
+    return s
 
 
 def pick_best(scored: Sequence[tuple[float, T]], rng: random.Random) -> T:
@@ -149,6 +194,19 @@ def own_combatant(
 
 
 def opp_combatant(opp: OppMon, a: Assumptions) -> Combatant:
+    s = _set_for(opp, a)
+    if s is not None:
+        # public facts win over the hypothesis (current item after Trick, revealed ability)
+        return Combatant(
+            types=opp.types or (),
+            stats=dict(s.stats),
+            boosts=dict(opp.boosts),
+            max_hp=s.max_hp,
+            hp_fraction=opp.hp_fraction,
+            status=opp.status,
+            ability=opp.ability or s.ability,
+            item=(opp.item or None) if opp.item is not None else s.item,
+        )
     return Combatant(
         types=opp.types or (),
         stats={s: opp_stat(opp.species, s, a) for s in ("atk", "def", "spa", "spd", "spe")},
@@ -177,6 +235,30 @@ class AttackEstimate:
         return asdict(self)
 
 
+def view_weather(view: StateView) -> str | None:
+    """Weather kind on the field (observation-level), see mechanics.weather_kind."""
+    return weather_kind((view.field or {}).get("weather"))
+
+
+def _weathers(
+    weather: str | None, attacker: Combatant, defender: Combatant
+) -> tuple[str | None, str | None, str | None]:
+    """(attacker's, defender's for the damage modifier, defender's for its defence
+    stat) weather. Cloud Nine / Air Lock on either side negate it; Mega Sol makes the
+    attacker's move act as in sun; Utility Umbrella drops sun / rain for its holder."""
+    abilities = {to_id(x) for x in (attacker.ability, defender.ability) if x}
+    if abilities & WEATHER_NEGATING_ABILITIES:
+        weather = None
+    override = WEATHER_OVERRIDE_ABILITIES.get(to_id(attacker.ability or ""))
+    if override is not None:
+        return override, override, override
+    return (
+        holder_weather(weather, attacker.item),
+        holder_weather(weather, defender.item),
+        weather,
+    )
+
+
 def estimate_attack(
     catalog: Catalog,
     move: MoveInfo,
@@ -184,7 +266,9 @@ def estimate_attack(
     defender: Combatant,
     a: Assumptions,
     profile: MoveProfile | None = None,
+    weather: str | None = None,
 ) -> AttackEstimate:
+    """`weather`: weather kind on the field (`view_weather`), None for none."""
     profile = profile or classify_move(move)
     acc = accuracy(move)
     eff = effectiveness(catalog, move, defender.types or None, defender.ability, defender.item)
@@ -200,6 +284,11 @@ def estimate_attack(
                 move.id, 0.0, True, acc, eff, stab, frac, min(frac * acc, defender.hp_fraction)
             )
     power, evaluable = move_power(profile, a)
+    w_att, w_def, w_stat = _weathers(weather, attacker, defender)
+    if profile.kind is MoveKind.CHARGE and CHARGE_SKIPPED_IN.get(move.id) == w_att:
+        power = float(move.base_power)  # no charge turn in its weather
+    if move.id in SOLAR_MOVES and w_att in SOLAR_WEAK_WEATHERS:
+        power *= 0.5
     raw = move.raw
     physical = move.category == "Physical"
     off_name = raw.get("overrideOffensiveStat") or ("atk" if physical else "spa")
@@ -208,11 +297,11 @@ def estimate_attack(
     dmg = estimate_damage(
         power=power,
         attack=off_source.stat(off_name),
-        defense=defender.stat(def_name),
+        defense=defender.stat(def_name) * weather_defense_factor(defender.types, def_name, w_stat),
         stab=stab,
         effectiveness=eff,
         burned_physical=physical and attacker.status == "brn",
-    )
+    ) * weather_damage_factor(move.type, w_def)
     frac = dmg / defender.max_hp if defender.max_hp > 0 else 0.0
     return AttackEstimate(
         move.id, power, evaluable, acc, eff, stab, frac, min(frac * acc, defender.hp_fraction)
@@ -229,26 +318,36 @@ def option_estimate(
     defender = (
         opp_combatant(view.opp, a) if view.opp is not None else opp_combatant(_unknown_opp(), a)
     )
-    return estimate_attack(view.catalog, opt.move, attacker, defender, a, opt.profile)
+    return estimate_attack(
+        view.catalog, opt.move, attacker, defender, a, opt.profile, view_weather(view)
+    )
 
 
 def _unknown_opp() -> OppMon:
     return OppMon(None, None, None, 1.0, None, False, True, {}, (), (), None, None, False)
 
 
+def opp_known_moves(opp: OppMon, a: Assumptions) -> tuple[str, ...]:
+    """Moves of the opponent's active: the hypothesis' four moves when a set applies
+    (Phase 2B), otherwise only the revealed ones."""
+    s = _set_for(opp, a)
+    return tuple(s.move_ids) if s is not None else tuple(opp.revealed_moves)
+
+
 def threat_moves(catalog: Catalog, opp: OppMon, a: Assumptions) -> list[MoveInfo]:
     """Revealed attacking moves; with none, one fixed-power STAB threat per known type
     in both categories (a fixed assumption, never the opponent's real set)."""
+    s = _set_for(opp, a)
     revealed = []
-    for mid in opp.revealed_moves:
+    for mid in s.move_ids if s is not None else opp.revealed_moves:
         try:
             mv = catalog.get_move(mid)
         except KeyError:
             continue
         if mv.is_attack:
             revealed.append(mv)
-    if revealed:
-        return revealed
+    if revealed or s is not None:
+        return revealed  # a hypothesis without attacks threatens nothing directly
     out = []
     for t in opp.types or ():
         for cat in ("Physical", "Special"):
@@ -278,13 +377,17 @@ def _synthetic_move(type_: str, category: str, power: float) -> MoveInfo:
 
 
 def max_threat(
-    catalog: Catalog, opp: OppMon, defender: Combatant, a: Assumptions
+    catalog: Catalog,
+    opp: OppMon,
+    defender: Combatant,
+    a: Assumptions,
+    weather: str | None = None,
 ) -> tuple[float, str | None]:
     """Largest expected damage fraction the opponent's active could deal to `defender`."""
     attacker = opp_combatant(opp, a)
     best, best_id = 0.0, None
     for mv in threat_moves(catalog, opp, a):
-        est = estimate_attack(catalog, mv, attacker, defender, a)
+        est = estimate_attack(catalog, mv, attacker, defender, a, weather=weather)
         frac = est.damage_fraction * est.accuracy
         if frac > best:
             best, best_id = frac, mv.id
@@ -292,7 +395,12 @@ def max_threat(
 
 
 def best_attack_vs(
-    catalog: Catalog, mon: OwnMon, opp: OppMon, a: Assumptions, boosts: dict[str, int] | None = None
+    catalog: Catalog,
+    mon: OwnMon,
+    opp: OppMon,
+    a: Assumptions,
+    boosts: dict[str, int] | None = None,
+    weather: str | None = None,
 ) -> float:
     """Best expected damage fraction of `mon`'s known moves against `opp`."""
     attacker = own_combatant(mon, boosts)
@@ -304,14 +412,20 @@ def best_attack_vs(
         except KeyError:
             continue
         if mv.is_attack:
-            best = max(best, estimate_attack(catalog, mv, attacker, defender, a).expected_fraction)
+            est = estimate_attack(catalog, mv, attacker, defender, a, weather=weather)
+            best = max(best, est.expected_fraction)
     return best
 
 
 def matchup(
-    catalog: Catalog, mon: OwnMon, opp: OppMon, a: Assumptions, boosts: dict[str, int] | None = None
+    catalog: Catalog,
+    mon: OwnMon,
+    opp: OppMon,
+    a: Assumptions,
+    boosts: dict[str, int] | None = None,
+    weather: str | None = None,
 ) -> dict[str, float]:
     """Offense (our best expected damage) minus defense (their max threat), HP fractions."""
-    offense = best_attack_vs(catalog, mon, opp, a, boosts)
-    threat, _ = max_threat(catalog, opp, own_combatant(mon, boosts), a)
+    offense = best_attack_vs(catalog, mon, opp, a, boosts, weather)
+    threat, _ = max_threat(catalog, opp, own_combatant(mon, boosts), a, weather)
     return {"offense": offense, "threat": threat, "score": offense - threat}

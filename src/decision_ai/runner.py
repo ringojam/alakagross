@@ -56,6 +56,9 @@ class RunConfig:
     save_decisions: bool = True
     player_log_level: int = logging.ERROR
     inference: Any = None  # InferenceRuntime: observation-only inference for both players
+    # Game rule: a battle still running when turn max_turns+1 starts is a tie
+    # (end_reason "turn_limit"). None/0 = no limit.
+    max_turns: int | None = 20
 
 
 @dataclass
@@ -77,6 +80,7 @@ class PlayerPair:
             "save_replays": str(writer.replay_dir) if cfg.save_replays else False,
             "log_level": cfg.player_log_level,
             "inference": cfg.inference,
+            "max_turns": cfg.max_turns,
         }
         # Showdown usernames: max 18 chars.
         self.a = ChampionsPlayer(
@@ -171,6 +175,11 @@ def side_stats(
         "decision_times_ms": [round(d.decision_time_ms, 4) for d in decisions],
         "split_batches": tr.split_batches if tr else 0,
         "inference_error": tr.inference_error if tr else None,
+        "belief_error": tr.belief_error if tr else None,
+        "belief_ms_mean": (
+            round(sum(tr.belief_ms) / len(tr.belief_ms), 3) if tr and tr.belief_ms else None
+        ),
+        "belief_ms_max": round(max(tr.belief_ms), 3) if tr and tr.belief_ms else None,
     }
 
 
@@ -210,6 +219,10 @@ async def run_one(
     battle_a = pair.a.battles.get(tag) if tag else None
 
     winner, inconsistency = _winner(cfg, pair, tag) if tag else (None, None)
+    turn_limited = bool(tr_a and tr_a.turn_limit)
+    if turn_limited and battle_a is not None and battle_a.finished:
+        # A closed the server battle with /forfeit at the limit: the result is a tie.
+        winner, inconsistency = "tie", None
     if inconsistency:
         errors.append(inconsistency)
     if tag is None:
@@ -242,7 +255,13 @@ async def run_one(
         selected_team_a=list(tr_a.selected_species) if tr_a else [],
         selected_team_b=list(tr_b.selected_species) if tr_b else [],
         winner=winner,
-        turn_count=battle_a.turn if battle_a else 0,
+        turn_count=(
+            min(battle_a.turn, cfg.max_turns or battle_a.turn)
+            if turn_limited and battle_a
+            else battle_a.turn
+            if battle_a
+            else 0
+        ),
         duration_ms=round(elapsed_ms, 3),
         action_count=len(decisions),
         invalid_action_count=(tr_a.invalid_choice_count if tr_a else 0)
@@ -268,6 +287,7 @@ async def run_one(
         decision_time_ms_mean=round(sum(times) / len(times), 4) if times else 0.0,
         username_a=pair.a.username,
         username_b=pair.b.username,
+        end_reason="turn_limit" if turn_limited and winner == "tie" else None,
         sides={
             "a": side_stats(
                 tr_a,
@@ -370,6 +390,7 @@ def summarize(records: list[BattleRecord], wall_time_s: float) -> dict[str, Any]
         "wins_a": wins_a,
         "wins_b": wins_b,
         "ties": ties,
+        "turn_limit_ties": sum(r.end_reason == "turn_limit" for r in ok),
         "invalid_action_total": sum(r.invalid_action_count for r in records),
         "unavailable_choice_total": sum(r.unavailable_choice_count for r in records),
         "mean_turns": round(mean([r.turn_count for r in ok]), 3),
@@ -402,6 +423,7 @@ def run_meta(cfg: RunConfig, extra: dict[str, Any] | None = None) -> dict[str, A
         "seed_note": "Seeds only the Python policy RNGs (per battle: '<seed>:<index>:<side>'). "
         "Showdown's battle PRNG is seeded by the server and is not controlled.",
         "timeout_s": cfg.timeout_s,
+        "max_turns": cfg.max_turns,
         "team_a": {"path": str(cfg.team_a.path), "sha256": cfg.team_a.sha256},
         "team_b": {"path": str(cfg.team_b.path), "sha256": cfg.team_b.sha256},
         "policy_a": cfg.policy_a().name,

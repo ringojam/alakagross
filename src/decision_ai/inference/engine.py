@@ -46,6 +46,7 @@ _PROB_SWITCH = {
     EvidenceKind.SPEED_ORDER: "speed",
     EvidenceKind.DAMAGE: "damage",
     EvidenceKind.SWITCH_REJECTED: "switch_rejected",
+    EvidenceKind.ITEM_USE: "item_use",
 }
 
 
@@ -130,6 +131,8 @@ class InferenceEngine:
                     self.lik.loglik,
                     float(self.cfg.get("inference", "regenerate_ess_fraction", 0.1)),
                     int(self.cfg.get("inference", "regenerate_multiplier", 4)),
+                    residual_count=int(self.cfg.get("inference", "residual_count", 0)),
+                    residual_mass=float(self.cfg.get("inference", "residual_mass", 0.0)),
                 )
         if self.selection is not None and len(self.selection.preview) != len(ex.preview):
             self.selection.preview = list(ex.preview)

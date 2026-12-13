@@ -45,7 +45,8 @@ def belief_record(
         for key, mon in d["pokemon"].items():
             if key not in revealed and mon.get("ok"):
                 d["pokemon"][key] = {
-                    k: mon[k] for k in ("ok", "count", "ess", "entropy_bits", "facts")
+                    k: mon[k]
+                    for k in ("ok", "count", "ess", "residual_weight", "entropy_bits", "facts")
                 }
     fallback = any(m.diag.fallbacks for m in engine.mons.values())
     return {

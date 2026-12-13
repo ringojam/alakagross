@@ -64,6 +64,8 @@ class BattleRecord:
     decision_time_ms_mean: float = 0.0
     username_a: str = ""
     username_b: str = ""
+    # "turn_limit" when the battle was adjudicated a tie at the turn limit
+    end_reason: str | None = None
     # Phase 1: per-side statistics, {"a": {...}, "b": {...}} (see runner.side_stats).
     sides: dict[str, dict[str, Any]] = field(default_factory=dict)
 

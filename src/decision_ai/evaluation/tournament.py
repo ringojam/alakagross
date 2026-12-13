@@ -39,6 +39,7 @@ class EvaluationSpec:
     save_decisions: bool = True
     save_protocol: bool = False
     timeout_s: float = 300.0
+    max_turns: int | None = 20
     evaluation_id: str = field(default_factory=lambda: new_run_id("eval"))
 
     def pairs(self) -> list[tuple[str, str]]:
@@ -112,6 +113,7 @@ async def _run_assignment(
         run_id=run_id,
         showdown_commit=settings.showdown_commit,
         timeout_s=spec.timeout_s,
+        max_turns=spec.max_turns,
         save_protocol=spec.save_protocol,
         save_decisions=spec.save_decisions,
     )
@@ -173,6 +175,7 @@ def evaluation_meta(settings: Settings, res: EvaluationResult) -> dict[str, Any]
         ],
         "concurrency": spec.concurrency,
         "seed": spec.seed,
+        "max_turns": spec.max_turns,
         "self_play": spec.self_play,
         "swap_sides": spec.swap_sides,
         "save_decisions": spec.save_decisions,

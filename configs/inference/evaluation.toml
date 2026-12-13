@@ -8,7 +8,7 @@ base_config = "configs/inference/default.toml"
 checkpoints = ["start", 1, 3, 5, 10, "end"]
 workers = 16
 chunk = 5           # battle-sides per task; each finished task is saved under partial/
-max_turns = 30      # replay cut (stand-in for the 20-minute game limit the pinned Showdown lacks)
+max_turns = 20      # replay cut (stand-in for the 20-minute game limit the pinned Showdown lacks)
 
 [ablations.A]  # Phase 1 fixed assumptions (SP 0 / Spe 32, neutral nature) + revealed facts
 fixed = true

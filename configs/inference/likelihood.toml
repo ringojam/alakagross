@@ -10,9 +10,12 @@ exact_floor = 0.0            # exact damage evidence may eliminate hypotheses
 approx_mix = 0.05            # approximate: L' = (1 - mix) * L + mix (never 0)
 # unknown extra modifier for hypotheses with an unmodelled damage effect
 unsupported_factors = [0.5, 0.75, 1.0, 1.2, 1.3, 1.5, 2.0]
+approx_weight = 1.0          # Phase 2B: exponent on approximate damage likelihoods (1 = plain Bayes; not tuned)
 
 [trap]
 epsilon = 0.0                # P(rejection | no trapping ability)
 
 [ambiguous]
 illusion_rate = 0.2          # P(an observed reveal belongs to a disguised Illusion user)
+[item_use]
+epsilon = 0.01               # Phase 2B: P(Choice holder switches moves / AV holder uses a status move)

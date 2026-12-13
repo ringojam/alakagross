@@ -10,7 +10,7 @@ file = "team_a.txt"
 style = "setup"
 purpose = "Phase 0 team. Mega Dragonite Dragon Dance sweeper backed by screens (Klefki) and Spikes; choice-item attackers in the back."
 selection = [1, 2, 3]
-sha256 = "7a1fb3460c27b0a8defa4bee2e3b58b7f56912213941ff5fba6a27bc7f707a0a"
+sha256 = "2be5ee97724fb2ad3f7fd41c589e4329cde41b9207eedea4bcf67374291be90f"
 
 [team_b]
 file = "team_b.txt"
@@ -46,3 +46,10 @@ style = "stall"
 purpose = "Stall (uke): recovery, Protect, Toxic / Salt Cure / Toxic Spikes residual damage, Unaware Clefable, Rest/Sleep Talk Snorlax; long battles and status moves."
 selection = [1, 2, 3]
 sha256 = "43785bbc2d4e8b7da128869820e582ec677e38e21941b0ca4036de492e26a4b1"
+
+[team_g]
+file = "team_g.txt"
+style = "bulky_offense"
+purpose = "Phase 2B: offense-leaning balance that replaces team_f (stall, kept as is) in evaluations, so that battles end within the turn limit. Mega Charizard Y, Belly Drum Azumarill, Specs Dragapult, Sash Meowscarada, AV Archaludon, Scarf Krookodile; every member has a way to finish."
+selection = [1, 2, 3]
+sha256 = "e0a0e1b1e27336beb320cbc5d093d4e5eeb5c98d4fc3e98b6c523cd9b8f79828"

@@ -32,6 +32,7 @@ from decision_ai.agents.scoring import (
     matchup,
     option_estimate,
     pick_best,
+    view_weather,
 )
 from decision_ai.battle.actions import Action
 from decision_ai.battle.state_view import StateView
@@ -69,9 +70,10 @@ class TypeAwarePolicy(RuleBasedPolicy):
         info: dict = {"moves": {o.move_id: round(s, 4) for s, o in scored}}
 
         if view.switches and view.opp is not None and view.me is not None:
-            cur = matchup(self.catalog, view.me, view.opp, self.assumptions, view.my_boosts)
+            wx = view_weather(view)
+            cur = matchup(self.catalog, view.me, view.opp, self.assumptions, view.my_boosts, wx)
             bench = [
-                (matchup(self.catalog, s.mon, view.opp, self.assumptions)["score"], s)
+                (matchup(self.catalog, s.mon, view.opp, self.assumptions, weather=wx)["score"], s)
                 for s in view.switches
             ]
             best_bench = max(s for s, _ in bench)
@@ -95,8 +97,9 @@ class TypeAwarePolicy(RuleBasedPolicy):
     def choose_forced_switch(self, view: StateView, ctx: DecisionContext) -> Action:
         if view.opp is None:
             return self.rng.choice([s.action for s in view.switches])
+        wx = view_weather(view)
         scored = [
-            (matchup(self.catalog, s.mon, view.opp, self.assumptions)["score"], s)
+            (matchup(self.catalog, s.mon, view.opp, self.assumptions, weather=wx)["score"], s)
             for s in view.switches
         ]
         self.explain_with({"forced_switch": {s.mon.ident: round(v, 4) for v, s in scored}})

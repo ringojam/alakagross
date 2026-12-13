@@ -8,6 +8,8 @@ hypothesis_count = 256       # per opponent Pokémon; 1024 is ~4x slower for a s
 seed = 0
 regenerate_ess_fraction = 0.1  # regenerate when ESS < fraction * hypothesis_count
 other_mass = 0.02            # categorical mass kept for values outside the hypothesis set
+residual_mass = 0.05         # Phase 2B: prior weight of the wide (residual) component
+residual_count = 64          #   hypotheses kept for it (posterior weight from its evidence)
 
 [selection]
 prior = "uniform"            # uniform over the C(6,3) = 20 combinations
@@ -24,6 +26,7 @@ deterministic = true         # revealed moves / items / abilities / mega
 speed = true                 # move order
 damage = true                # damage rolls
 switch_rejected = true       # hidden trapping (maybeTrapped rejection)
+item_use = true              # Phase 2B: Choice lock / Assault Vest move-choice evidence
 selection = true             # opponent Pokémon seen in battle -> selection posterior
 ambiguous_soft = true        # apply Illusion-ambiguous reveals softly (likelihood.toml)
 

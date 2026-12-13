@@ -60,6 +60,10 @@ class LikelihoodModel:
         self.factors = [float(x) for x in config.lik("damage", "unsupported_factors", [1.0])]
         self.trap_eps = float(config.lik("trap", "epsilon", 0.0))
         self.illusion_rate = float(config.lik("ambiguous", "illusion_rate", 0.2))
+        # Phase 2B: tempering exponent for approximate damage evidence (1 = plain Bayes;
+        # < 1 weakens evidence whose model is known to be inexact)
+        self.approx_weight = float(config.lik("damage", "approx_weight", 1.0))
+        self.item_use_eps = float(config.lik("item_use", "epsilon", 0.01))
         self._trap_abilities = frozenset(
             a.id
             for a in catalog._abilities.values()
@@ -99,9 +103,23 @@ class LikelihoodModel:
         if e.kind is EvidenceKind.SWITCH_REJECTED:
             p = 1.0 if h.ability_id in self._trap_abilities else self.trap_eps
             return self._log(p)
+        if e.kind is EvidenceKind.ITEM_USE:
+            return self._log(self._item_use(e, h))
         if e.precision is Precision.AMBIGUOUS:
             return self._log(self._soft(e, h))
         raise ValueError(f"no likelihood for {e.kind}")
+
+    def _item_use(self, e: Evidence, h: PokemonSetHypothesis) -> float:
+        """P(observed move choice | set): the forbidding item makes it (nearly)
+        impossible; Klutz holders ignore their item. epsilon covers unmodelled causes."""
+        if h.ability_id == "klutz":
+            return 1.0
+        cs = e.data.get("constraints", ())
+        if "choice" in cs and h.item_id in ("choiceband", "choicespecs", "choicescarf"):
+            return self.item_use_eps
+        if "assaultvest" in cs and h.item_id == "assaultvest":
+            return self.item_use_eps
+        return 1.0
 
     def _soft(self, e: Evidence, h: PokemonSetHypothesis) -> float:
         consistent = True
@@ -264,10 +282,11 @@ class LikelihoodModel:
         if unsup:
             self.stats.approximate += 1
             lik = sum(score(scaled_rolls(rolls, f)) for f in self.factors) / len(self.factors)
-            return self._log((1 - self.damage_mix) * lik + self.damage_mix)
+            w = 1.0 if exact_state else self.approx_weight  # temper the evidence, not one set
+            return w * self._log((1 - self.damage_mix) * lik + self.damage_mix)
         lik = score(rolls)
         if not exact_state:
-            return self._log((1 - self.damage_mix) * lik + self.damage_mix)
+            return self.approx_weight * self._log((1 - self.damage_mix) * lik + self.damage_mix)
         if lik == 0.0:
             self.stats.zero += 1
             lik = self.damage_floor

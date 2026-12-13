@@ -101,6 +101,20 @@ class BattleTracker:
     # observation-only inference (Phase 2A); never read by the policy
     inference: Any = None
     inference_error: str | None = None
+    # Phase 2B: inference run before each decision for a belief-using policy
+    belief: Any = None
+    belief_error: str | None = None
+    belief_ms: list[float] = field(default_factory=list)
+    # Turn limit (the game's time rule): the battle is adjudicated a tie
+    turn_limit: bool = False
+
+
+class _NoOrder(BattleOrder):
+    """Sends nothing (poke-env skips an empty message)."""
+
+    @property
+    def message(self) -> str:
+        return ""
 
 
 class ChampionsPlayer(Player):
@@ -120,6 +134,7 @@ class ChampionsPlayer(Player):
         save_replays: bool | str = False,
         log_level: int | None = None,
         inference: Any = None,
+        max_turns: int | None = None,
     ) -> None:
         if "champions" not in format_id:
             raise ValueError(f"{format_id!r} is not a Champions format")
@@ -130,7 +145,23 @@ class ChampionsPlayer(Player):
         self.run_id = run_id
         self.trackers: dict[str, BattleTracker] = {}
         self.inference = inference  # InferenceRuntime | None (observation-only)
+        # Turn limit: when turn max_turns+1 starts, the battle is a tie (decided by the
+        # runner, not by Showdown, which has no such rule). Side "a" closes the server
+        # battle with /forfeit; side "b" sends nothing, so no choice reaches an ended battle.
+        self.max_turns = max_turns or None
         self.catalog: Catalog = get_catalog(installed_export_root())
+        # Phase 2B: a belief-using policy gets its own runtime (its inference config);
+        # an observation-only runtime with the same config is reused instead, so the
+        # engine is stepped once per decision and its records are still written.
+        self.belief_runtime: Any = None
+        if policy.uses_belief:
+            from decision_ai.inference.runtime import InferenceRuntime
+
+            pcfg = policy.inference_config()
+            if inference is not None and inference.config.hash == pcfg.hash:
+                self.belief_runtime = inference
+            else:
+                self.belief_runtime = InferenceRuntime(self.catalog, pcfg, run_id=run_id)
         kwargs: dict[str, Any] = {}
         if loop is not None:
             kwargs["loop"] = loop
@@ -266,6 +297,7 @@ class ChampionsPlayer(Player):
         tr.picked_team_size = pick
         observation = build_observation(battle, req, tr.public, self.catalog, tr.picked_team_size)
         ctx = TeamPreviewContext(battle.battle_tag, len(party), pick, observation)
+        self._belief(tr, observation)  # initialise the belief (no policy input at preview)
         slots = self.policy.select_team(ctx)
         action = team_action(slots, req)  # raises on an invalid selection
         elapsed = (time.perf_counter() - t0) * 1000
@@ -286,10 +318,16 @@ class ChampionsPlayer(Player):
         req = tr.last_request
         if req is None:
             raise RuntimeError(f"{battle.battle_tag}: no request to answer")
+        if self.max_turns is not None and battle.turn > self.max_turns:
+            tr.turn_limit = True
+            return ForfeitBattleOrder() if self.side == "a" else _NoOrder()
         kind = request_kind(req)
         legal = legal_actions(req)
         observation = build_observation(battle, req, tr.public, self.catalog, tr.picked_team_size)
-        ctx = DecisionContext(battle.battle_tag, battle.turn, kind, observation, tuple(legal))
+        belief, belief_ms = self._belief(tr, observation)
+        ctx = DecisionContext(
+            battle.battle_tag, battle.turn, kind, observation, tuple(legal), belief, belief_ms
+        )
         self.policy.last_info = None
         try:
             action = self.policy.choose(ctx)
@@ -311,6 +349,32 @@ class ChampionsPlayer(Player):
         self._infer(tr, observation)
         return SingleBattleOrder(action.command())
 
+    def _belief(self, tr: BattleTracker, observation: dict[str, Any]) -> tuple[Any, float | None]:
+        """Phase 2B: update the belief with this decision's protocol prefix *before* the
+        policy decides and return a read-only snapshot of it (with the time taken).
+        A failure disables the belief for the battle; the policy then gets None and
+        must fall back (it never stops the battle)."""
+        rt = self.belief_runtime
+        if rt is None or tr.belief_error is not None:
+            return None, None
+        t0 = time.perf_counter()
+        try:
+            from decision_ai.inference.snapshot import BeliefSnapshot
+
+            if tr.belief is None:
+                tr.belief = rt.start(tr.battle_tag, self.side, observation)
+            rt.step(tr.belief, observation, tr.protocol, len(tr.protocol), len(tr.decisions))
+            snap = BeliefSnapshot.from_belief(
+                tr.battle_tag, tr.belief.engine.get_belief(), rt.config.hash
+            )
+        except Exception as exc:  # pragma: no cover - defensive
+            tr.belief_error = f"{type(exc).__name__}: {exc}"
+            self.logger.error("%s: belief error %s", tr.battle_tag, tr.belief_error)
+            return None, None
+        ms = (time.perf_counter() - t0) * 1000
+        tr.belief_ms.append(ms)
+        return snap, ms
+
     def _infer(self, tr: BattleTracker, observation: dict[str, Any]) -> None:
         """Observation-only inference after the decision was made (not timed with it).
 
@@ -319,8 +383,8 @@ class ChampionsPlayer(Player):
         never affects the battle.
         """
         rt = self.inference
-        if rt is None or tr.inference_error is not None:
-            return
+        if rt is None or tr.inference_error is not None or rt is self.belief_runtime:
+            return  # (a shared runtime was already stepped before the decision)
         try:
             if tr.inference is None:
                 tr.inference = rt.start(tr.battle_tag, self.side, observation)
@@ -330,6 +394,12 @@ class ChampionsPlayer(Player):
             self.logger.error("%s: inference error %s", tr.battle_tag, tr.inference_error)
 
     def finish_inference(self, tr: BattleTracker) -> None:
+        brt = self.belief_runtime
+        if brt is not None and tr.belief is not None and tr.belief_error is None:
+            try:
+                brt.finish(tr.belief, tr.protocol)
+            except Exception as exc:  # pragma: no cover - defensive
+                tr.belief_error = f"{type(exc).__name__}: {exc}"
         rt = self.inference
         if rt is None or tr.inference is None or tr.inference_error is not None:
             return

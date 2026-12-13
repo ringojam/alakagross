@@ -43,9 +43,11 @@ from decision_ai.agents.scoring import (
     matchup,
     max_threat,
     opp_combatant,
+    opp_known_moves,
     option_estimate,
     own_combatant,
     pick_best,
+    view_weather,
 )
 from decision_ai.battle.actions import Action
 from decision_ai.battle.state_view import MoveOption, OwnMon, StateView, SwitchOption
@@ -53,6 +55,7 @@ from decision_ai.champions.catalog import Catalog
 from decision_ai.champions.mechanics import (
     HAZARD_MAX_LAYERS,
     MoveKind,
+    removes_boosts,
     status_immune,
 )
 from decision_ai.config import REPO_ROOT
@@ -165,7 +168,7 @@ class TacticalPolicy(RuleBasedPolicy):
         threat, threat_id = (0.0, None)
         threat_cats: set[str] = set()
         if view.opp is not None and me is not None:
-            threat, threat_id = max_threat(self.catalog, view.opp, me, a)
+            threat, threat_id = max_threat(self.catalog, view.opp, me, a, view_weather(view))
             if threat_id:
                 try:
                     threat_cats = {self.catalog.get_move(threat_id).category}
@@ -302,7 +305,34 @@ class TacticalPolicy(RuleBasedPolicy):
         if s["threat"] >= lim["setup_safe_threat"]:
             b.notes.append("setup: unsafe (threat too high)")
             return 0.0
-        return w["setup"] * stages
+        value = w["setup"] * stages
+        # Boosts the opponent can take away (Haze-like moves, phazing) are mostly
+        # wasted turns: setting up again after each removal stalls the battle.
+        discount = float(lim.get("setup_removal_discount", 0.0))
+        if discount and view.opp is not None and self._opp_removes_boosts(view):
+            b.notes.append("setup: the opponent can remove boosts")
+            value *= 1.0 - discount
+        # Game rule: an undecided battle is a tie after max_turns, so a boost is
+        # worth less when few turns are left to use it.
+        max_turns = int(self.cfg.raw.get("rules", {}).get("max_turns", 0) or 0)
+        horizon = float(lim.get("setup_horizon_turns", 0) or 0)
+        if max_turns and horizon:
+            left = max(0, max_turns - view.turn)
+            if left < horizon:
+                b.notes.append(f"setup: {left} turns left before the turn limit")
+                value *= left / horizon
+        return value
+
+    def _opp_removes_boosts(self, view: StateView) -> bool:
+        assert view.opp is not None
+        for mid in opp_known_moves(view.opp, self.assumptions):
+            try:
+                mv = self.catalog.get_move(mid)
+            except KeyError:
+                continue
+            if removes_boosts(mv):
+                return True
+        return False
 
     def _status_value(
         self, view: StateView, opt: MoveOption, s: dict[str, Any], b: Breakdown
@@ -373,10 +403,11 @@ class TacticalPolicy(RuleBasedPolicy):
             b.notes.append("opponent unknown: HP only")
             return b
         a = self.assumptions
-        m_new = matchup(self.catalog, mon, view.opp, a)
+        wx = view_weather(view)
+        m_new = matchup(self.catalog, mon, view.opp, a, weather=wx)
         base = 0.0
         if not forced and view.me is not None:
-            base = matchup(self.catalog, view.me, view.opp, a, view.my_boosts)["score"]
+            base = matchup(self.catalog, view.me, view.opp, a, view.my_boosts, wx)["score"]
         entry = self._entry_cost(view, mon)
         value = w["switch"] * (m_new["score"] - base) - entry
         if mon.status:

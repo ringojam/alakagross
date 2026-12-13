@@ -1,0 +1,22 @@
+# Phase 2B belief-based policies (belief_prior, bayesian, bayesian_predictive).
+# Provisional values: not tuned (no large-scale evaluation in Phase 2B).
+
+[decision]
+evaluation_samples = 32      # opponent-set hypotheses drawn per decision (same draws for every own action)
+prediction_samples = 32      # bayesian_predictive: hypotheses used with action prediction (<= evaluation_samples)
+decision_budget_ms = 2000    # soft limit for belief update + prediction + evaluation (checked between hypotheses)
+risk_aversion = 0.0          # score = mean - risk_aversion * std over hypotheses
+
+[inference]
+config = "configs/inference/default.toml"   # overridden by --inference-config
+
+[utility]                    # bayesian_predictive exchange model (Tactical weights for dealt / KO / faint)
+taken = 1.0                  # weight of the expected damage fraction we take this turn
+
+[action_model]               # P(b | theta, h) for the opponent's action
+temperature = 0.15           # softmax temperature (score units: HP fractions)
+epsilon = 0.1                # uniform share over the candidates (unknown opponent policy)
+other_mass = 0.03            # unmodelled actions ("other")
+mega_probability = 0.9       # P(mega evolve | a mega stone hypothesis, mega still available)
+switch_cost = 0.15           # tactical opponent model: cost of switching
+models = { uniform = 0.2, attack_first = 0.2, max_damage = 0.3, tactical = 0.3 }

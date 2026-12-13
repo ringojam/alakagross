@@ -22,6 +22,11 @@ class DecisionContext:
     kind: RequestKind
     observation: dict[str, Any]
     legal_actions: tuple[Action, ...]
+    # Phase 2B: read-only belief over the opponent's hidden state, computed from this
+    # decision's protocol prefix (None for policies that do not use beliefs, or when
+    # inference failed). Never part of the observation.
+    belief: Any = None  # decision_ai.inference.snapshot.BeliefSnapshot | None
+    belief_ms: float | None = None  # time spent updating the belief for this decision
 
 
 @dataclass(frozen=True)
@@ -34,6 +39,13 @@ class TeamPreviewContext:
 
 class Policy(ABC):
     name: str = "policy"
+    # Phase 2B: policies that read DecisionContext.belief set this; the battle layer
+    # then runs inference *before* each decision with `inference_config()`.
+    uses_belief: bool = False
+
+    def inference_config(self) -> Any:
+        """InferenceConfig for the belief this policy reads (only if uses_belief)."""
+        return None
 
     def __init__(self) -> None:
         self.rng = random.Random()

@@ -65,6 +65,75 @@ class MoveKind(StrEnum):
 HAZARDS = {"stealthrock", "spikes", "toxicspikes", "stickyweb"}
 HAZARD_MAX_LAYERS = {"stealthrock": 1, "spikes": 3, "toxicspikes": 2, "stickyweb": 1}
 SCREENS = {"reflect", "lightscreen", "auroraveil"}
+# Moves that undo the target's (or every Pokémon's) stat stages. The effect is a
+# Showdown function (onHit / onHitField), not static data, so the moves are listed
+# like HAZARDS. Phazing moves are read from the data (`forceSwitch`) instead.
+BOOST_REMOVAL = {"haze", "clearsmog", "freezyfrost", "spectralthief", "topsyturvy"}
+
+
+# Weather (observation `field.weather` ids, as poke-env names them) -> kind.
+# Snow (Snowscape, the only snow weather legal in Champions) raises Ice-types' Def
+# x1.5; the old Hail does not (and is not legal), so it is a separate kind.
+WEATHER_KINDS = {
+    "sunnyday": "sun", "desolateland": "sun",
+    "raindance": "rain", "primordialsea": "rain",
+    "sandstorm": "sand", "snowscape": "snow", "snow": "snow", "hail": "hail",
+}  # fmt: skip
+WEATHER_NEGATING_ABILITIES = {"cloudnine", "airlock"}
+# Two-turn moves that skip the charge turn in a weather (a Showdown function, so
+# listed like HAZARDS), and Solar Beam / Blade's power halving in other weathers.
+CHARGE_SKIPPED_IN = {"solarbeam": "sun", "solarblade": "sun", "electroshot": "rain"}
+SOLAR_MOVES = {"solarbeam", "solarblade"}
+SOLAR_WEAK_WEATHERS = {"rain", "sand", "snow", "hail"}
+# Abilities whose holder's moves act as in a weather whatever the field's weather
+# (Mega Sol: Pokemon.effectiveWeather() in Showdown's sim/pokemon.ts).
+WEATHER_OVERRIDE_ABILITIES = {"megasol": "sun"}
+UMBRELLA_ITEM = "utilityumbrella"  # its holder ignores sun and rain
+
+
+def weather_kind(weather_ids: object) -> str | None:
+    """The active weather kind ("sun", "rain", "sand", "snow", "hail") from the
+    observation's weather ids, or None."""
+    for wid in weather_ids or ():
+        kind = WEATHER_KINDS.get(str(wid))
+        if kind:
+            return kind
+    return None
+
+
+def holder_weather(weather: str | None, item: str | None) -> str | None:
+    """The weather as it applies to one Pokémon (Utility Umbrella drops sun / rain)."""
+    if weather in ("sun", "rain") and item == UMBRELLA_ITEM:
+        return None
+    return weather
+
+
+def weather_defense_factor(types: object, stat: str, weather: str | None) -> float:
+    """Sandstorm: Rock-types' SpD x1.5. Snow (Snowscape): Ice-types' Def x1.5.
+    Hail has neither."""
+    types = tuple(types or ())
+    if weather == "sand" and stat == "spd" and "Rock" in types:
+        return 1.5
+    if weather == "snow" and stat == "def" and "Ice" in types:
+        return 1.5
+    return 1.0
+
+
+def weather_damage_factor(move_type: str, weather: str | None) -> float:
+    """Sun / rain modifier on Fire and Water moves (Utility Umbrella is handled by the caller)."""
+    if weather == "sun":
+        return {"Fire": 1.5, "Water": 0.5}.get(move_type, 1.0)
+    if weather == "rain":
+        return {"Water": 1.5, "Fire": 0.5}.get(move_type, 1.0)
+    return 1.0
+
+
+def removes_boosts(move: object) -> bool:
+    """True if `move` (a MoveInfo) can take away the target's stat stages."""
+    raw = getattr(move, "raw", None) or {}
+    return getattr(move, "id", None) in BOOST_REMOVAL or bool(raw.get("forceSwitch"))
+
+
 # Moves whose success depends on a condition checked by a Showdown function.
 _CONDITION_CALLBACKS = {"onTry", "onTryMove", "beforeMoveCallback", "onTryHit", "onDisableMove"}
 

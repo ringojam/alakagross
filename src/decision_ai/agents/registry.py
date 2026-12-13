@@ -17,7 +17,11 @@ from decision_ai.agents.random_agent import RandomPolicy
 from decision_ai.champions.catalog import Catalog, get_catalog
 from decision_ai.champions.data import installed_export_root
 
-POLICY_NAMES = ("random", "attack_random", "max_power", "type_aware", "tactical")
+POLICY_NAMES = (
+    "random", "attack_random", "max_power", "type_aware", "tactical",
+    "belief_prior", "bayesian", "bayesian_predictive",
+)  # fmt: skip
+BELIEF_POLICIES = ("belief_prior", "bayesian", "bayesian_predictive")
 
 
 def _catalog() -> Catalog:
@@ -30,6 +34,8 @@ def make_policy(
     *,
     tactical_config: Path | None = None,
     explain: bool = False,
+    bayesian_config: Path | None = None,
+    inference_config: Path | None = None,
 ) -> Policy:
     if name == "random":
         policy: Policy = RandomPolicy(selection=selection)
@@ -50,6 +56,27 @@ def make_policy(
 
         cfg = TacticalConfig.load(tactical_config)
         policy = TacticalPolicy(_catalog(), selection, cfg)
+    elif name in BELIEF_POLICIES:
+        from decision_ai.agents.bayesian import (
+            BayesianConfig,
+            BayesianPolicy,
+            BayesianPredictivePolicy,
+            BeliefPriorPolicy,
+        )
+        from decision_ai.agents.tactical import TacticalConfig
+
+        cls = {
+            "belief_prior": BeliefPriorPolicy,
+            "bayesian": BayesianPolicy,
+            "bayesian_predictive": BayesianPredictivePolicy,
+        }[name]
+        policy = cls(
+            _catalog(),
+            selection,
+            TacticalConfig.load(tactical_config),
+            BayesianConfig.load(bayesian_config),
+            inference_config,
+        )
     else:
         raise ValueError(f"unknown policy {name!r} (known: {', '.join(POLICY_NAMES)})")
     policy.explain = explain

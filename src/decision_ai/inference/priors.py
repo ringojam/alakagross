@@ -38,6 +38,8 @@ if TYPE_CHECKING:
     from decision_ai.champions.catalog import Catalog
     from decision_ai.inference.config import InferenceConfig
 
+CHOICE_ITEMS = frozenset({"choiceband", "choicespecs", "choicescarf"})
+
 
 @dataclass(frozen=True)
 class Facts:
@@ -94,6 +96,43 @@ def uniform_sp(rng: random.Random) -> tuple[int, ...]:
         if sp[i] < SP_MAX_PER_STAT:
             sp[i] += 1
     return tuple(sp)
+
+
+def wide_sp(rng: random.Random, focus: list[float], p_fast: float, p_mid: float) -> tuple[int, ...]:
+    """A broad spread correlated with a role (Phase 2B).
+
+    Speed: intermediate 1..31 with probability `p_mid`, else 32 with probability
+    `p_fast` / 0 otherwise. The rest (up to 66, each <= 32) goes to the other stats
+    in random chunks chosen in proportion to `focus` (hp, atk, def, spa, spd weights),
+    so role-typical stats get most points but any split can occur."""
+    r = rng.random()
+    if r < p_mid:
+        spe = rng.randint(1, SP_MAX_PER_STAT - 1)
+    else:
+        spe = SP_MAX_PER_STAT if rng.random() < p_fast else 0
+    out = [0, 0, 0, 0, 0, spe]
+    left = SP_MAX_TOTAL - spe
+    idx = [0, 1, 2, 3, 4]
+    while left > 0:
+        open_ = [i for i in idx if out[i] < SP_MAX_PER_STAT]
+        if not open_:
+            break
+        i = _choice(rng, open_, [focus[j] for j in open_])
+        add = min(left, SP_MAX_PER_STAT - out[i], rng.randint(1, 12))
+        out[i] += add
+        left -= add
+    return tuple(out)
+
+
+def speed_nature_factor(nature_plus: str | None, nature_minus: str | None, spe_sp: int) -> float:
+    """Nature / speed-investment correlation: +Spe natures go with high speed SP,
+    -Spe natures (Trick Room, speed control) with none."""
+    f = 1.0
+    if nature_plus == "spe" and nature_plus != nature_minus:
+        f *= 2.5 if spe_sp >= 24 else (0.3 if spe_sp <= 4 else 1.0)
+    if nature_minus == "spe" and nature_plus != nature_minus:
+        f *= 3.0 if spe_sp <= 4 else (0.2 if spe_sp >= 24 else 1.0)
+    return f
 
 
 def jitter_sp(rng: random.Random, sp: tuple[int, ...], max_points: int = 8) -> tuple[int, ...]:
@@ -317,16 +356,37 @@ class PriorModel:
         return self._role(species, rng, facts), "role"
 
     def _pick_item(
-        self, pool: _SpeciesPool, weights: list[float] | None, rng: random.Random, facts: Facts
+        self,
+        pool: _SpeciesPool,
+        weights: list[float] | None,
+        rng: random.Random,
+        facts: Facts,
+        moves: list[str] | None = None,
     ) -> str:
+        """Item given the role and (Phase 2B) the chosen moves: sets with status moves
+        rarely hold Assault Vest (it forbids them) and sets with status / setup moves
+        rarely hold a Choice item (set-structure correlation, not move-use evidence)."""
         if facts.item is not None:
             return facts.item
+        f_av = f_choice = 1.0
+        if moves:
+            info = {m.id: m for m in pool.moves}
+            status = sum(1 for m in moves if m in info and not info[m].attack)
+            if status:
+                g = self.general
+                f_av = float(g.get("assault_vest_with_status", 0.02))
+                f_choice = float(g.get("choice_with_status", 0.15)) ** min(status, 2)
         items, ws = [], []
         for i, it in enumerate(pool.items):
             if it in facts.excluded_items:
                 continue
+            w = weights[i] if weights else 1.0
+            if it == "assaultvest":
+                w *= f_av
+            elif it in CHOICE_ITEMS:
+                w *= f_choice
             items.append(it)
-            ws.append(weights[i] if weights else 1.0)
+            ws.append(w)
         return _choice(rng, items, ws)
 
     def _pick_moves(
@@ -345,14 +405,49 @@ class PriorModel:
     def _uniform(self, species: str, rng: random.Random, facts: Facts) -> PokemonSetHypothesis:
         pool = self._pool(species)
         ability = facts.ability if facts.ability is not None else rng.choice(pool.abilities)
+        moves = self._pick_moves(pool, None, rng, facts)
         return make_hypothesis(
             species,
             ability,
-            self._pick_item(pool, None, rng, facts),
+            self._pick_item(pool, None, rng, facts, moves),
             rng.choice(self.nature_ids),
             uniform_sp(rng),
-            self._pick_moves(pool, None, rng, facts),
+            moves,
         )
+
+    def _focus(self, rd: dict[str, Any]) -> tuple[list[float], float]:
+        """(non-speed stat weights, P(speed 32 | not intermediate)) from a role's templates."""
+        temps = [t[:6] for t in rd.get("sp", [])] or [[11, 11, 11, 11, 11, 11]]
+        mean = [sum(t[i] for t in temps) / len(temps) for i in range(6)]
+        return [m + 4.0 for m in mean[:5]], mean[5] / SP_MAX_PER_STAT
+
+    def _nature_for(self, rng: random.Random, base_w: list[float], spe_sp: int) -> str:
+        ws = []
+        for nid, w in zip(self.nature_ids, base_w, strict=True):
+            n = self.natures[nid]
+            ws.append(w * speed_nature_factor(n.plus, n.minus, spe_sp))
+        return _choice(rng, self.nature_ids, ws)
+
+    def sample_wide(
+        self, species: str, rng: random.Random, facts: Facts | None = None
+    ) -> tuple[PokemonSetHypothesis, str]:
+        """Residual ("wide") prior component (Phase 2B): any role's moves, any legal item,
+        any nature (correlated with speed investment), broad stat-point spreads."""
+        facts = facts or Facts()
+        pool = self._pool(species)
+        g = self.general
+        ability = (
+            facts.ability
+            if facts.ability is not None
+            else _choice(rng, pool.abilities, pool.ability_weights)
+        )
+        role = rng.choice(pool.roles) if pool.roles else None
+        moves = self._pick_moves(pool, pool.role_moves[role] if role else None, rng, facts)
+        item = self._pick_item(pool, None, rng, facts, moves)
+        focus, p_fast = self._focus(self.role_defs[role]) if role else ([1.0] * 5, 0.5)
+        sp = wide_sp(rng, focus, p_fast, float(g.get("residual_speed_mid", 0.6)))
+        nature = self._nature_for(rng, [1.0] * len(self.nature_ids), sp[5])
+        return make_hypothesis(species, ability, item, nature, sp, moves), "wide"
 
     def _role_posterior(self, pool: _SpeciesPool, facts: Facts) -> list[float]:
         weights = list(pool.role_weights)
@@ -384,7 +479,8 @@ class PriorModel:
             if facts.ability is not None
             else _choice(rng, pool.abilities, pool.ability_weights)
         )
-        item = self._pick_item(pool, pool.role_items[role], rng, facts)
+        moves = self._pick_moves(pool, pool.role_moves[role], rng, facts)
+        item = self._pick_item(pool, pool.role_items[role], rng, facts, moves)
         # nature
         nw_cfg = g.get("nature_weights", {})
         plus, minus = set(rd.get("plus", [])), set(rd.get("minus", []))
@@ -400,6 +496,14 @@ class PriorModel:
             else:
                 w = float(nw_cfg.get("other", 0.15))
             nws.append(w)
+        if rng.random() < float(g.get("wide_sp_share", 0.0)):
+            # role-correlated broad spread (intermediate speed, uneven splits); the
+            # nature follows the speed investment
+            focus, p_fast = self._focus(rd)
+            sp = wide_sp(rng, focus, p_fast, float(g.get("wide_speed_mid", 0.4)))
+            return make_hypothesis(
+                species, ability, item, self._nature_for(rng, nws, sp[5]), sp, moves
+            )
         nature = _choice(rng, self.nature_ids, nws)
         # stat points
         templates = [tuple(t[:6]) for t in rd.get("sp", [])]
@@ -409,8 +513,7 @@ class PriorModel:
             tw += [1.0] * len(self._corpus_sp)
         sp = _choice(rng, templates, tw) if templates else uniform_sp(rng)
         if rng.random() < float(g.get("sp_jitter", 0.5)):
-            sp = jitter_sp(rng, sp)
-        moves = self._pick_moves(pool, pool.role_moves[role], rng, facts)
+            sp = jitter_sp(rng, sp, int(g.get("sp_jitter_points", 8)))
         return make_hypothesis(species, ability, item, nature, sp, moves)
 
 

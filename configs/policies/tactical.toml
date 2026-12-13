@@ -51,4 +51,10 @@ bench_status = 0.1         # switching in a statused Pokémon
 [limits]
 setup_max_stage = 2        # boosts beyond this stage are worth nothing
 setup_safe_threat = 0.45   # only set up while the max threat is below this HP fraction
+setup_removal_discount = 0.9  # x setup value lost when the opponent's active can remove boosts
+                              # (Haze-like moves, phazing; revealed or in the assumed set)
+setup_horizon_turns = 5    # setup value shrinks linearly over the last N turns before the limit
 recovery_min_missing = 0.25  # recovering with less than this missing counts as useless
+
+[rules]
+max_turns = 20             # game rule: an undecided battle is a tie after this turn (0 = no limit)
